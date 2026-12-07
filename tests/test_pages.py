@@ -33,7 +33,7 @@ class SitePageTests(unittest.TestCase):
         for name, html in self.rendered.items():
             with self.subTest(page=name):
                 self.assertEqual(html.count("<h1"), 1)
-                self.assertIn('href="css/style.css"', html)
+                self.assertRegex(html, r'href="css/style\.css\?v=[a-f0-9]{12}"')
                 self.assertRegex(html, r'src="data/offline-data\.js\?v=[a-f0-9]{12}"')
                 self.assertRegex(html, r'src="js/app\.js\?v=[a-f0-9]{12}"')
                 self.assertLess(html.index('src="data/offline-data.js?v='),

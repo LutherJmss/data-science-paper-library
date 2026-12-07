@@ -410,3 +410,18 @@
 - **静态冒烟**：`/`、`/analyses.html`、`/library.html`、`/data/offline-data.js`、`/css/style.css`、`/js/app.js`、`/pdfs/seaborn_joss.pdf` 均 HTTP 200。
 - **浏览器渲染**：首页显示主库 1000、数学 142、网络安全 254、专题重叠 101；深度分析页显示「摘要级深度分析 · 897 篇」「共 897 条」，方向分组与引文卡片正常渲染；页脚更新日期 2026-12-07。
 - **待办**：后续内容更新后重跑 `build_analysis_doc.py`、`build_offline_bundle.py`、`build_pages.py`、`package_delivery.py` 与完整验收，再提交推送触发 Pages 重建。
+
+## 全站与移动端验收（2026-12-07）
+
+- **文档一致性修复**：README 两处「10 页/10 个独立页面」改为 11 页；SHA-256 指引由被 `.gitignore` 排除的 `.research/state.json` 改为仓库内 `dist/SHA256SUMS`，并补充目录结构中的 `dist/` 说明。`scripts/package_delivery.py` 现在每次打包后自动重写 `dist/SHA256SUMS`（LF 换行，`sha256sum -c` 可复核），避免校验值与 ZIP 漂移。
+- **页面元信息修复**：`analyses.html` 的 `<meta name="description">` 仍写「252 篇」，已改为 897 篇（来源为 `scripts/build_pages.py` 的页面描述配置）。
+- **修复移动端横向溢出（实测缺陷）**：`analyses.html` 在 390px 视口出现 122px 页面级横向溢出。根因是 `.analysis-list` / `.analysis-group-body` 为 grid，且卡片与分组未设 `min-width:0`，英文长词（题名与等宽字体的摘要引文）把网格轨道撑到 481px。已改为 `grid-template-columns: minmax(0, 1fr)`，并对分析卡片、题名、引文等加 `min-width:0` / `overflow-wrap:anywhere`。复测 390px 与 320px 溢出均为 0。
+- **CSS 缓存版本号**：`site/base.html` 的样式表链接改为 `css/style.css?v={{CSS_VERSION}}`，`build_pages.py` 以样式表 SHA-256 前 12 位生成版本号，与既有 `app.js` / `offline-data.js` 的缓存策略一致；`tests/test_pages.py` 的断言同步改为正则匹配版本参数。
+- **本地全站浏览器验收（http://127.0.0.1:8123，Chromium）**：
+  - 11 页在 1280×900、390×844、320×720 三档视口逐页打开；`document.documentElement.scrollWidth - clientWidth` 全部为 0（修复后），无「加载失败」，导航条目齐全。
+  - 首页统计 1000 / 22 / 8 / 2，方向表 8/8；重点论文 22 卡；深度分析 897 卡、8 个方向分组；论文库 1000 篇、57 个年份分组且分组篇数合计 1000，展开全部年份后渲染 1000 张卡片；深读 4 卡可展开（正文 611→2865 字符）；数学建模 9 组合计 142，网络安全 7 组合计 254，首组展开分别为 86 / 55 卡；AI 补充 15 个 details、数学补充 7 个 details、职业推荐与说明页正常渲染。
+  - 深链与筛选：`library.html?q=MapReduce` → 2 篇且搜索框回填；`?direction=数据工程与治理` → 79 篇；题名 + 方向组合（seaborn + 可视化与分析）→ 1 篇；无结果搜索显示空状态；清除后恢复 1000 篇。`analyses.html` 方向「数据库与湖仓」→ 137 条，叠加「方向错配」→ 3 条，证据强度「高」→ 438 条，清除后恢复 897 条。
+  - 回链：数学建模首卡「在主库查看 AP-004」跳转 `library.html?q=<题名>` 并得「共 1 篇」。
+  - 移动端交互：390px 下论文库搜索 Flink → 5 篇、输入框宽 237px；分析页证据强度「高」→ 438 条；均无横向溢出。
+- **打包复验**：改动后重打包 `package_delivery.py` → 31 entries；ZIP 内 `papers/math/cyber` 为 1000/142/254，离线包 `paper_analyses` 为 897，CSV 1000 行、BibTeX 1000 条，README 已含 11 页与 `dist/SHA256SUMS` 指引；`sha256sum -c` OK。最终 SHA-256 与大小以仓库内 `dist/SHA256SUMS` 及 ZIP 文件为准（包内文件不自我引用哈希）。
+- **边界**：本轮用本地 HTTP 服务验收，未直接以 `file://` 双击打开；线上 GitHub Pages 在推送重建后另行复验。1280px 下顶部导航因条目较多会换行到第二行（「数据与说明」），不影响点击与布局，未改动。

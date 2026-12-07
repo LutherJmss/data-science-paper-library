@@ -53,4 +53,6 @@ with zipfile.ZipFile(ZIP) as z:
 
 sha = hashlib.sha256(ZIP.read_bytes()).hexdigest()
 size = ZIP.stat().st_size
-print(json.dumps({"entries": len(names), "size_bytes": size, "sha256": sha, "names": names}, ensure_ascii=False, indent=1))
+SUMS = ZIP.parent / "SHA256SUMS"
+SUMS.write_bytes(f"{sha}  {ZIP.name}\n".encode("utf-8"))
+print(json.dumps({"entries": len(names), "size_bytes": size, "sha256": sha, "checksums": str(SUMS.relative_to(ROOT)), "names": names}, ensure_ascii=False, indent=1))

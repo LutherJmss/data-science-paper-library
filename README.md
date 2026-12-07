@@ -8,7 +8,7 @@
 
 ## 打开方式
 
-**直接双击 `index.html` 即可**（Chrome / Edge / Firefox / Safari）。站点按板块拆成 10 个独立页面，顶部导航互相跳转；数据由 `data/offline-data.js` 以经典 `<script>` 注入，不经过 `fetch`，因此 `file://` 下也能正常显示 1000 篇与两个专题。
+**直接双击 `index.html` 即可**（Chrome / Edge / Firefox / Safari）。站点按板块拆成 11 个独立页面，顶部导航互相跳转；数据由 `data/offline-data.js` 以经典 `<script>` 注入，不经过 `fetch`，因此 `file://` 下也能正常显示 1000 篇与两个专题。
 
 | 页面 | 内容 |
 | --- | --- |
@@ -36,7 +36,7 @@ npx serve .
 
 > 页面由 `scripts/build_pages.py` 从 `site/base.html` 与 `site/pages/*.html` 生成，导航、页脚和数字（篇数、达标线）都来自模板与数据；`build_pages.py --check`、`validate_topic.py` 与单元测试会在页面过期或与数据不一致时失败，因此不要手工编辑根目录的 `.html`。`data/offline-data.js` 同理由 `scripts/build_offline_bundle.py` 生成。ES module 写法在 `file://` 下会被 CORS 拦截，所以脚本必须是经典脚本。
 >
-> **加载范围说明**：当前拆页是内容/导航隔离，10 页仍共用完整离线数据包（原始约 2.19 MB，ZIP 内压缩约 488 KB）。HTTP 浏览器可复用同一脚本缓存；直接用 `file://` 打开时每次进入新页仍需解析完整包。这是保证离线双击和简化构建的权衡，页面级数据包可作为后续性能优化。
+> **加载范围说明**：当前拆页是内容/导航隔离，11 页仍共用完整离线数据包（原始约 2.19 MB，ZIP 内压缩约 488 KB）。HTTP 浏览器可复用同一脚本缓存；直接用 `file://` 打开时每次进入新页仍需解析完整包。这是保证离线双击和简化构建的权衡，页面级数据包可作为后续性能优化。
 
 ## 网站功能
 
@@ -85,7 +85,10 @@ npx serve .
 ├── CYBERSECURITY_ANALYSIS.md 网络安全 254 篇逐篇研读、技能矩阵与创新方向
 ├── PAPER_ANALYSES.md   主库未分析论文的逐篇特征与创新点（897 篇）
 ├── SEARCH_REPORT.md    检索报告（检索日期、来源覆盖、预算与缺口）
-└── REVIEW.md           验收记录（检查命令、结果、修复记录）
+├── REVIEW.md           验收记录（检查命令、结果、修复记录）
+└── dist/
+    ├── data-science-paper-library.zip  交付包（31 项）
+    └── SHA256SUMS                      交付包 SHA-256 校验值
 ```
 
 ## 方向标注说明
@@ -140,4 +143,4 @@ npx serve .
 
 ## 交付包
 
-`dist/data-science-paper-library.zip`（SHA-256 与大小见 `.research/state.json`）内含可运行网站、论文数据（JSON/CSV/BibTeX）、可分发全文、README、检索报告与验收记录。
+`dist/data-science-paper-library.zip`（SHA-256 见仓库内 [`dist/SHA256SUMS`](dist/SHA256SUMS)，大小以 ZIP 文件本身为准）内含可运行网站、论文数据（JSON/CSV/BibTeX）、可分发全文、README、检索报告与验收记录。校验文件由 `scripts/package_delivery.py` 在每次打包后自动重写，与 ZIP 同步；在仓库根目录运行 `sha256sum -c dist/SHA256SUMS` 即可复核。

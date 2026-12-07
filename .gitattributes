@@ -1,0 +1,2 @@
+# Keep the delivery checksum file byte-exact: sha256sum treats CR as part of the name.
+dist/SHA256SUMS text eol=lf

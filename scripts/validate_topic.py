@@ -122,7 +122,7 @@ def main():
         html = path.read_text(encoding="utf-8")
         assert html == expected, f"stale page: {name}; rerun scripts/build_pages.py"
         assert html.count("<h1") == 1, f"{name} must have exactly one h1"
-        assert 'href="css/style.css"' in html, f"{name} missing stylesheet"
+        assert re.search(r'href="css/style\.css\?v=[a-f0-9]{12}"', html), f"{name} missing stylesheet"
         assert 'src="data/offline-data.js?v=' in html and 'src="js/app.js?v=' in html, f"{name} missing scripts"
         assert html.index('src="data/offline-data.js?v=') < html.index('src="js/app.js?v='), f"{name} script order"
         for href in re.findall(r'<a[^>]*href="([^"]+)"', html):

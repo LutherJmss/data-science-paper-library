@@ -35,7 +35,7 @@ PAGES = [
      "description": "按方向与主题相关性精选的重点论文，含研究问题、主要贡献与适合谁读。"},
     {"file": "analyses.html", "body": "analyses.html", "nav": "深度分析",
      "title": "论文深度分析 · 数据科学与大数据技术论文库",
-     "description": "252 篇可获取摘要论文的逐篇特征与创新点，附可在原始摘要中核对的引文。"},
+     "description": "897 篇可获取摘要论文的逐篇特征与创新点，附可在原始摘要中核对的引文。"},
     {"file": "library.html", "body": "library.html", "nav": "论文库",
      "title": "论文库 · 数据科学与大数据技术论文库",
      "description": "按题名、作者、DOI 搜索，可按方向、年份、语言与文献类型筛选。"},
@@ -123,6 +123,7 @@ def render_all():
     tokens = load_tokens()
     tokens["APP_VERSION"] = hashlib.sha256((ROOT / "js/app.js").read_bytes()).hexdigest()[:12]
     tokens["DATA_VERSION"] = hashlib.sha256((ROOT / "data/offline-data.js").read_bytes()).hexdigest()[:12]
+    tokens["CSS_VERSION"] = hashlib.sha256((ROOT / "css/style.css").read_bytes()).hexdigest()[:12]
     rendered = {}
     for page in PAGES:
         body = (SITE / "pages" / page["body"]).read_text(encoding="utf-8")
