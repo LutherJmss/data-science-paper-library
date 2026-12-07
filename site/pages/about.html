@@ -1,0 +1,12 @@
+<section class="section">
+  <div class="container about">
+    <h1>数据与说明</h1>
+    <ul>
+      <li><strong>唯一权威数据源：</strong><code>data/papers.json</code>；<a href="data/papers.csv">papers.csv</a> 与 <a href="data/papers.bib">papers.bib</a> 均由它导出。</li>
+      <li><strong>核验方式：</strong>每条记录经 Crossref（DOI / 题名检索）、arXiv API、doi.org 注册记录、出版方官方页面或机构仓储核验，核验方式记录于每篇的“核验来源”。</li>
+      <li><strong>开放全文：</strong>仅收录许可明确允许的全文（CC-BY），位于 <code>pdfs/</code>；其余论文提供可追溯的原文入口链接。</li>
+      <li><strong>当前状态：</strong>主库 <strong>{{MAIN_COUNT}} 篇</strong>，八个方向<strong>全部达标</strong>。完成度按方向覆盖衡量：每个方向的 2021–2026 年论文须同时达到该方向篇数的 50% 且不少于 15 篇；当前 {{DIRECTIONS_COMPLETE}}/{{DIRECTIONS_TOTAL}} 方向达标，覆盖缺口 0，全库近年论文 {{RECENT_COUNT}} 篇（加权 {{WEIGHTED_RECENT}}）。失衡根因已定位并修复：旧检索默认按被引排序，导致专有主题查询返回高被引榜单；改为相关度优先后，用授权检索把论文库从 634 扩到 {{MAIN_COUNT}}，新增全部投向六个缺口方向，ML 与行业应用保持冻结。数学建模独立专题 {{MATH_COUNT}} 篇（主库重叠 {{MATH_OVERLAP}}、含 10 篇国赛展示案例与 6 篇方法论文）；网络安全独立专题 {{CYBER_COUNT}} 篇（主库重叠 {{CYBER_OVERLAP}}）。预印本与正式版已关联为一条主记录展示。</li>
+      <li><strong>打开方式：</strong>直接双击 <code>index.html</code> 即可阅读，各板块为独立页面（如 <code>library.html</code>、<code>math-modeling.html</code>）。数据经 <code>data/offline-data.js</code> 以经典脚本载入；也可用静态 HTTP 服务访问（如 <code>python -m http.server 8000</code>），详见 <a href="README.md">README.md</a>。</li>
+    </ul>
+  </div>
+</section>

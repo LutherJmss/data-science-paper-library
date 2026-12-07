@@ -1,0 +1,236 @@
+{
+ "train_sf": 0.02,
+ "test_sf": 0.05,
+ "queries": 22,
+ "configs": [
+  "no_late_mat",
+  "no_filter_pushdown",
+  "four_threads",
+  "single_thread",
+  "no_stat_prop",
+  "no_topn_limit",
+  "default"
+ ],
+ "global_margin": -0.01,
+ "test_tuned_margin": -0.05,
+ "oracle_capture": 0.3278,
+ "gated_bootstrap_ci_mean_log_gain": [
+  0.0147,
+  0.1661
+ ],
+ "results": {
+  "default": {
+   "n": 22,
+   "geomean_speedup": 1.0,
+   "mean_log_gain": 0.0,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  },
+  "always_learned": {
+   "n": 22,
+   "geomean_speedup": 1.1126413883070083,
+   "mean_log_gain": 0.1067368175959717,
+   "regression_rate": 0.13636363636363635,
+   "worst_slowdown": 1.5965860194801405
+  },
+  "gated_global": {
+   "n": 22,
+   "geomean_speedup": 1.0817479487200792,
+   "mean_log_gain": 0.07857820386044377,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  },
+  "oracle": {
+   "n": 22,
+   "geomean_speedup": 1.2708981537657247,
+   "mean_log_gain": 0.23972385820652786,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  },
+  "gated_test_tuned": {
+   "n": 22,
+   "geomean_speedup": 1.091248202644768,
+   "mean_log_gain": 0.08732218110939573,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  }
+ },
+ "per_query": [
+  {
+   "query": "1",
+   "config": "default",
+   "default_s": 0.007088500000463682,
+   "chosen_s": 0.007088500000463682,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "10",
+   "config": "single_thread",
+   "default_s": 0.014040000000022701,
+   "chosen_s": 0.008890099999916856,
+   "speedup": 1.5792848224602658,
+   "log_gain": 0.45697210055216037
+  },
+  {
+   "query": "11",
+   "config": "default",
+   "default_s": 0.009139800000411924,
+   "chosen_s": 0.009139800000411924,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "12",
+   "config": "single_thread",
+   "default_s": 0.005778299999292358,
+   "chosen_s": 0.005602799999905983,
+   "speedup": 1.031323623793339,
+   "log_gain": 0.03084304888770962
+  },
+  {
+   "query": "13",
+   "config": "default",
+   "default_s": 0.011036799998692004,
+   "chosen_s": 0.011036799998692004,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "14",
+   "config": "default",
+   "default_s": 0.0031204999995679827,
+   "chosen_s": 0.0031204999995679827,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "15",
+   "config": "default",
+   "default_s": 0.0030263999997259816,
+   "chosen_s": 0.0030263999997259816,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "16",
+   "config": "single_thread",
+   "default_s": 0.011965400000917725,
+   "chosen_s": 0.005686799999239156,
+   "speedup": 2.1040655557639782,
+   "log_gain": 0.7438714520725721
+  },
+  {
+   "query": "17",
+   "config": "default",
+   "default_s": 0.005019000000174856,
+   "chosen_s": 0.005019000000174856,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "18",
+   "config": "default",
+   "default_s": 0.007873900000049616,
+   "chosen_s": 0.007873900000049616,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "19",
+   "config": "default",
+   "default_s": 0.007141500000216183,
+   "chosen_s": 0.007141500000216183,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "2",
+   "config": "default",
+   "default_s": 0.010562999999820022,
+   "chosen_s": 0.010562999999820022,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "20",
+   "config": "default",
+   "default_s": 0.007802000000083353,
+   "chosen_s": 0.007802000000083353,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "21",
+   "config": "default",
+   "default_s": 0.009478300000409945,
+   "chosen_s": 0.009478300000409945,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "22",
+   "config": "default",
+   "default_s": 0.006178400000862894,
+   "chosen_s": 0.006178400000862894,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "3",
+   "config": "single_thread",
+   "default_s": 0.008468500000162749,
+   "chosen_s": 0.0064872000002651475,
+   "speedup": 1.305416820788109,
+   "log_gain": 0.2665223926791741
+  },
+  {
+   "query": "4",
+   "config": "single_thread",
+   "default_s": 0.004120799998418079,
+   "chosen_s": 0.003927899999325746,
+   "speedup": 1.049110211340779,
+   "log_gain": 0.04794238713732903
+  },
+  {
+   "query": "5",
+   "config": "single_thread",
+   "default_s": 0.008484300000418443,
+   "chosen_s": 0.007068499999149935,
+   "speedup": 1.2002970929389225,
+   "log_gain": 0.18256910360081752
+  },
+  {
+   "query": "6",
+   "config": "default",
+   "default_s": 0.0015442000003531575,
+   "chosen_s": 0.0015442000003531575,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "7",
+   "config": "default",
+   "default_s": 0.008045200000196928,
+   "chosen_s": 0.008045200000196928,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "8",
+   "config": "default",
+   "default_s": 0.006319800000710529,
+   "chosen_s": 0.006319800000710529,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "9",
+   "config": "default",
+   "default_s": 0.010656700000254204,
+   "chosen_s": 0.010656700000254204,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  }
+ ]
+}

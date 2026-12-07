@@ -1,0 +1,238 @@
+{
+ "train_sf": 0.02,
+ "test_sf": 0.05,
+ "queries": 22,
+ "configs": [
+  "default",
+  "no_bitmapscan",
+  "no_hashjoin",
+  "high_random_cost",
+  "no_nestloop",
+  "no_seqscan",
+  "no_indexscan",
+  "low_work_mem",
+  "no_mergejoin"
+ ],
+ "global_margin": -0.04,
+ "test_tuned_margin": -0.05,
+ "oracle_capture": 0.017,
+ "gated_bootstrap_ci_mean_log_gain": [
+  -0.0058,
+  0.0084
+ ],
+ "results": {
+  "default": {
+   "n": 22,
+   "geomean_speedup": 1.0,
+   "mean_log_gain": 0.0,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  },
+  "always_learned": {
+   "n": 22,
+   "geomean_speedup": 0.8815129856580145,
+   "mean_log_gain": -0.12611554593335847,
+   "regression_rate": 0.3181818181818182,
+   "worst_slowdown": 17.498870720028908
+  },
+  "gated_global": {
+   "n": 22,
+   "geomean_speedup": 1.0009503568344866,
+   "mean_log_gain": 0.0009499055313402574,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0328523180841265
+  },
+  "oracle": {
+   "n": 22,
+   "geomean_speedup": 1.2777611049709419,
+   "mean_log_gain": 0.24510940966424463,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0
+  },
+  "gated_test_tuned": {
+   "n": 22,
+   "geomean_speedup": 1.0040012195099572,
+   "mean_log_gain": 0.003993235920151634,
+   "regression_rate": 0.0,
+   "worst_slowdown": 1.0328523180841265
+  }
+ },
+ "per_query": [
+  {
+   "query": "1",
+   "config": "default",
+   "default_s": 0.060888,
+   "chosen_s": 0.060888,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "10",
+   "config": "default",
+   "default_s": 0.019710000000000002,
+   "chosen_s": 0.019710000000000002,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "11",
+   "config": "default",
+   "default_s": 0.004106,
+   "chosen_s": 0.004106,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "12",
+   "config": "default",
+   "default_s": 0.022261,
+   "chosen_s": 0.022261,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "13",
+   "config": "default",
+   "default_s": 0.019937999999999997,
+   "chosen_s": 0.019937999999999997,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "14",
+   "config": "default",
+   "default_s": 0.004794,
+   "chosen_s": 0.004794,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "15",
+   "config": "default",
+   "default_s": 0.005988,
+   "chosen_s": 0.005988,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "16",
+   "config": "default",
+   "default_s": 0.011069,
+   "chosen_s": 0.011069,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "17",
+   "config": "default",
+   "default_s": 0.016422,
+   "chosen_s": 0.016422,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "18",
+   "config": "default",
+   "default_s": 0.057279000000000004,
+   "chosen_s": 0.057279000000000004,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "19",
+   "config": "default",
+   "default_s": 0.003081,
+   "chosen_s": 0.003081,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "2",
+   "config": "no_mergejoin",
+   "default_s": 0.012003999999999999,
+   "chosen_s": 0.012381999999999999,
+   "speedup": 0.9694718139234373,
+   "log_gain": -0.031003877518919667
+  },
+  {
+   "query": "20",
+   "config": "no_hashjoin",
+   "default_s": 0.021828,
+   "chosen_s": 0.020754,
+   "speedup": 1.0517490604220872,
+   "log_gain": 0.0504545501408987
+  },
+  {
+   "query": "21",
+   "config": "default",
+   "default_s": 0.01464,
+   "chosen_s": 0.01464,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "22",
+   "config": "no_mergejoin",
+   "default_s": 0.003257,
+   "chosen_s": 0.003364,
+   "speedup": 0.968192627824019,
+   "log_gain": -0.03232421581660516
+  },
+  {
+   "query": "3",
+   "config": "default",
+   "default_s": 0.018182,
+   "chosen_s": 0.018182,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "4",
+   "config": "default",
+   "default_s": 0.007517,
+   "chosen_s": 0.007517,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "5",
+   "config": "default",
+   "default_s": 0.01066,
+   "chosen_s": 0.01066,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "6",
+   "config": "default",
+   "default_s": 0.010499000000000001,
+   "chosen_s": 0.010499000000000001,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  },
+  {
+   "query": "7",
+   "config": "no_mergejoin",
+   "default_s": 0.013862,
+   "chosen_s": 0.013965,
+   "speedup": 0.9926244181883279,
+   "log_gain": -0.007402915901347179
+  },
+  {
+   "query": "8",
+   "config": "no_mergejoin",
+   "default_s": 0.014428000000000002,
+   "chosen_s": 0.013846,
+   "speedup": 1.0420338003755598,
+   "log_gain": 0.041174380785458965
+  },
+  {
+   "query": "9",
+   "config": "default",
+   "default_s": 0.053804000000000005,
+   "chosen_s": 0.053804000000000005,
+   "speedup": 1.0,
+   "log_gain": 0.0
+  }
+ ]
+}

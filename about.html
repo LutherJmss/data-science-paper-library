@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据与说明 · 数据科学与大数据技术论文库</title>
+<meta name="description" content="数据源、核验方式、开放全文许可与当前方向覆盖状态。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">📚 数据科学与大数据技术论文库</a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="featured.html">重点论文</a>
+      <a href="analyses.html">深度分析</a>
+      <a href="library.html">论文库</a>
+      <a href="deep-reads.html">重点论文深读</a>
+      <a href="career-topic.html">职业推荐专题</a>
+      <a href="ai-supplement.html">AI 方向补充</a>
+      <a href="math-supplement.html">数学方向补充</a>
+      <a href="math-modeling.html" class="nav-math-modeling">数学建模重点</a>
+      <a href="cybersecurity.html" class="nav-cybersecurity">网络安全重点</a>
+      <a href="about.html" aria-current="page">数据与说明</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="section">
+  <div class="container about">
+    <h1>数据与说明</h1>
+    <ul>
+      <li><strong>唯一权威数据源：</strong><code>data/papers.json</code>；<a href="data/papers.csv">papers.csv</a> 与 <a href="data/papers.bib">papers.bib</a> 均由它导出。</li>
+      <li><strong>核验方式：</strong>每条记录经 Crossref（DOI / 题名检索）、arXiv API、doi.org 注册记录、出版方官方页面或机构仓储核验，核验方式记录于每篇的“核验来源”。</li>
+      <li><strong>开放全文：</strong>仅收录许可明确允许的全文（CC-BY），位于 <code>pdfs/</code>；其余论文提供可追溯的原文入口链接。</li>
+      <li><strong>当前状态：</strong>主库 <strong>1000 篇</strong>，八个方向<strong>全部达标</strong>。完成度按方向覆盖衡量：每个方向的 2021–2026 年论文须同时达到该方向篇数的 50% 且不少于 15 篇；当前 8/8 方向达标，覆盖缺口 0，全库近年论文 691 篇（加权 69.1%）。失衡根因已定位并修复：旧检索默认按被引排序，导致专有主题查询返回高被引榜单；改为相关度优先后，用授权检索把论文库从 634 扩到 1000，新增全部投向六个缺口方向，ML 与行业应用保持冻结。数学建模独立专题 142 篇（主库重叠 51、含 10 篇国赛展示案例与 6 篇方法论文）；网络安全独立专题 254 篇（主库重叠 50）。预印本与正式版已关联为一条主记录展示。</li>
+      <li><strong>打开方式：</strong>直接双击 <code>index.html</code> 即可阅读，各板块为独立页面（如 <code>library.html</code>、<code>math-modeling.html</code>）。数据经 <code>data/offline-data.js</code> 以经典脚本载入；也可用静态 HTTP 服务访问（如 <code>python -m http.server 8000</code>），详见 <a href="README.md">README.md</a>。</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>数据科学与大数据技术论文库 · 本地静态研究工具 · 更新于 2026-11-27</p>
+    <p class="footer-small">第三方书目信息按纯文本展示；外部链接仅作原文入口，不收集任何数据。</p>
+  </div>
+</footer>
+
+<script src="data/offline-data.js?v=7e81f5df26ff" defer></script>
+<script src="js/app.js?v=1daa65bfd2e1" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Research caches, raw API responses, backups and local downloads.
+.research/*
+!.research/abstract_index.json
+!.research/analysis_queue.json
+!.research/canonical_identity_index.json
+!.research/coverage_target.json
+
+# Local tooling and generated bulk inputs.
+.zcode/
+research/lqo-gate/.venv/
+research/lqo-gate/results/pgdata/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db

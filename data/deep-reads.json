@@ -1,0 +1,297 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-19",
+ "papers": [
+  {
+   "paper_id": "DB-003",
+   "title": "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics",
+   "reading_status": "可尝试复现",
+   "summary_basis": "已读取 CIDR 2021 PDF 全文，共 8 页；系统实证细节定位在 PDF 第 5 页 Figure 3 与正文 Performance Results 段。",
+   "research_question": "能否在开放对象存储与 Parquet 等开放格式上，保留直接访问和数据科学/机器学习工作流，同时获得接近云数仓的 SQL 性能与成本？",
+   "method_flow": [
+    "以开放文件格式（以 Parquet 为例）作为数据层，允许外部工具直接读取；事务元数据层维护表快照与缓存有效性。",
+    "在存储格式之上组合三类格式无关优化：SSD/RAM 缓存、辅助统计（文件级 min-max 等数据跳过信息）、数据布局/聚簇（单维排序或 Z-order/Hilbert 空间填充曲线）。",
+    "在 Databricks Delta Engine（基于 Apache Spark 的 C++ 执行引擎）上用 TPC-DS power test 与四个云数仓作系统级比较。"
+   ],
+   "dataset": {
+    "name": "TPC-DS，scale factor 30,000（论文第 5 页）",
+    "task": "运行完整 99 个 TPC-DS 查询，报告 power-test 总耗时与服务计费下的总成本。",
+    "acquisition": "TPC-DS 是可获取的基准规范/工具；数据生成器和规范可能有使用条款，需按官方许可下载。预算耗尽未另行核验下载许可。无许可确认前可用自生成的星型模式合成数据作简化演示，不宣称复现论文规模。"
+   },
+   "baselines": "四个匿名云数据仓库 DW1-DW4；集群跨 AWS/Azure/Google Cloud，按论文描述使用可比的 960 vCPU 集群与本地 SSD。对照服务名称未在图中公开，不猜测厂商。",
+   "metrics_and_settings": "总 99 查询的 TPC-DS power-test elapsed time（秒）和按各服务计价计算的费用（美元）；各系统适用时从 SSD 热缓存启动。论文脚注称 Delta Engine 冷缓存仅慢 18%。",
+   "reported_results": {
+    "evidence_location": "PDF 第 5 页，Figure 3；实验设置与解释在同页 Performance Results 段及脚注 1。",
+    "durations_seconds": {
+     "DW1": 2996,
+     "DW2": 7143,
+     "DW3": 5793,
+     "DW4": 37283,
+     "Delta Engine on-demand": 3302,
+     "Delta Engine spot": 3252
+    },
+    "cost_usd": {
+     "DW1": 153,
+     "DW2": 286,
+     "DW3": 206,
+     "DW4": 570,
+     "Delta Engine on-demand": 104,
+     "Delta Engine spot": 56
+    },
+    "authors_claim": "作者据此称 Delta Engine 对比这些云仓库具可比或更好性能且成本较低。该结果仅对应论文给定集群、TPC-DS scale factor 30K、热 SSD 起跑和当时服务定价。"
+   },
+   "limitations": [
+    "四个对照仓库以 DW1-DW4 匿名呈现，无法从该图复原产品身份与全部版本配置。",
+    "所有系统在适用时从 SSD 缓存数据起跑；冷缓存差异只明确报告 Delta Engine 比热缓存慢 18%，不能推导其它仓库冷启动排名。",
+    "只报告一套 TPC-DS workload，不代表任意查询、数据布局、并发或云价格下都领先；作者也把开放格式索引、缓存策略与 serverless 优化列为后续研究方向（全文末段）。",
+    "论文展示的是 Databricks 实际系统实验，不是可在普通本科电脑上复刻的完整云规模实验。"
+   ],
+   "key_terms": [
+    {
+     "term": "Lakehouse",
+     "explanation": "在开放数据湖格式与事务化管理/数仓式查询优化之间折中，试图同时支持 BI、数据科学和机器学习。"
+    },
+    {
+     "term": "TPC-DS power test",
+     "explanation": "对基准中的一组决策支持查询运行计时；此处论文报告全部 99 个查询的总耗时，不是单查询平均延迟。"
+    },
+    {
+     "term": "数据跳过",
+     "explanation": "先用文件级 min-max 等统计排除不可能命中谓词的数据文件，减少实际读取量。"
+    }
+   ],
+   "minimum_reproduction": "在本地生成 3-5 张星型模式合成表，写入 Parquet；分别用 DuckDB 查询无聚簇文件与按过滤列排序的数据，记录扫描字节数与 wall-clock 时间。该方案只复现“布局可能减少扫描”的机制，不复现论文云仓库对比，也不使用未经许可的 TPC-DS 数据。",
+   "reproduction_status_reason": "可尝试复现：全文、公开格式与实验指标均明确，机制级小规模实验不需个人数据或昂贵云资源；完整 scale-30K 性能结果不具备本科可负担条件。",
+   "artifact_status": {
+    "code": "论文引用 Delta Engine 及 Databricks 资料；本轮未能在剩余核验预算内确认对应代码版本/提交",
+    "data": "TPC-DS 规范/生成器需遵循其官方条款；本轮未核验具体下载许可",
+    "hardware": "论文集群为 960 vCPU + 本地 SSD，具体云节点型号与完整配置未披露；个人复现不需要该规格",
+    "license": "论文页面说明 CC BY 4.0；原 PDF 仅在隔离研究目录，不随交付包分发"
+   },
+   "separation": {
+    "reported": "Figure 3 中的时长/成本与冷缓存 18% 是论文报告结果。",
+    "proposed": "上述本地 Parquet/DuckDB 实验是拟开展的简化复现方案。",
+    "locally_tested": "未运行实验；未训练模型、未启动云集群。"
+   },
+   "source_url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
+  },
+  {
+   "paper_id": "SP-007",
+   "title": "Kafka: a Distributed Messaging System for Log Processing",
+   "reading_status": "可尝试复现",
+   "summary_basis": "已读取 Microsoft Research 官方托管论文 PDF 全文（7 页）；实验详见 PDF 第 5-6 页 Section 5、Figures 4-5。旧缓存中的 224KB 文件实际为 HTML 错误响应，已隔离；本卡依据后续核验成功的官方 PDF。",
+   "research_question": "面向互联网日志管道，专用的分布式追加日志/消息系统是否能以较简单的 pull 消费模型，实现高吞吐生产和消费？",
+   "method_flow": [
+    "按 topic/partition 把消息追加到 broker 的磁盘日志，producer 将消息批量发送，consumer 自主拉取并在客户端维护消费 offset。",
+    "通过分区和 broker 横向扩展；把在线实时消费与离线 Hadoop 装载分开，并在 LinkedIn 部署中使用 Avro schema id。",
+    "第 5 节在两台 Linux 机器上以单 broker 测 producer 与 consumer 吞吐，对照 ActiveMQ 5.4 与 RabbitMQ 2.4。"
+   ],
+   "dataset": {
+    "name": "作者生成的消息负载，不是公开标注数据集",
+    "task": "每组实验处理 10,000,000 条、每条 200 字节消息；producer batch size=1/50；consumer 预取至多 1,000 条或约 200KB。",
+    "acquisition": "可直接用固定随机种子生成合成日志（例如 200-byte payload），无需下载外部数据。"
+   },
+   "baselines": "Apache ActiveMQ 5.4（默认 KahaDB 持久存储）与 RabbitMQ 2.4。作者说明尽可能使用可比设置，但 Kafka producer 不等待 broker ack，两个对照系统无法方便地采用同样 batch，因此不是功能/可靠性完全等价比较。",
+   "metrics_and_settings": "producer/consumer throughput（messages per second）；两台 Linux 主机各 8 核 2GHz、16GB RAM、6 块盘 RAID 10，1Gb 网络；一台 broker、一台 producer 或 consumer。broker 异步刷盘。",
+   "reported_results": {
+    "evidence_location": "PDF 第 5-6 页，Section 5 Experimental Results；Figure 4 Producer Performance、Figure 5 Consumer Performance。",
+    "producer_messages_per_second": {
+     "Kafka batch 1": 50000,
+     "Kafka batch 50": 400000
+    },
+    "consumer_messages_per_second": {
+     "Kafka": 22000,
+     "comparison": "作者称超过 ActiveMQ 和 RabbitMQ 各自 4 倍以上；该段未给对照精确均值。"
+    },
+    "storage_overhead_per_message_bytes": {
+     "Kafka": 9,
+     "ActiveMQ": 144
+    },
+    "authors_claim": "该专用系统在此设置下吞吐更高；作者明确说目的不是证明 ActiveMQ/RabbitMQ 劣于 Kafka，而是展示专用系统的潜在性能收益。"
+   },
+   "limitations": [
+    "producer 不等待确认，因此高吞吐以较弱的消息送达保证为代价；作者把这一点作为日志场景的 trade-off。",
+    "consumer 测试的 10M 消息都适合留在内存/page cache，不代表冷磁盘、崩溃恢复或多 broker 复制性能。",
+    "测试是单 broker、小集群吞吐，不是多 broker 故障容错或 tail latency 测试。",
+    "baseline 版本与 batch/ack 设置不完全等价，作者也承认对照产品功能更多。"
+   ],
+   "key_terms": [
+    {
+     "term": "pull-based consumption",
+     "explanation": "consumer 控制拉取速度，能按自己的处理能力消费，也能通过 offset 回看日志。"
+    },
+    {
+     "term": "batching",
+     "explanation": "把多条消息合并为一次网络/RPC 交互，摊薄固定通信开销；吞吐上升通常伴随更高单批等待或更大故障损失窗口。"
+    },
+    {
+     "term": "acknowledgement",
+     "explanation": "producer 等待 broker 确认持久化/接收；关闭确认可以提高吞吐，但不能保证每条消息均到达。"
+    }
+   ],
+   "minimum_reproduction": "在本机实现 append-only 文件队列：生成固定种子的 200-byte 消息 1M 条，分别 batch=1 与 50；记录写入 messages/s、读取 messages/s 和文件大小。再用一个简单队列框架作对照，但须明确确认语义、持久化和 batching 不同，不将差异归因为单一因素。",
+   "reproduction_status_reason": "可尝试复现：论文负载可完全合成，数据量可缩至 1M；核心吞吐指标和配置清楚。完整 10M/多盘 RAID/跨产品公平性不保证可在普通设备复原。",
+   "artifact_status": {
+    "code": "论文第 7 页参考文献链接到 Kafka 项目；本轮没有核验历史 commit/tag，当前 Kafka 与 2011 版本不应视为同一实现",
+    "data": "无外部数据集，负载可合成",
+    "hardware": "论文硬件如上；小型复现用任意本机即可但结果不可直接比论文绝对数值",
+    "license": "官方 PDF 页面可读；未另行确认该 PDF 的再分发许可，因此不随 ZIP 分发"
+   },
+   "separation": {
+    "reported": "所有吞吐和 storage overhead 数字均为论文报告，不是本地测量。",
+    "proposed": "本地 append-only 合成消息试验为拟复现。",
+    "locally_tested": "未运行 benchmark。"
+   },
+   "source_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
+  },
+  {
+   "paper_id": "DC-007",
+   "title": "ZooKeeper: Wait-free Coordination for Internet-scale Systems",
+   "reading_status": "可做简化复现",
+   "summary_basis": "已读取 USENIX 官方论文 PDF 全文（14 页）；评估在 PDF 第 10-12 页 Section 5、Figures 5-8、Tables 1-3。",
+   "research_question": "为分布式应用提供高可用、低延迟的协调原语时，如何在简单 API（配置、组成员、锁/屏障）和可扩展读吞吐之间取得平衡？",
+   "method_flow": [
+    "以 replicated state machine + atomic broadcast（Zab）保证更新有序；客户端可连任一服务器读取，写请求转发 leader。",
+    "采用 session、watch、版本号与有序更新等原语，应用层构建队列/锁/屏障等协调模式。",
+    "评估分为饱和吞吐/故障注入、请求延迟和 barrier 原语三类（PDF 第 10-12 页）。"
+   ],
+   "dataset": {
+    "name": "作者构造的合成读写与协调负载，无外部数据集",
+    "task": "throughput 基准中每个请求读或写 1KB；故障试验固定约 30% 写；latency 基准重复 create 50,000 节点并异步 delete；barrier 测 50/100/200 客户端和 200/400/800/1600 屏障。",
+    "acquisition": "可用本地生成的 key/value 与客户端请求脚本，不涉及个人信息。"
+   },
+   "baselines": "吞吐图比较 3/5/7/9/13 个 ZooKeeper 服务节点，并对比所有请求打到 leader 的变体（Figure 6）；latency 段引用 Chubby benchmark 方法，但不构成完整同硬件产品对照。",
+   "metrics_and_settings": "50 台服务器集群，每台双核 2.1GHz Xeon、4GB RAM、千兆网、两块 SATA；35 台客户端机模拟 250 个并发客户端；服务日志与 snapshot 分盘；每客户端至少 100 个 outstanding 请求，最大在途 2,000。采样完成操作吞吐；Table 2 报 create/s 与单 worker 平均延迟；Table 3 报屏障完成秒数。",
+   "reported_results": {
+    "evidence_location": "PDF 第 10 页 Figure 5/Table 1；第 11 页 Figure 6-8；第 12 页 Table 2-3。",
+    "table1_ops_per_second": [
+     {
+      "servers": 3,
+      "reads_100pct": 87000,
+      "reads_0pct": 21000
+     },
+     {
+      "servers": 5,
+      "reads_100pct": 165000,
+      "reads_0pct": 18000
+     },
+     {
+      "servers": 7,
+      "reads_100pct": 257000,
+      "reads_0pct": 14000
+     },
+     {
+      "servers": 9,
+      "reads_100pct": 296000,
+      "reads_0pct": 12000
+     },
+     {
+      "servers": 13,
+      "reads_100pct": 460000,
+      "reads_0pct": 8000
+     }
+    ],
+    "table2_single_worker_create_latency_ms": {
+     "3 servers": 1.2,
+     "9 servers": 1.4
+    },
+    "failure_recovery": "5 节点、30% 写负载故障试验中，作者观察到 leader 选举少于 200ms；Figure 8 展示 follower/leader 故障与恢复时的吞吐变化。",
+    "authors_claim": "本地读不走 atomic broadcast，读比写吞吐高；扩展节点数增加容错能力但也影响 broadcast 性能。"
+   },
+   "limitations": [
+    "论文使用 50 台服务器的 2010 年硬件；本科简化实现的绝对吞吐无法与论文数字直接比较。",
+    "读写混合比例、请求 outstanding 数和客户端分布显著影响结果；Table 1 的极端读/写数字不能外推到任意混合负载。",
+    "leader-only 对照说明读本地化的重要性，不代表与其他协调系统同功能、同硬件的全面对比。",
+    "论文的软件链接是旧 Hadoop/ZooKeeper 地址；本轮没有确认对应历史源码版本，artifact 版本状态待核验。"
+   ],
+   "key_terms": [
+    {
+     "term": "atomic broadcast",
+     "explanation": "让复制节点以相同顺序接受更新的广播协议，是写操作一致性的成本来源。"
+    },
+    {
+     "term": "quorum",
+     "explanation": "多数副本参与即可继续决定更新；少数 follower 故障时仍可服务。"
+    },
+    {
+     "term": "watch",
+     "explanation": "客户端订阅节点变化通知，避免高频轮询配置状态。"
+    }
+   ],
+   "minimum_reproduction": "用本机 3 个进程模拟 ZooKeeper ensemble，持久日志+leader 顺序提交写；生成 1KB 请求，分别测本地读与经 leader 写，并把所有读改为 leader-only 作 Figure 6 风格对照。使用 1-5 个客户端进程和 1,000 次操作，报告吞吐、p50/p95 延迟；故障注入只杀一个 follower，观察是否继续提交。该方案是协调原语教学模型，不等同于 Zab 或 ZooKeeper。",
+   "reproduction_status_reason": "可做简化复现：协议/负载/图表指标详细，但完整 50 机环境及原始软件版本不可在本科环境复建；可用小规模多进程原型重现本地读与 leader 写的方向性差异。",
+   "artifact_status": {
+    "code": "PDF 第 10 页脚注称 Java/C client 实现公开于 Hadoop ZooKeeper 站点；历史 tag 未核验",
+    "data": "合成请求，无外部数据",
+    "hardware": "原实验 50 台；简化复现本机多进程即可",
+    "license": "USENIX PDF 可访问；未核验再分发许可，未放入包内"
+   },
+   "separation": {
+    "reported": "吞吐、延迟、<200ms leader election 均是论文原文报告。",
+    "proposed": "本机 3 进程模型是拟做简化复现。",
+    "locally_tested": "未编写或运行共识原型。"
+   },
+   "source_url": "https://www.usenix.org/legacy/events/atc10/tech/full_papers/Hunt.pdf"
+  },
+  {
+   "paper_id": "VA-001",
+   "title": "seaborn: statistical data visualization",
+   "reading_status": "可尝试复现",
+   "summary_basis": "已读取 JOSS 全文（4 页，CC BY 4.0，PDF 已合法随包收录）；示例与数据集在 PDF 第 2 页 Figure 1，软件信息/许可在第 1 页。",
+   "research_question": "如何在 Matplotlib 之上提供面向数据集、语义映射与统计变换的高层 API，同时保留足够灵活性来产生可发表图形？",
+   "method_flow": [
+    "用 DataFrame 中的列映射 x/y/hue/style/size 等视觉属性，函数根据变量类型自动选择统计/编码行为。",
+    "axes-level 函数绘制单坐标轴；figure-level 函数创建 FacetGrid 等条件分面布局，并组合多个 axes-level 图。",
+    "把数据整理、统计估计与图形样式分离；Figure 1 展示 relplot 对 fmri 示例数据按 region 分面、按 event 区分线型/颜色。"
+   ],
+   "dataset": {
+    "name": "seaborn 文档内置示例数据 fmri",
+    "task": "示例以 timepoint 为 x、signal 为 y，event 作 hue/style，region 作 column facet（PDF 第 2 页 Figure 1）。",
+    "acquisition": "论文代码 `sns.load_dataset(\"fmri\")` 从 seaborn 数据仓库加载；项目源码/数据许可证本轮未独立核验，优先使用用户本机已安装 seaborn 附带/可访问的示例数据。离线时可用合成列（timepoint、signal、event、region）复现 API 流程。"
+   },
+   "baselines": "这是一篇软件描述/方法展示论文，没有受控性能基线或与其他绘图库的 benchmark；不能捏造数值比较。",
+   "metrics_and_settings": "作者未报告预测、吞吐、质量评分等定量评价指标；以 API 设计说明与可运行图形示例展示能力。论文示例使用 seaborn v0.11.1（Figure 1 caption）。",
+   "reported_results": {
+    "evidence_location": "PDF 第 1 页（软件/版本/CC BY 4.0 许可）；第 2 页示例代码和 Figure 1。",
+    "authors_report": "示例图展示 declarative API、semantic mappings、按 region 分面、误差线聚合与 theme control 等能力；这是功能展示，不是比较实验。"
+   },
+   "limitations": [
+    "论文是软件包说明短文，未提供独立 benchmark、样本量推断或显著性检验。",
+    "高层 API 对常见统计图效率高；复杂自定义图仍需 Matplotlib object-oriented 接口（论文第 3 页）。",
+    "内置数据加载依赖外网或本地缓存，复现时需预先准备数据或生成合成数据。"
+   ],
+   "key_terms": [
+    {
+     "term": "semantic mapping",
+     "explanation": "把数据变量映射到颜色、形状、线型等视觉属性，让图形编码由字段含义驱动。"
+    },
+    {
+     "term": "axes-level / figure-level",
+     "explanation": "前者在已有坐标轴画一张图；后者负责分面、布局和图例等整张图级别管理。"
+    },
+    {
+     "term": "faceting",
+     "explanation": "按一个或多个类别变量拆成多个小图，便于比较子群。"
+    }
+   ],
+   "minimum_reproduction": "按 Figure 1 构造 2 个 region × 2 个 event 的合成时序 DataFrame；用 seaborn v0.11.1+ relplot 生成分面线图，给每组添加均值/置信区间或使用当前版本支持的 errorbar 接口，并保存 PNG；与 Matplotlib 手工 subplot 版本比较代码行数和出错点，结果只讨论实现便利性，不宣称绘图质量客观提升。",
+   "reproduction_status_reason": "可尝试复现：软件/许可和示例代码清晰，数据结构可合成；需注意当前 seaborn API 与论文 v0.11.1 的参数差异。",
+   "artifact_status": {
+    "code": "JOSS 软件论文；本轮可读全文，源码链接/精确 tag 未核验",
+    "data": "示例 fmri 数据或合成等价数据；真实数据再分发许可需另行核验",
+    "hardware": "普通 Python 环境即可；无特殊硬件",
+    "license": "文章 CC BY 4.0；PDF 已按许可存于 pdfs/seaborn_joss.pdf"
+   },
+   "separation": {
+    "reported": "论文只报告软件功能与示例，不报告量化优劣。",
+    "proposed": "合成数据绘图流程是拟复现；版本/API 兼容性需记录。",
+    "locally_tested": "本轮未运行代码。"
+   },
+   "source_url": "https://doi.org/10.21105/joss.03021"
+  }
+ ],
+ "notes": [
+  "本文件只包含从所列全文定位的证据；并非全文可取的 V1 精选论文仍只按 V1 的摘要依据解读。",
+  "复现状态表示本科阶段方案可操作性，不代表本轮已运行实验。"
+ ]
+}

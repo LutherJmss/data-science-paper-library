@@ -1,0 +1,151 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-19",
+ "scope": {
+  "purpose": "本科论文选题比较，不替用户决定毕业论文题目。",
+  "themes": [
+   "岗位文本与技能提取",
+   "人才与岗位的多特征匹配",
+   "推荐与排序效果评估"
+  ],
+  "search_status": "V1/V1.1 后发现预算已超上限 1 次，核验预算 160/160；本专题未再请求外部搜索/核验。缺少可由本轮证据确认的、许可明确的真实岗位-求职者配对数据。"
+ },
+ "papers": [
+  {
+   "paper_id": "DM-005",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "role": "文本表示/技能名称语义归一化的候选方法基础",
+   "evidence": "正式论文关联 arXiv 预印本；V1 记录已核验。该论文不是招聘数据或职位匹配效果研究，不能用作岗位模型的直接效果证据。"
+  },
+  {
+   "paper_id": "AP-005",
+   "title": "Wide & Deep Learning for Recommender Systems",
+   "role": "稀疏交叉特征+稠密泛化特征融合的排序方法基础",
+   "evidence": "V1 arXiv API 批量核验记录。Google Play 推荐场景，不是人才招聘数据；可借鉴结构，不能外推招聘效果。"
+  },
+  {
+   "paper_id": "AP-011",
+   "title": "Item-based collaborative filtering recommendation algorithms",
+   "role": "协同过滤推荐基线",
+   "evidence": "V1 Crossref DOI 核验。为一般物品推荐方法，不含岗位技能画像数据。"
+  },
+  {
+   "paper_id": "AP-007",
+   "title": "Recommender systems survey",
+   "role": "推荐系统方法与评价背景综述",
+   "evidence": "V1 Crossref 题名/作者复核；Knowledge-Based Systems 2013。适合作评价框架背景，不是岗位专门研究。"
+  },
+  {
+   "paper_id": "DE-003",
+   "title": "Blocking and Filtering Techniques for Entity Resolution",
+   "role": "候选人/岗位实体消歧与去重的可选背景",
+   "evidence": "V1 Crossref DOI 复验；该综述讨论通用实体分辨，不提供招聘标签。"
+  }
+ ],
+ "method_comparison": [
+  {
+   "method": "关键词/词项匹配（TF-IDF、BM25、技能词典/同义词表）",
+   "paper_ids": [
+    "DE-010",
+    "DM-005"
+   ],
+   "data_and_labels": "主库论文不含岗位-候选人配对数据或招聘标签。专题方案用合成岗位 JD、合成技能标签与人工编写的技能别名表；每对记录可生成相关性等级 0-2。",
+   "baseline": "技能词典精确命中 + TF-IDF/BM25；标题、技能、年限字段可先做加权求和。",
+   "ranking_metrics": "NDCG@K、MRR、Recall@K / Precision@K，按查询岗位分组计算；必须固定候选池与相关性标注。",
+   "classification_metrics": "若把匹配分数阈值化为匹配/不匹配，报告 PR-AUC、F1、Precision、Recall，并固定阈值选择方法；不与排序指标混比。",
+   "implementation_cost": "低：可完全本地实现；需维护技能词典、同义词和文本清洗。",
+   "main_limitations": "同义表达、上下文、否定/熟练度和技能迁移难处理；词典覆盖不足产生漏召回，JD 高频模板词导致虚假匹配。"
+  },
+  {
+   "method": "向量相似度（Sentence-BERT/通用文本向量 + cosine）",
+   "paper_ids": [
+    "DM-005"
+   ],
+   "data_and_labels": "BERT 论文训练数据是通用语言预训练任务，不是招聘匹配。没有经本轮许可核验的公开招聘标注集；可先用合成 JD/技能描述并人工标注。",
+   "baseline": "岗位文本与候选技能画像分别编码，cosine 相似度排序；以 TF-IDF/BM25 作同一候选池上的基线。",
+   "ranking_metrics": "NDCG@K、MRR、Recall@K / Precision@K；向量方法与词项方法必须用同一岗位查询、候选池和标注。",
+   "classification_metrics": "对固定阈值匹配分类报告 PR-AUC/F1 等；阈值在验证集选定，不能在测试集调参。",
+   "implementation_cost": "中：需要预训练模型推理依赖；本地可冻结编码器，不训练大模型。",
+   "main_limitations": "语义接近不代表资历/年限/证书合格；向量模型可能压平硬约束，领域迁移与偏见风险明显；BERT 论文不证明招聘效果。"
+  },
+  {
+   "method": "多特征融合（硬约束过滤 + 文本分数 + 结构字段 + Wide & Deep 式交叉）",
+   "paper_ids": [
+    "AP-005",
+    "AP-011",
+    "AP-007",
+    "DE-003"
+   ],
+   "data_and_labels": "Wide & Deep 在 Google Play 推荐中验证，item-CF 用一般物品交互；均不是招聘/求职者数据。专题阶段无可信真实配对标签，建议先用可追溯的合成记录并标注其仅供方法验证。",
+   "baseline": "规则硬过滤（必备技能/地点/最低年限）+ TF-IDF；再比较线性加权融合与轻量 logistic/GBDT。若缺少交互日志，不应用协同过滤冒充有监督招聘匹配。",
+   "ranking_metrics": "优先 NDCG@K/MRR；另报告各岗位组 Recall@K。离线结果只在相同候选池/标注方案下比较。",
+   "classification_metrics": "如果任务定义为是否满足岗位要求，使用 PR-AUC、F1、Precision/Recall、混淆矩阵；正负样本比例需披露。",
+   "implementation_cost": "中：需要设计字段权重、缺失值规则和防止泄漏的按岗位/职位家族切分；交互式协同过滤则需要真实行为日志。",
+   "main_limitations": "特征权重与标签质量决定结果；曝光偏差、选择偏差、个人敏感属性与招聘公平风险；无真实标签时只能验证代码流程，不得宣称具备职业推荐有效性。"
+  }
+ ],
+ "data_plan": {
+  "available_verified_real_data": false,
+  "reason": "当前 160 次核验请求预算已耗尽；没有找到已在现有日志中确认开放许可且含求职者/岗位相关性标签的真实数据集。",
+  "minimum_safe_dataset": {
+   "type": "人工构造的合成数据",
+   "size": "20 个岗位 × 60 个合成候选画像，字段与标签都显式标注为合成",
+   "fields": [
+    "岗位族",
+    "技能必备/加分列表",
+    "年限区间",
+    "地点",
+    "候选技能",
+    "经验年限",
+    "匹配相关性等级0-2"
+   ],
+   "leakage_control": "按岗位族 group split；词典构造不能读取测试标签；生成记录不对应任何真实个人。",
+   "warning": "只能测试实现和指标计算管线，不能支持真实招聘有效性或公平性结论。"
+  }
+ },
+ "topic_candidates": [
+  {
+   "title": "基于技能词典与 TF-IDF 的可解释岗位匹配原型",
+   "minimum_function": "合成 JD/候选技能录入、同义词归一、硬约束筛选、BM25/TF-IDF 排序、解释命中技能",
+   "data_source": "小型合成岗位和候选技能档案；无真实个人资料",
+   "difficulty": "低",
+   "experiment": "固定 20 个岗位候选池与人工相关性等级；比较精确词项 vs 同义词扩展，报告 NDCG@5、Recall@5、运行时；另做 2 轮人工标注一致性检查",
+   "uncertainty": "合成标签不代表真实招聘；技能别名表覆盖有限"
+  },
+  {
+   "title": "向量语义相似度与关键词基线的岗位文本匹配比较",
+   "minimum_function": "同一合成岗位/候选文本分别用 BM25 与冻结句向量排序，提供 Top-K 与命中解释",
+   "data_source": "沿用合成文本；记录模型名称/版本/权重来源和许可。若无本地可用模型则退化为词袋法，不下载未核验模型",
+   "difficulty": "中",
+   "experiment": "按岗位分组固定切分，比较 NDCG@5/MRR/Recall@5；人工改写同义表达作为鲁棒性子集",
+   "uncertainty": "本轮未核验招聘语料许可；向量语义分数可能忽略年限/资格硬条件"
+  },
+  {
+   "title": "硬条件过滤与多特征加权的可解释职业推荐",
+   "minimum_function": "先筛必备条件，再融合技能重叠、年限距离、地点和文本相似度，输出分项得分",
+   "data_source": "完全合成岗位与候选画像；禁止采集真实简历或敏感属性",
+   "difficulty": "中",
+   "experiment": "比较仅词项、规则加权、去掉单一特征的消融实验；排序指标 NDCG@K/MRR，阈值分类另报告 PR-AUC/F1；按岗位族 split",
+   "uncertainty": "权重和相关性标签主观；真实数据域外效度与公平性不能从合成数据推断"
+  }
+ ],
+ "recommended_start": {
+  "title": "硬条件过滤 + 可解释技能词项匹配的合成职业推荐原型",
+  "reason": "无需训练大模型、外部 API 或真实简历；实现成本低至中，能建立清晰 TF-IDF/BM25 基线和可复核的分项解释，并保留后续替换公开合规数据的接口。",
+  "baseline": "技能词典精确命中 + TF-IDF/BM25 排序；同一候选池比较硬条件过滤开/关和同义词扩展开/关。",
+  "scope_warning": "这是本科选题候选建议，不是用户最终论文题目；使用合成数据只能验证方法管线，不能作现实招聘效果声明。"
+ },
+ "budget_and_gaps": {
+  "discovery_total_actual": 49,
+  "discovery_cap": 48,
+  "verify_actual": 160,
+  "verify_cap": 160,
+  "overrun_note": "本轮 Exa 三次深读定向搜索在 sent-state 落盘前实际执行，之后补记；实际发现型调用超上限 1 次。自此停止所有外部调用。",
+  "unverified": [
+   "真实岗位文本数据集的再分发许可",
+   "真实候选人-岗位配对标签",
+   "招聘任务上的模型基准分数",
+   "BERT/Wide&Deep 当前可复用实现的精确版本与许可"
+  ]
+ }
+}

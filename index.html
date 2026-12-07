@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据科学与大数据技术论文库</title>
+<meta name="description" content="1000 篇经来源核验的中英文数据科学与大数据论文，覆盖 8 个方向；另含数学建模与网络安全独立专题。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">📚 数据科学与大数据技术论文库</a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="featured.html">重点论文</a>
+      <a href="analyses.html">深度分析</a>
+      <a href="library.html">论文库</a>
+      <a href="deep-reads.html">重点论文深读</a>
+      <a href="career-topic.html">职业推荐专题</a>
+      <a href="ai-supplement.html">AI 方向补充</a>
+      <a href="math-supplement.html">数学方向补充</a>
+      <a href="math-modeling.html" class="nav-math-modeling">数学建模重点</a>
+      <a href="cybersecurity.html" class="nav-cybersecurity">网络安全重点</a>
+      <a href="about.html">数据与说明</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+  <div class="container">
+    <h1>数据科学与大数据技术论文库</h1>
+    <p class="hero-sub">统计学习 · 数据挖掘 · 数据工程与治理 · 分布式存储与计算 · 流处理 · 数据库与湖仓 · 可视化 · 行业应用</p>
+    <p class="hero-note">面向检索、判断与持续阅读的本地研究工具；所有主库条目均经来源核验。</p>
+    <div class="hero-ledger" aria-label="数据集状态">
+      <span><strong>1000</strong> 主库记录</span><span><strong>142</strong> 数学建模</span><span><strong>254</strong> 网络安全</span><span><strong>101</strong> 专题重叠</span>
+    </div>
+    <div class="stats" id="stats" aria-label="收录统计">
+      <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label">核验收录</span></div>
+      <div class="stat"><span class="stat-num" id="stat-featured">—</span><span class="stat-label">重点推荐</span></div>
+      <div class="stat"><span class="stat-num" id="stat-directions">—</span><span class="stat-label">研究方向</span></div>
+      <div class="stat"><span class="stat-num" id="stat-langs">—</span><span class="stat-label">中英双语</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>浏览入口</h2>
+      <p>每个板块独立成页，按需进入；主库与数学建模、网络安全两个专题分别计数，专题重叠不并入主库。</p>
+    </div>
+    <div class="entry-grid">
+      <a class="entry-card" href="featured.html"><strong>重点论文</strong><span>22 篇精选，含研究问题、主要贡献与适合谁读</span></a>
+      <a class="entry-card" href="library.html"><strong>论文库</strong><span>1000 篇，可按题名/作者/DOI 搜索与多维筛选</span></a>
+      <a class="entry-card" href="deep-reads.html"><strong>重点论文深读</strong><span>全文级深读卡，含证据页码、基线与最小复现任务</span></a>
+      <a class="entry-card" href="career-topic.html"><strong>职业推荐专题</strong><span>岗位技能画像、匹配与排序的选题候选</span></a>
+      <a class="entry-card" href="ai-supplement.html"><strong>AI 方向补充</strong><span>按主题分组的已核验主库论文交叉视图</span></a>
+      <a class="entry-card" href="math-supplement.html"><strong>数学方向补充</strong><span>统计、优化、数值计算、图论与信息论工具视图</span></a>
+      <a class="entry-card" href="math-modeling.html"><strong>数学建模重点</strong><span>142 篇，含国赛官方展示案例与方法论文</span></a>
+      <a class="entry-card" href="cybersecurity.html"><strong>网络安全重点</strong><span>254 篇，防御性安全研究与逐篇分析</span></a>
+      <a class="entry-card" href="about.html"><strong>数据与说明</strong><span>数据源、核验方式、开放全文与当前达标状态</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>方向覆盖</h2>
+      <p>达标条件：某方向 2021–2026 年论文须同时达到该方向篇数的 50% 且不少于 15 篇。当前 8/8 方向达标；全库近年论文 691 篇，加权近年率 69.1%。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="topic-table coverage-table">
+        <thead><tr><th>方向</th><th>总篇数</th><th>2021–2026</th><th>达标线</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>统计学习与机器学习</td><td>277</td><td>189</td><td>≥ 139</td><td>达标</td></tr>
+          <tr><td>数据挖掘</td><td>177</td><td>120</td><td>≥ 89</td><td>达标</td></tr>
+          <tr><td>数据工程与治理</td><td>79</td><td>51</td><td>≥ 40</td><td>达标</td></tr>
+          <tr><td>分布式存储与计算</td><td>141</td><td>102</td><td>≥ 71</td><td>达标</td></tr>
+          <tr><td>流处理与实时分析</td><td>92</td><td>65</td><td>≥ 46</td><td>达标</td></tr>
+          <tr><td>数据库与湖仓</td><td>142</td><td>109</td><td>≥ 71</td><td>达标</td></tr>
+          <tr><td>可视化与分析</td><td>48</td><td>31</td><td>≥ 24</td><td>达标</td></tr>
+          <tr><td>行业应用</td><td>44</td><td>24</td><td>≥ 22</td><td>达标</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>数据科学与大数据技术论文库 · 本地静态研究工具 · 更新于 2026-11-27</p>
+    <p class="footer-small">第三方书目信息按纯文本展示；外部链接仅作原文入口，不收集任何数据。</p>
+  </div>
+</footer>
+
+<script src="data/offline-data.js?v=7e81f5df26ff" defer></script>
+<script src="js/app.js?v=1daa65bfd2e1" defer></script>
+</body>
+</html>

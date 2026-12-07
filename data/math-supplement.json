@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-11-23",
+ "status": "local-cache-supplement",
+ "scope": {
+  "title": "数据科学相关数学",
+  "description": "从统计/概率、优化、数值计算、图论与信息论等数学工具视角组织已核验主库论文。2026-11-23 扩容后补充了 FDR、生存分析、AIC、SVR、ADMM、压缩感知、Savitzky–Golay、万能逼近等数学基础文献。此专题与 AI、数据挖掘等方向交叉，同一论文可在多个专题中引用；专题条数不等于新增论文数。",
+  "boundary": "优先收录主库中可明确联系到数据科学方法的论文；纯数学分支（如抽象代数、数论、几何）本地主库覆盖不足，不以一般算法论文冒充纯数学研究。",
+  "uniqueVerifiedPaperCount": 51,
+  "crossCitationNote": "数学专题内允许同一论文跨统计、优化、图论等工具类别重复引用；按稳定 ID 去重后专题论文为 51 篇（共 58 次组内引用）。这些都是已有主库记录，不新增主库收录数。"
+ },
+ "verifiedGroups": [
+  {
+   "id": "statistics-probability",
+   "title": "统计、概率与统计学习",
+   "description": "回归、稀疏统计、缺失数据推断、概率建模与统计学习基础。",
+   "paperIds": [
+    "ML-028",
+    "ML-058",
+    "ML-053",
+    "ML-064",
+    "ML-069",
+    "DE-012",
+    "ML-062",
+    "DM-015",
+    "ML-065",
+    "ML-071",
+    "ML-070",
+    "ML-060",
+    "ML-061",
+    "ML-082"
+   ]
+  },
+  {
+   "id": "linear-algebra-optimization",
+   "title": "线性代数、优化与数值方法",
+   "description": "凸/稀疏优化、随机优化、核方法、矩阵分解与数值/迭代算法。部分论文是机器学习应用，不是数值分析理论论文。",
+   "paperIds": [
+    "ML-064",
+    "ML-066",
+    "ML-051",
+    "AP-009",
+    "DM-011",
+    "DM-022",
+    "ML-055",
+    "ML-057",
+    "ML-074"
+   ]
+  },
+  {
+   "id": "numerical-computing",
+   "title": "数值计算与可扩展算法",
+   "description": "迭代算法、近似计算及大规模数据分析的计算复杂性视角。",
+   "paperIds": [
+    "DM-011",
+    "DM-015",
+    "DM-017",
+    "DC-001",
+    "DC-008",
+    "ML-072",
+    "ML-080",
+    "ML-075",
+    "ML-081"
+   ],
+   "coverageNote": "当前主库以数据算法/系统论文为主，数值稳定性、误差界、条件数等专门分析论文缺少已核验覆盖。"
+  },
+  {
+   "id": "graph-theory",
+   "title": "图论、网络科学与图学习",
+   "description": "网络社区、图切割、图表示和图神经网络；属于离散数学/图论在数据科学中的应用交叉。",
+   "paperIds": [
+    "DM-001",
+    "DM-003",
+    "DM-006",
+    "DM-007",
+    "DM-008",
+    "DM-009",
+    "DM-010",
+    "DM-012",
+    "DM-017",
+    "DM-020",
+    "DM-022"
+   ]
+  },
+  {
+   "id": "information-theory",
+   "title": "信息论与压缩感知",
+   "description": "压缩感知给出稀疏信号在欠采样下的恢复条件，属于信息论/信号处理的数学基础；编码理论与信道容量仍无已核验主库条目。",
+   "paperIds": [
+    "ML-059"
+   ],
+   "coverageNote": "已补入压缩感知（Candès–Romberg–Tao, 2006）作为信息论/信号处理交叉基础；信道编码、率失真理论仍缺已核验条目。"
+  },
+  {
+   "id": "cross-disciplinary-models",
+   "title": "数学模型在数据科学中的交叉应用",
+   "description": "机器学习模型、集成、异常检测与推荐中的数学方法。",
+   "paperIds": [
+    "ML-044",
+    "ML-047",
+    "ML-048",
+    "ML-062",
+    "DM-018",
+    "AP-004",
+    "AP-005",
+    "AP-011",
+    "ML-067",
+    "ML-068",
+    "ML-033",
+    "ML-030",
+    "ML-083",
+    "ML-074"
+   ]
+  }
+ ],
+ "cachedCandidates": {
+  "status": "待核验",
+  "source": "本地文件 .research/candidates_en.json 与 .research/candidates_zh.json（V1 搜索缓存）；本轮没有执行外部请求。缓存中的题名、年份、DOI、出版版本、来源页和许可均未在本次数学专题中重新复核，不作为已核验论文。",
+  "notice": "候选仅用于后续复核线索，不计入主库、AI 专题或本专题的已核验条目，不生成 DOI 外链。与主库及 AI 缓存按 DOI/规范化题名去重后仅列本专题独有缓存线索。搜索预算已耗尽。",
+  "items": [
+   {
+    "year": 1977,
+    "title": "The Measurement of Observer Agreement for Categorical Data",
+    "cachedDoi": "10.2307/2529310",
+    "topic": "统计/一致性测量"
+   },
+   {
+    "year": 2018,
+    "title": "Density Estimation for Statistics and Data Analysis",
+    "cachedDoi": "10.1201/9781315140919",
+    "topic": "统计/密度估计",
+    "displayNote": "需核对具体版次与出版年份；缓存年份可能是重印/电子版年份"
+   },
+   {
+    "year": 1991,
+    "title": "Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations",
+    "cachedDoi": "10.2307/2297968",
+    "topic": "统计/计量经济学"
+   },
+   {
+    "year": 2000,
+    "title": "Inference of Population Structure Using Multilocus Genotype Data",
+    "cachedDoi": "10.1093/genetics/155.2.945",
+    "topic": "统计推断/群体遗传"
+   },
+   {
+    "year": 2009,
+    "title": "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data",
+    "cachedDoi": "10.1093/bioinformatics/btp616",
+    "topic": "统计/基因表达数据分析"
+   },
+   {
+    "year": 2014,
+    "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+    "cachedDoi": "10.1186/s13059-014-0550-8",
+    "topic": "统计/高维生物数据"
+   }
+  ]
+ },
+ "coverageGaps": [
+  "数学分析、抽象代数、数论、几何等纯数学分支暂无足够主库覆盖。",
+  "数值线性代数、误差分析、条件数、数值稳定性与优化收敛理论的专门论文不足；现有记录多为 AI/大数据算法应用。",
+  "信息论方面缺少已核验的 Shannon 信息论/编码理论基础文献；当前列出的是相关表示学习交叉文献。",
+  "本轮预算为发现 49/48、核验 160/160；不发起新的搜索或来源核验。"
+ ]
+}

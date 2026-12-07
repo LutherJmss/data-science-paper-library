@@ -1,0 +1,50 @@
+{
+  "created": "2026-11-26",
+  "supersedes": "main_expansion_plan_300.json",
+  "reason": "The proportional +300 target amplified an existing imbalance: ML grew from ~42% to 48.5% of the library while four directions (stream processing, distributed systems, databases, governance) kept almost no recent papers. Completion is now measured per direction instead of by total count.",
+  "recent_years": [2021, 2026],
+  "directions": ["统计学习与机器学习", "数据挖掘", "数据工程与治理", "分布式存储与计算", "流处理与实时分析", "数据库与湖仓", "可视化与分析", "行业应用"],
+  "min_recent_ratio": {"numerator": 1, "denominator": 2},
+  "target_main_total": 1000,
+  "rule": "Each direction is COMPLETE only if its 2021-2026 paper count is at least 50% of that direction's size AND at least 15 papers. Both conditions must hold.",
+  "min_recent_fraction": 0.5,
+  "min_recent_absolute": 15,
+  "old_quota_abandoned": {
+    "target_net_new": 300,
+    "projected_total": 660,
+    "note": "The +300 total is retired as a completion criterion. It remains as a historical record of the 2026-11-26 expansion round."
+  },
+  "baseline_measured": {
+    "blocker_at_baseline": "The local candidate cache could not fill the 2026-11-26 coverage gap. An independent re-screen of all 1,607 pool entries (1,435 not yet in the library) found zero genuine recent candidates in the deficit directions; the remaining hits were biomedical databases, point-cloud detection, or edge-computing mis-hits.",
+    "authorization_needed_at_baseline": {
+      "what": "New Crossref discovery searches restricted to the deficit directions",
+      "why": "the discovery budget was exhausted at 760/760",
+      "note": "Verification budget could verify candidates but could not substitute for discovery."
+    },
+    "date": "2026-11-26",
+    "main_total": 571,
+    "per_direction": {
+      "统计学习与机器学习": {"total": 277, "recent": 189, "older": 88},
+      "数据挖掘": {"total": 83, "recent": 26, "older": 57},
+      "数据工程与治理": {"total": 33, "recent": 5, "older": 28},
+      "分布式存储与计算": {"total": 44, "recent": 5, "older": 39},
+      "流处理与实时分析": {"total": 27, "recent": 0, "older": 27},
+      "数据库与湖仓": {"total": 40, "recent": 7, "older": 33},
+      "可视化与分析": {"total": 23, "recent": 6, "older": 17},
+      "行业应用": {"total": 44, "recent": 24, "older": 20}
+    },
+    "non_ml_recent_total": 73,
+    "non_ml_total": 294
+  },
+  "gap_at_baseline": {
+    "统计学习与机器学习": 0,
+    "数据挖掘": 16,
+    "数据工程与治理": 12,
+    "分布式存储与计算": 17,
+    "流处理与实时分析": 15,
+    "数据库与湖仓": 13,
+    "可视化与分析": 9,
+    "行业应用": 0,
+    "total_recent_gap": 82
+  }
+}

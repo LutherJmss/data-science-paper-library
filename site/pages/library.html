@@ -1,0 +1,45 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">主库全量 · {{MAIN_COUNT}} 篇</p>
+        <h1>论文库</h1>
+        <p>支持按中英文题名、作者、DOI 搜索；可按方向、年份、语言与文献类型筛选。</p>
+      </div>
+    </div>
+    <form class="filters" id="filters" onsubmit="return false;">
+      <div class="search-row">
+        <label class="sr-only" for="search-input">搜索论文</label>
+        <input type="search" id="search-input" placeholder="搜索题名 / 作者 / DOI，例如：MapReduce、郭志懋、10.1145/1327452.1327492" autocomplete="off">
+        <button type="button" id="clear-btn" class="btn-ghost" hidden>清除</button>
+      </div>
+      <div class="filter-row">
+        <label for="f-sort">排序
+          <select id="f-sort"><option value="newest">最新 → 最旧</option><option value="oldest">最旧 → 最新</option><option value="title">题名 A–Z</option><option value="cites">被引高 → 低</option></select>
+        </label>
+        <label for="f-direction">方向
+          <select id="f-direction"><option value="">全部方向</option></select>
+        </label>
+        <label for="f-year">年份
+          <select id="f-year"><option value="">全部年份</option></select>
+        </label>
+        <label for="f-language">语言
+          <select id="f-language">
+            <option value="">全部语言</option>
+            <option value="zh">中文</option>
+            <option value="en">英文</option>
+          </select>
+        </label>
+        <label for="f-type">文献类型
+          <select id="f-type"><option value="">全部类型</option></select>
+        </label>
+      </div>
+    </form>
+    <div class="library-actions"><p class="result-count" id="result-count" aria-live="polite"></p><div class="library-bulk-actions"><button type="button" class="btn-ghost btn-small" id="expand-years">展开全部年份</button><button type="button" class="btn-ghost btn-small" id="collapse-years">折叠全部年份</button></div></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden>
+      <p>😕 没有找到符合条件的论文。</p>
+      <p class="empty-sub">请调整关键词或筛选条件，也可以点击“清除”重置。</p>
+    </div>
+  </div>
+</section>

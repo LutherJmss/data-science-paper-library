@@ -1,0 +1,54 @@
+<section class="hero">
+  <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+  <div class="container">
+    <h1>数据科学与大数据技术论文库</h1>
+    <p class="hero-sub">统计学习 · 数据挖掘 · 数据工程与治理 · 分布式存储与计算 · 流处理 · 数据库与湖仓 · 可视化 · 行业应用</p>
+    <p class="hero-note">面向检索、判断与持续阅读的本地研究工具；所有主库条目均经来源核验。</p>
+    <div class="hero-ledger" aria-label="数据集状态">
+      <span><strong>{{MAIN_COUNT}}</strong> 主库记录</span><span><strong>{{MATH_COUNT}}</strong> 数学建模</span><span><strong>{{CYBER_COUNT}}</strong> 网络安全</span><span><strong>{{OVERLAP}}</strong> 专题重叠</span>
+    </div>
+    <div class="stats" id="stats" aria-label="收录统计">
+      <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label">核验收录</span></div>
+      <div class="stat"><span class="stat-num" id="stat-featured">—</span><span class="stat-label">重点推荐</span></div>
+      <div class="stat"><span class="stat-num" id="stat-directions">—</span><span class="stat-label">研究方向</span></div>
+      <div class="stat"><span class="stat-num" id="stat-langs">—</span><span class="stat-label">中英双语</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>浏览入口</h2>
+      <p>每个板块独立成页，按需进入；主库与数学建模、网络安全两个专题分别计数，专题重叠不并入主库。</p>
+    </div>
+    <div class="entry-grid">
+      <a class="entry-card" href="featured.html"><strong>重点论文</strong><span>{{FEATURED_COUNT}} 篇精选，含研究问题、主要贡献与适合谁读</span></a>
+      <a class="entry-card" href="library.html"><strong>论文库</strong><span>{{MAIN_COUNT}} 篇，可按题名/作者/DOI 搜索与多维筛选</span></a>
+      <a class="entry-card" href="deep-reads.html"><strong>重点论文深读</strong><span>全文级深读卡，含证据页码、基线与最小复现任务</span></a>
+      <a class="entry-card" href="career-topic.html"><strong>职业推荐专题</strong><span>岗位技能画像、匹配与排序的选题候选</span></a>
+      <a class="entry-card" href="ai-supplement.html"><strong>AI 方向补充</strong><span>按主题分组的已核验主库论文交叉视图</span></a>
+      <a class="entry-card" href="math-supplement.html"><strong>数学方向补充</strong><span>统计、优化、数值计算、图论与信息论工具视图</span></a>
+      <a class="entry-card" href="math-modeling.html"><strong>数学建模重点</strong><span>{{MATH_COUNT}} 篇，含国赛官方展示案例与方法论文</span></a>
+      <a class="entry-card" href="cybersecurity.html"><strong>网络安全重点</strong><span>{{CYBER_COUNT}} 篇，防御性安全研究与逐篇分析</span></a>
+      <a class="entry-card" href="about.html"><strong>数据与说明</strong><span>数据源、核验方式、开放全文与当前达标状态</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>方向覆盖</h2>
+      <p>达标条件：某方向 2021–2026 年论文须同时达到该方向篇数的 50% 且不少于 15 篇。当前 {{DIRECTIONS_COMPLETE}}/{{DIRECTIONS_TOTAL}} 方向达标；全库近年论文 {{RECENT_COUNT}} 篇，加权近年率 {{WEIGHTED_RECENT}}。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="topic-table coverage-table">
+        <thead><tr><th>方向</th><th>总篇数</th><th>2021–2026</th><th>达标线</th><th>状态</th></tr></thead>
+        <tbody>
+{{DIRECTION_ROWS}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

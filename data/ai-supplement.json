@@ -1,0 +1,202 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-11-23",
+ "status": "verified-groups-expanded-plus-cached-candidates",
+ "mainLibrary": {
+  "description": "以下论文来自已核验的 data/papers.json。题名、作者、年份、DOI 和原文入口均以主库记录为准。点击条目可按题名返回主库搜索结果。",
+  "groups": [
+   {
+    "id": "foundations",
+    "title": "机器学习基础与深度学习",
+    "paperIds": [
+     "ML-049",
+     "ML-066",
+     "ML-064",
+     "ML-062",
+     "ML-054",
+     "ML-048",
+     "ML-063",
+     "ML-044",
+     "ML-047",
+     "ML-051",
+     "ML-083"
+    ]
+   },
+   {
+    "id": "vision-detection",
+    "title": "视觉识别与目标检测",
+    "paperIds": [
+     "ML-052",
+     "ML-046",
+     "ML-042",
+     "ML-043",
+     "ML-045",
+     "ML-050",
+     "ML-009",
+     "ML-005",
+     "ML-004",
+     "ML-003",
+     "DM-024"
+    ]
+   },
+   {
+    "id": "vision-transformer-multimodal",
+    "title": "视觉 Transformer 与多模态表征",
+    "paperIds": [
+     "ML-006",
+     "ML-021",
+     "ML-017",
+     "ML-036",
+     "ML-018",
+     "ML-019",
+     "ML-016",
+     "ML-011",
+     "ML-078",
+     "ML-079",
+     "ML-077"
+    ]
+   },
+   {
+    "id": "vision-surveys",
+    "title": "注意力与视觉方法综述",
+    "paperIds": [
+     "ML-012",
+     "ML-013",
+     "ML-015",
+     "ML-024"
+    ]
+   },
+   {
+    "id": "language-models",
+    "title": "Transformer、NLP 与语言模型",
+    "paperIds": [
+     "ML-041",
+     "DM-005",
+     "ML-040"
+    ]
+   },
+   {
+    "id": "llm-reasoning-serving",
+    "title": "大模型推理、提示与服务",
+    "paperIds": [
+     "ML-014",
+     "ML-008",
+     "ML-010",
+     "ML-001",
+     "ML-002",
+     "ML-076"
+    ]
+   },
+   {
+    "id": "time-series",
+    "title": "时序与序列表示学习",
+    "paperIds": [
+     "ML-032",
+     "ML-038",
+     "ML-007",
+     "ML-031"
+    ]
+   },
+   {
+    "id": "graph-learning",
+    "title": "图学习与数据挖掘中的 AI",
+    "paperIds": [
+     "DM-001",
+     "DM-003",
+     "DM-006",
+     "DM-007",
+     "DM-008",
+     "DM-009",
+     "DM-010",
+     "DM-012",
+     "DM-013",
+     "DM-011",
+     "DM-018",
+     "ML-074"
+    ]
+   },
+   {
+    "id": "data-mining-foundations",
+    "title": "数据挖掘基础方法",
+    "paperIds": [
+     "DM-002",
+     "DM-023",
+     "DM-016",
+     "DM-004"
+    ]
+   },
+   {
+    "id": "applied-ai",
+    "title": "推荐系统与应用 AI",
+    "paperIds": [
+     "AP-004",
+     "AP-005",
+     "AP-010",
+     "AP-011",
+     "ML-073"
+    ]
+   },
+   {
+    "id": "data-management-ai",
+    "title": "AI 与数据管理",
+    "paperIds": [
+     "DE-002"
+    ]
+   },
+   {
+    "id": "trustworthy-ml",
+    "title": "可信、可解释与泛化",
+    "paperIds": [
+     "ML-025",
+     "ML-023",
+     "ML-039",
+     "ML-020",
+     "ML-027",
+     "ML-026"
+    ]
+   },
+   {
+    "id": "ml-surveys",
+    "title": "机器学习与深度学习教材式综述",
+    "paperIds": [
+     "ML-037",
+     "ML-035",
+     "ML-029",
+     "ML-034",
+     "ML-022",
+     "ML-082"
+    ]
+   },
+   {
+    "id": "scientific-ml",
+    "title": "科学机器学习",
+    "paperIds": [
+     "ML-033",
+     "ML-030",
+     "ML-080",
+     "ML-075",
+     "ML-081"
+    ]
+   }
+  ]
+ },
+ "cachedCandidates": {
+  "status": "待核验",
+  "total": 10,
+  "years": {
+   "2021": 4,
+   "2022": 4,
+   "2023": 2
+  },
+  "source": ".research/candidates_en.json：V1 保存的 Crossref 搜索候选缓存；按 AI 相关题名关键词筛选、DOI 去重，并排除与当前主库 DOI 重复项后的估算。候选未重新核对题名版本、来源页、全文或许可；仅供定位复核，不作为已核验书目。",
+  "notice": "以下为本地筛选后的代表性待核验线索，不是完整文献计量结果；不得计入主库收录、筛选器、CSV、BibTeX 或论文统计。发现额度已用尽，本轮不再发起外部发现请求。",
+  "items": [
+   {
+    "year": 2023,
+    "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing",
+    "venue": "ACM Computing Surveys",
+    "cachedDoi": "10.1145/3560815"
+   }
+  ]
+ }
+}
