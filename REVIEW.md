@@ -402,3 +402,11 @@
 - **交付包**：重建 `dist/data-science-paper-library.zip`，白名单 31 项源码/数据/文档；ZIP 完整性、解压复验 1000/142/254/897 与 CSV/BibTeX 1000 条待打包后复核。SHA-256 与大小记录在 `.research/state.json`（包内文件不自我引用哈希）。
 - **上线目标**：GitHub Pages（静态站点，根目录即站点）。发布前需确认仓库可见性；`pdfs/` 仅含 CC-BY 4.0 的 seaborn_joss.pdf，其余 PDF 未随包分发。
 - **边界**：逐篇分析仍以摘要为证据单位，不声称通读全文或复现结果；方向错配 31 条仅加注记，不改方向计数；29 篇无摘要记录不进入分析页。
+
+## GitHub Pages 部署验收（2026-12-07）
+
+- **仓库**：https://github.com/LutherJmss/data-science-paper-library （Public，完整项目；`.research` 原始缓存、`research/lqo-gate/results/pgdata` 与 `.venv` 由 `.gitignore` 排除）。
+- **站点**：https://lutherjmss.github.io/data-science-paper-library/ ；Pages 源为 `main` 分支根目录，构建状态 `built`。
+- **静态冒烟**：`/`、`/analyses.html`、`/library.html`、`/data/offline-data.js`、`/css/style.css`、`/js/app.js`、`/pdfs/seaborn_joss.pdf` 均 HTTP 200。
+- **浏览器渲染**：首页显示主库 1000、数学 142、网络安全 254、专题重叠 101；深度分析页显示「摘要级深度分析 · 897 篇」「共 897 条」，方向分组与引文卡片正常渲染；页脚更新日期 2026-12-07。
+- **待办**：后续内容更新后重跑 `build_analysis_doc.py`、`build_offline_bundle.py`、`build_pages.py`、`package_delivery.py` 与完整验收，再提交推送触发 Pages 重建。

@@ -63,7 +63,7 @@ PAGES = [
 ]
 
 # Bump when page content changes; kept constant so rebuilds are deterministic.
-SITE_UPDATED = "2026-11-27"
+SITE_UPDATED = "2026-12-07"
 
 NAV_CLASSES = {"math-modeling.html": "nav-math-modeling", "cybersecurity.html": "nav-cybersecurity"}
 
