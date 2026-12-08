@@ -137,9 +137,22 @@
 - 最终本地交付 ZIP：31 项，1,648,104 bytes，SHA-256 `3263ab386caa71611b13bb1f9e86e2406ec87e7d45a6cdd19f3a4863656696c5`；ZIP 完整性、包内CSV1000条/方向注记31条和 `sha256sum -c` 均通过。
 - 当前状态：Release A+B 已提交、推送至 `main` 并部署到 GitHub Pages；没有遗留待部署的代码改动。
 
+### 独立创新点研究站（2026-12-08）
+
+- 用户确认范围：不再继续补调研；新站只展示仓库内已有且已分析材料，不写未调研主题。已选“研究选题辅助”主要用途和视觉方向“Fillmore Handbill 工具界面转译”（采用其配色与印刷层次提示，不模仿海报布局）。
+- 隔离位置：`innovation/` 自包含静态子站；不加入主论文站11页导航、`scripts/build_pages.py`、`js/app.js`、`data/offline-data.js`，也未加入论文站 ZIP 白名单。预期 URL：`https://lutherjmss.github.io/data-science-paper-library/innovation/`。
+- 数据：`innovation/build_data.py` 从主站现有 `data/paper-analyses.json`、`data/papers.json`、`data/direction-corrections.json`、`INNOVATION_BRIEF.md`、LQO README 生成 `innovation/data/innovation-data.json` 与经典脚本 bundle；计数 897 总分析中排除模板162，入站735；纳入候选问题12项和机会5既有试点1项；29篇仅书目无分析未进入逐篇列表。所有逐篇项保留 paper ID、创新文字、摘要引文、局限、方向修正及原文链接；把引文可追溯与论点充分/新颖性验证分开说明。
+- 机会5展示边界：使用原始22-query、SF0.02→0.05试点记录，列出0/22覆盖EXPLAIN成本、0.387× E2E比和 README 的效度威胁；不宣传为跨引擎或生产负载结果。
+- 交互：逐篇创新点查询/领域、年份、摘要信息充分度、质量标记筛选；候选问题与试点独立视图；URL状态、稳定paper ID、摘要原句与 DOI/来源入口。
+- 已完成测试：`tests/test_innovation_site.py` 11项；全仓库 unittest **85项通过**。创新 build --check、主站11页 --check、主站 validate/CSV、8/8 coverage、JS语法均通过。
+- 浏览器：桌面本地创新站加载735条；TabPFN题名检索命中并显示摘要引文/限制；390px候选页无横溢出，320px筛选页无横溢出且URL参数与控件回填；创新站资源使用相对URL并有GitHub Pages项目路径前缀回归。
+- Impeccable：首屏审查桌面1440和手机390均通过主张/主要操作可见、操作可用和布局间距检查。机械检测剩1条 `cream-palette` 提醒：背景 `#f3ead8` 属用户已选择 Fillmore Handbill 象牙色调色板，按已确认方向保留，未替换已选视觉世界。工具截图生成但当前模型端不支持图像输入，未声称像素人工审查。
+- 发布状态：**尚未提交或推送**；下一步提交功能分支、快进主分支推送，等待Pages构建，并验证独立子路径及原站未变。
+
 ## 执行记录与后续更新约定
 
-- 已完成：用户授权的 Release A 与 Release B、本地生成、全量回归、本地交付包、GitHub 推送与线上验收。
-- 仍未验证：`file://` 双击运行、完整真实屏幕阅读器旅程；浏览器工具不支持前者，本轮不以静态测试代替实测声明。
+- 已完成：Release A、Release B 与独立创新点网站本地实现及全量回归。
+- 尚待：创新站专属提交/Pages部署及线上验收。
+- 仍未验证：`file://` 双击运行与真实屏幕阅读器全旅程；不会以静态测试替代实测声明。
 
 后续每完成一个实际步骤，立即更新本文件中的成果、待办和验证结果；分别记录“已修改、已测试、已打包、已推送、线上已验证”，不将其中一个状态写成其他状态。保留仍有效的未完成事项，删除或明确标记已被后续结果取代的旧待办。

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览仓库中已完成的摘要级创新点分析与待核查候选问题；不把摘要线索表述为已确认新颖性。">
+  <title>创新点研究站｜已有研究材料索引</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/innovation-data.js" defer></script>
+  <script src="assets/url-state.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html" aria-label="创新点研究站首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span><strong>研究材料索引</strong><small>INNOVATION / EVIDENCE</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="研究内容">
+      <button type="button" data-view="records" aria-pressed="true">逐篇创新点</button>
+      <button type="button" data-view="opportunities" aria-pressed="false">候选问题 <span id="opportunity-nav-count">12</span></button>
+      <button type="button" data-view="pilot" aria-pressed="false">LQO 试点</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <header class="intro">
+    <div class="intro-copy">
+      <h1>创新点研究站</h1>
+      <p>只呈现已经收集并完成分析的材料。逐篇创新描述来自摘要级分析；候选问题仍需全文和相关工作核查。</p>
+    </div>
+    <div class="scope-line" id="scope-line" aria-label="内容范围"></div>
+  </header>
+
+  <aside class="boundary-note" aria-label="证据边界">
+    <span class="registration-mark" aria-hidden="true"></span>
+    <p><strong>读证据，不替证据下结论。</strong> 摘要引文可追溯，不等于分析推论已充分验证、全文已读或创新性已成立。没有摘要分析依据的记录不在此站展示。</p>
+  </aside>
+
+  <section id="view-records" class="view-panel" aria-labelledby="records-heading">
+    <div class="view-heading">
+      <div><h2 id="records-heading">逐篇创新点</h2><p>735 条非模板摘要分析。点击一条记录，核对问题、创新描述、局限和摘要原句。</p></div>
+      <p id="results-status" class="status-line" role="status" aria-live="polite"></p>
+    </div>
+    <form id="filters" class="filters" onsubmit="return false">
+      <label class="search-field" for="search-records">
+        <span>搜索已分析记录</span>
+        <input id="search-records" name="q" type="search" placeholder="题名、论文编号、创新点、摘要引文" autocomplete="off">
+      </label>
+      <details id="filter-disclosure" class="filter-disclosure" open>
+        <summary>缩小结果范围</summary>
+        <div class="filter-fields">
+          <label for="filter-direction">有效领域
+            <select id="filter-direction" name="direction"><option value="">全部领域</option></select>
+          </label>
+          <label for="filter-year">年份
+            <select id="filter-year" name="year"><option value="">全部年份</option></select>
+          </label>
+          <label for="filter-strength">摘要信息充分度
+            <select id="filter-strength" name="strength">
+              <option value="">全部</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option>
+            </select>
+          </label>
+          <label for="filter-flag">质量标记
+            <select id="filter-flag" name="flag">
+              <option value="">全部</option><option value="flagged">仅有标记</option><option value="mismatch">方向错配</option>
+            </select>
+          </label>
+          <button id="clear-filters" class="text-button" type="button">清除筛选</button>
+        </div>
+      </details>
+    </form>
+
+    <div class="record-workspace">
+      <section class="record-results" aria-label="创新点记录结果">
+        <div class="list-heading"><span>匹配记录</span><span id="result-count"></span></div>
+        <div id="record-list" class="record-list"></div>
+        <div class="pagination" aria-label="结果分页">
+          <button type="button" id="previous-page">上一页</button>
+          <span id="page-count"></span>
+          <button type="button" id="next-page">下一页</button>
+        </div>
+      </section>
+      <aside id="record-detail" class="record-detail" aria-label="所选记录的证据详情"></aside>
+    </div>
+  </section>
+
+  <section id="view-opportunities" class="view-panel" aria-labelledby="opportunities-heading" hidden>
+    <div class="view-heading">
+      <div><h2 id="opportunities-heading">候选研究问题</h2><p>来自现有简报的 12 个摘要级候选。这里列的是核查顺序，不是已确认的研究空白或新颖性结论。</p></div>
+    </div>
+    <div class="opportunity-boundary">每项都保留原简报中的命题、证据与缺口、拟议最小实验和证伪条件；“摘要未报告”不代表论文全文未做。</div>
+    <div id="opportunity-list" class="opportunity-list"></div>
+  </section>
+
+  <section id="view-pilot" class="view-panel" aria-labelledby="pilot-heading" hidden>
+    <div class="view-heading"><div><h2 id="pilot-heading">SQL-only 回退门控试点</h2><p>独立实验记录；范围有限，不能外推为跨引擎或生产工作负载结论。</p></div></div>
+    <div id="pilot-content" class="pilot-content"></div>
+  </section>
+
+  <div id="site-error" class="site-error" role="alert" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <p>本页面只索引仓库中已经调研和分析的材料。摘要级分析不是全文审查、独立复现或新颖性认证。</p>
+  <p>逐篇来源：<code>data/paper-analyses.json</code> · 候选问题：<code>INNOVATION_BRIEF.md</code> · 试点：<code>research/lqo-gate/README.md</code></p>
+</footer>
+</body>
+</html>
