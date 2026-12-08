@@ -147,12 +147,16 @@
 - 已完成测试：`tests/test_innovation_site.py` 11项；全仓库 unittest **85项通过**。创新 build --check、主站11页 --check、主站 validate/CSV、8/8 coverage、JS语法均通过。
 - 浏览器：桌面本地创新站加载735条；TabPFN题名检索命中并显示摘要引文/限制；390px候选页无横溢出，320px筛选页无横溢出且URL参数与控件回填；创新站资源使用相对URL并有GitHub Pages项目路径前缀回归。
 - Impeccable：首屏审查桌面1440和手机390均通过主张/主要操作可见、操作可用和布局间距检查。机械检测剩1条 `cream-palette` 提醒：背景 `#f3ead8` 属用户已选择 Fillmore Handbill 象牙色调色板，按已确认方向保留，未替换已选视觉世界。工具截图生成但当前模型端不支持图像输入，未声称像素人工审查。
-- 发布状态：**尚未提交或推送**；下一步提交功能分支、快进主分支推送，等待Pages构建，并验证独立子路径及原站未变。
+- 已完成推送与部署：提交 `d776c34`（`feat(innovation): add isolated research evidence site`）已快进合并并推送至 `origin/main`；Pages 工作流 `48045983122` 成功，Pages 状态 `built`。
+- 线上验收：`https://lutherjmss.github.io/data-science-paper-library/innovation/` 正常加载 735 条记录和默认条目；带 `q`、`direction`、`strength` 的深链筛出 1 条，summary 显示；`paper=ML-157` 详情显示创新点、摘要原句“outperforms all previous methods…”及 DOI 入口；候选视图 12 张卡全部显示“待全文及库外相关工作核查”；LQO 视图显示 0.387× 与并发/冷缓存限制。
+- 原站回归：线上论文站首页仍显示 1000 篇和深度分析入口，2025/2026 数据加载错误栏保持隐藏；本地产物校验与 85 项测试通过。
+- 线上移动端：创新站深链在 390×844 无横向溢出（scrollWidth 375）；本地另测 320px 无横向溢出。
+- 仍未验证：`file://` 双击运行与真实屏幕阅读器全旅程；不会以静态测试替代实测声明。
 
 ## 执行记录与后续更新约定
 
-- 已完成：Release A、Release B 与独立创新点网站本地实现及全量回归。
-- 尚待：创新站专属提交/Pages部署及线上验收。
-- 仍未验证：`file://` 双击运行与真实屏幕阅读器全旅程；不会以静态测试替代实测声明。
+- 已完成：Release A、Release B 与独立创新点网站的实现、全量回归、提交、推送、Pages 部署和线上验收。
+- 当前站点：论文站 `https://lutherjmss.github.io/data-science-paper-library/`；独立创新站 `https://lutherjmss.github.io/data-science-paper-library/innovation/`。
+- 仍未验证：`file://` 双击运行与真实屏幕阅读器全旅程；不以静态测试代替实测声明。
 
 后续每完成一个实际步骤，立即更新本文件中的成果、待办和验证结果；分别记录“已修改、已测试、已打包、已推送、线上已验证”，不将其中一个状态写成其他状态。保留仍有效的未完成事项，删除或明确标记已被后续结果取代的旧待办。
