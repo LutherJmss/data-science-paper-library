@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Consolidate verified records into data/papers.json + papers.csv + papers.bib."""
-import json, os, re, csv, datetime, html
+import json, os, re, csv, datetime, html, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from csv_export import CSV_COLUMNS, csv_row, load_direction_corrections
+
 TODAY = datetime.date.today().isoformat()
 
 DIRS = ["统计学习与机器学习", "数据挖掘", "数据工程与治理", "分布式存储与计算",
@@ -494,19 +499,13 @@ def main():
     os.replace(tmp, out)
 
     # CSV (utf-8-sig for Excel)
-    cols = ["id", "title", "authors", "year", "venue", "language", "direction", "type", "genre",
-            "doi", "url", "preprint_url", "pdf", "abstract_basis", "note_zh", "featured", "cites",
-            "verified_via"]
+    corrections = load_direction_corrections(ROOT)
     csv_path = ROOT / "data" / "papers.csv"
     with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(cols)
+        w.writerow(CSV_COLUMNS)
         for p in papers:
-            w.writerow([p["id"], p["title"], "; ".join(p["authors"]), p["year"], p["venue"], p["language"],
-                        p["direction"], p["type"], p["genre"], p.get("doi") or "", p.get("url") or "",
-                        p.get("preprint_url") or "", p.get("pdf") or "", p["abstract_basis"], p["note_zh"],
-                        "1" if p["featured"] else "0", p.get("cites") if p.get("cites") is not None else "",
-                        p["verified_via"]])
+            w.writerow(csv_row(p, corrections))
 
     # BibTeX
     bib_path = ROOT / "data" / "papers.bib"

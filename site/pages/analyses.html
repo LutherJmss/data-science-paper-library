@@ -5,9 +5,11 @@
         <p class="eyebrow">摘要级深度分析 · {{ANALYSIS_COUNT}} 篇</p>
         <h1>论文深度分析</h1>
         <p>对可获取摘要的论文逐篇提取问题、方法/设计特征、创新点与局限；每条都附可在原始摘要中逐字核对的引文。仅书目记录不在此列，也不被写成读过。</p>
+        <p>“摘要信息充分度”描述摘要提供的方法、数据与指标等信息，不是论文质量、全文核查或创新成立评价。{{ANALYSIS_COUNT}} 条全量（含模板 {{ANALYSIS_TEMPLATE_COUNT}} 条）：{{ANALYSIS_ALL_STRENGTH_COUNTS}}；{{ANALYSIS_USABLE_COUNT}} 条非模板：{{ANALYSIS_USABLE_STRENGTH_COUNTS}}。模板条目保留作分析记录，不作为创新证据。</p>
       </div>
       <a class="section-jump" href="PAPER_ANALYSES.md">阅读完整报告 <span aria-hidden="true">↗</span></a>
     </div>
+    <a id="return-context" class="section-jump return-context" href="" hidden></a>
     <form class="filters" id="analysis-filters" onsubmit="return false;">
       <div class="search-row">
         <label class="sr-only" for="an-search">搜索分析</label>
@@ -18,7 +20,7 @@
         <label for="an-direction">方向
           <select id="an-direction"><option value="">全部方向</option></select>
         </label>
-        <label for="an-strength">证据强度
+        <label for="an-strength">摘要信息充分度
           <select id="an-strength">
             <option value="">全部</option>
             <option value="high">高</option>

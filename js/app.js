@@ -25,8 +25,11 @@
     return;
   }
 
-  var state = { q: "", direction: "", year: "", language: "", type: "", sort: "newest" };
+  var state = { q: "", direction: "", year: "", language: "", type: "", sort: "newest", paper: "", openYears: null };
   var papers = [];
+  var paperById = Object.create(null);
+  var analysisById = Object.create(null);
+  var deepReadById = Object.create(null);
   var meta = null;
   var dirList = [];
   var deepReads = [];
@@ -58,8 +61,13 @@
   var anFlag = $("an-flag");
   var anCount = $("an-count");
   var anSummary = $("an-summary");
+  var returnContext = $("return-context");
+  var appError = $("app-error");
+  var appErrorMessage = $("app-error-message");
+  var appRetry = $("app-retry");
   var analyses = [];
-  var anState = { q: "", direction: "", strength: "", flag: "" };
+  var anState = { q: "", direction: "", strength: "", flag: "", paper: "" };
+  var renderingLibrary = false;
   initHeroParticles();
 
   function esc(s) { return s == null ? "" : String(s); }
@@ -106,6 +114,148 @@
     if (title) a.title = title;
     if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
     return a;
+  }
+
+  function currentPageUrl(anchorId) {
+    var page = window.location.pathname.slice(window.location.pathname.lastIndexOf("/") + 1) || "index.html";
+    return page + window.location.search + (anchorId ? "#" + encodeURIComponent(anchorId) : "");
+  }
+
+  function makePaperLink(page, paperId, sourceAnchorId, text, accessibleName) {
+    var params = new URLSearchParams();
+    params.set("paper", paperId);
+    if (sourceAnchorId) params.set("return", currentPageUrl(sourceAnchorId));
+    var link = makeLink(page + "?" + params.toString(), text);
+    if (accessibleName) link.setAttribute("aria-label", accessibleName);
+    return link;
+  }
+
+  function safeReturnUrl() {
+    var raw = new URLSearchParams(window.location.search).get("return");
+    if (!raw) return "";
+    try {
+      var target = new URL(raw, window.location.href);
+      var currentDirectory = window.location.pathname.slice(0, window.location.pathname.lastIndexOf("/") + 1);
+      var targetPage = target.pathname.slice(currentDirectory.length);
+      if (target.origin !== window.location.origin || target.pathname.slice(0, currentDirectory.length) !== currentDirectory) return "";
+      if (!/^[^/]+\.html$/.test(targetPage)) return "";
+      return targetPage + target.search + target.hash;
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function renderReturnContext() {
+    if (!returnContext) return;
+    var href = safeReturnUrl();
+    if (!href) { returnContext.hidden = true; return; }
+    var page = href.split(/[?#]/)[0];
+    returnContext.textContent = page === "analyses.html" ? "返回深度分析结果" :
+      (page === "deep-reads.html" ? "返回深读卡" : "返回论文库结果");
+    returnContext.href = href;
+    returnContext.hidden = false;
+  }
+
+  function focusPaperTarget(id) {
+    if (!id) return;
+    var target = $(id);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+
+  function restoreHashTarget() {
+    if (!window.location.hash) return;
+    var id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); }
+    catch (err) { return; }
+    focusPaperTarget(id);
+  }
+
+  function setParam(params, key, value, defaultValue) {
+    if (value && value !== defaultValue) params.set(key, value);
+    else params.delete(key);
+  }
+
+  function replaceLocation(url, mode) {
+    var next = url.pathname + url.search + url.hash;
+    var current = window.location.pathname + window.location.search + window.location.hash;
+    if (current === next) return;
+    if (mode === "push") window.history.pushState({}, "", next);
+    else window.history.replaceState({}, "", next);
+  }
+
+  function writeLibraryState(mode) {
+    if (!cardsBox) return;
+    var url = new URL(window.location.href);
+    var params = url.searchParams;
+    setParam(params, "q", state.q, "");
+    setParam(params, "direction", state.direction, "");
+    setParam(params, "year", state.year, "");
+    setParam(params, "language", state.language, "");
+    setParam(params, "type", state.type, "");
+    setParam(params, "sort", state.sort, "newest");
+    setParam(params, "paper", state.paper, "");
+    var openYears = state.openYears === null ? "" : (state.openYears.length ? state.openYears.join(",") : "none");
+    setParam(params, "open", openYears, "");
+    replaceLocation(url, mode || "replace");
+  }
+
+  function writeAnalysisState(mode) {
+    if (!analysesBox) return;
+    var url = new URL(window.location.href);
+    var params = url.searchParams;
+    setParam(params, "q", anState.q, "");
+    setParam(params, "direction", anState.direction, "");
+    setParam(params, "strength", anState.strength, "");
+    setParam(params, "flag", anState.flag, "");
+    setParam(params, "paper", anState.paper, "");
+    var openGroups = Array.prototype.map.call(analysesBox.querySelectorAll(".analysis-group[open]"), function (group) {
+      return group.dataset.direction;
+    }).filter(Boolean).join(",");
+    setParam(params, "open", openGroups, "");
+    replaceLocation(url, mode || "replace");
+  }
+
+  function restoreLibraryState() {
+    if (!cardsBox) return;
+    var params = new URLSearchParams(window.location.search);
+    state.q = params.get("q") || "";
+    state.direction = dirList.indexOf(params.get("direction")) !== -1 ? params.get("direction") : "";
+    state.year = params.get("year") || "";
+    state.language = params.get("language") || "";
+    state.type = params.get("type") || "";
+    state.sort = ["newest", "oldest", "title", "cites"].indexOf(params.get("sort")) !== -1 ? params.get("sort") : "newest";
+    state.paper = paperById[params.get("paper")] ? params.get("paper") : "";
+    state.openYears = params.has("open") ? ((params.get("open") || "") === "none" ? [] : (params.get("open") || "").split(",").filter(Boolean)) : null;
+    if (searchInput) searchInput.value = state.q;
+    if (selDirection) selDirection.value = state.direction;
+    if (selYear) selYear.value = state.year;
+    if (selLanguage) selLanguage.value = state.language;
+    if (selType) selType.value = state.type;
+    if (selSort) selSort.value = state.sort;
+  }
+
+  function restoreAnalysisState() {
+    if (!analysesBox) return;
+    var params = new URLSearchParams(window.location.search);
+    anState.q = params.get("q") || "";
+    anState.direction = dirList.indexOf(params.get("direction")) !== -1 ? params.get("direction") : "";
+    anState.strength = ["high", "medium", "low"].indexOf(params.get("strength")) !== -1 ? params.get("strength") : "";
+    anState.flag = ["flagged", "mismatch"].indexOf(params.get("flag")) !== -1 ? params.get("flag") : "";
+    anState.paper = paperById[params.get("paper")] ? params.get("paper") : "";
+    if (anSearch) anSearch.value = anState.q;
+    if (anDirection) anDirection.value = anState.direction;
+    if (anStrength) anStrength.value = anState.strength;
+    if (anFlag) anFlag.value = anState.flag;
+    renderReturnContext();
+  }
+
+  function handlePagePopState() {
+    if (cardsBox) { restoreLibraryState(); renderLibrary(); }
+    if (analysesBox) { restoreAnalysisState(); renderAnalyses(); }
+    if (!cardsBox && !analysesBox) renderReturnContext();
+    restoreHashTarget();
   }
 
   function primaryLink(p) {
@@ -166,6 +316,8 @@
   function libraryCard(p) {
     var card = document.createElement("article");
     card.className = "card";
+    card.id = "paper-" + p.id;
+    card.tabIndex = -1;
     var head = document.createElement("div"); head.className = "f-head";
     head.appendChild(directionBadge(p)); head.appendChild(typeBadge(p)); head.appendChild(genreBadge(p)); head.appendChild(langBadge(p));
     var h = document.createElement("h3");
@@ -201,11 +353,19 @@
     if (p.pdf) links.appendChild(makeLink(p.pdf, "📄 开放全文（本地）", "pdf"));
     if (p.preprint_url) links.appendChild(makeLink(p.preprint_url, "arXiv 预印本"));
     if (p.url && !p.pdf) links.appendChild(makeLink(p.url, p.doi ? "DOI 原文入口" : "原文入口"));
+    var researchLinks = document.createElement("div"); researchLinks.className = "c-research-links";
+    if (analysisById[p.id]) {
+      researchLinks.appendChild(makePaperLink("analyses.html", p.id, card.id, "摘要分析", "摘要分析：《" + p.title + "》"));
+    }
+    if (deepReadById[p.id]) {
+      researchLinks.appendChild(makePaperLink("deep-reads.html", p.id, card.id, "全文深读", "全文深读：《" + p.title + "》"));
+    }
     card.appendChild(head); card.appendChild(h); card.appendChild(authors); card.appendChild(metaLine);
     card.appendChild(note); card.appendChild(basis);
     if (dirNote) card.appendChild(dirNote);
     if (doiLine) card.appendChild(doiLine);
     card.appendChild(links);
+    if (researchLinks.childNodes.length) card.appendChild(researchLinks);
     return card;
   }
 
@@ -221,6 +381,7 @@
     var out = [];
     for (var i = 0; i < papers.length; i++) {
       var p = papers[i];
+      if (state.paper && p.id !== state.paper) continue;
       if (state.direction && p.direction !== state.direction) continue;
       if (state.year && String(p.year) !== state.year) continue;
       if (state.language && p.language !== state.language) continue;
@@ -244,39 +405,74 @@
     });
   }
 
-  function renderLibrary() {
+  function renderLibrary(stateMode) {
     if (!cardsBox) return;
     var list = sortPapers(applyFilters());
+    var globalSort = state.sort === "title" || state.sort === "cites";
+    var yearActions = $("library-bulk-actions");
+    if (yearActions) yearActions.hidden = globalSort;
+    renderingLibrary = true;
     cardsBox.innerHTML = "";
     if (list.length) {
-      var groups = {};
-      var years = [];
-      list.forEach(function (paper) {
-        var year = paper.year || "未标年";
-        if (!groups[year]) { groups[year] = []; years.push(year); }
-        groups[year].push(paper);
-      });
-      years.sort(function (a, b) {
-        if (a === "未标年") return 1;
-        if (b === "未标年") return -1;
-        return state.sort === "oldest" ? Number(a) - Number(b) : Number(b) - Number(a);
-      });
-      years.forEach(function (year, index) {
-        var details = document.createElement("details"); details.className = "library-year-group"; details.dataset.year = year;
-        if (index === 0) details.open = true;
-        var summary = document.createElement("summary"); summary.innerHTML = "<span>" + year + "</span><em>" + groups[year].length + " 篇</em>";
-        details.appendChild(summary);
-        var grid = document.createElement("div"); grid.className = "cards library-year-cards";
-        var rendered = false;
-        function renderGroup() { if (rendered) return; rendered = true; groups[year].forEach(function (p) { grid.appendChild(libraryCard(p)); }); }
-        details.addEventListener("toggle", function () { if (details.open) renderGroup(); });
-        details.appendChild(grid); cardsBox.appendChild(details);
-        if (details.open) renderGroup();
-      });
+      if (globalSort) {
+        state.openYears = [];
+        var grid = document.createElement("div");
+        grid.className = "cards library-global-cards";
+        list.forEach(function (paper) { grid.appendChild(libraryCard(paper)); });
+        cardsBox.appendChild(grid);
+      } else {
+        var groups = {};
+        var years = [];
+        list.forEach(function (paper) {
+          var year = paper.year || "未标年";
+          if (!groups[year]) { groups[year] = []; years.push(year); }
+          groups[year].push(paper);
+        });
+        years.sort(function (a, b) {
+          if (a === "未标年") return 1;
+          if (b === "未标年") return -1;
+          return state.sort === "oldest" ? Number(a) - Number(b) : Number(b) - Number(a);
+        });
+        var firstYear = years[0];
+        if (state.openYears === null) state.openYears = firstYear ? [String(firstYear)] : [];
+        if (state.paper && paperById[state.paper]) state.openYears = [String(paperById[state.paper].year || "未标年")];
+        years.forEach(function (year) {
+          var details = document.createElement("details");
+          details.className = "library-year-group";
+          details.dataset.year = year;
+          details.open = state.openYears.indexOf(String(year)) !== -1 || (state.openYears === null && String(year) === String(firstYear));
+          if (details.open && state.openYears.indexOf(String(year)) === -1) state.openYears.push(String(year));
+          var summary = document.createElement("summary");
+          summary.innerHTML = "<span>" + year + "</span><em>" + groups[year].length + " 篇</em>";
+          details.appendChild(summary);
+          var yearGrid = document.createElement("div"); yearGrid.className = "cards library-year-cards";
+          var rendered = false;
+          function renderGroup() {
+            if (rendered) return;
+            rendered = true;
+            groups[year].forEach(function (paper) { yearGrid.appendChild(libraryCard(paper)); });
+            if (state.paper && groups[year].some(function (paper) { return paper.id === state.paper; })) focusPaperTarget("paper-" + state.paper);
+          }
+          details.addEventListener("toggle", function () {
+            if (details.open) renderGroup();
+            state.openYears = Array.prototype.map.call(document.querySelectorAll(".library-year-group"), function (group) {
+              return group.open ? group.dataset.year : null;
+            }).filter(Boolean);
+            if (!renderingLibrary) writeLibraryState("replace");
+          });
+          details.appendChild(yearGrid);
+          cardsBox.appendChild(details);
+          if (details.open) renderGroup();
+        });
+      }
     }
-    countBox.textContent = "共 " + list.length + " 篇" + (list.length !== papers.length ? "（库内总计 " + papers.length + " 篇）" : "");
-    emptyBox.hidden = list.length !== 0;
-    clearBtn.hidden = !(state.q || state.direction || state.year || state.language || state.type || state.sort !== "newest");
+    if (countBox) countBox.textContent = "共 " + list.length + " 篇" + (list.length !== papers.length ? "（库内总计 " + papers.length + " 篇）" : "");
+    if (emptyBox) emptyBox.hidden = list.length !== 0;
+    if (clearBtn) clearBtn.hidden = !(state.q || state.paper || state.direction || state.year || state.language || state.type || state.sort !== "newest");
+    renderReturnContext();
+    renderingLibrary = false;
+    if (state.paper && list.length) focusPaperTarget("paper-" + state.paper);
+    writeLibraryState(stateMode || "replace");
   }
 
   function toggleLibraryYears(open) {
@@ -307,20 +503,22 @@
     });
 
     searchInput.addEventListener("input", function () {
-      state.q = searchInput.value; renderLibrary();
+      state.q = searchInput.value; state.paper = ""; state.openYears = null; writeLibraryState("replace"); renderLibrary();
     });
-    selSort.addEventListener("change", function () { state.sort = selSort.value; renderLibrary(); });
+    selSort.addEventListener("change", function () { state.sort = selSort.value; state.paper = ""; state.openYears = null; writeLibraryState("push"); renderLibrary(); });
     var expandBtn = $("expand-years"), collapseBtn = $("collapse-years");
-    if (expandBtn) expandBtn.addEventListener("click", function () { toggleLibraryYears(true); });
-    if (collapseBtn) collapseBtn.addEventListener("click", function () { toggleLibraryYears(false); });
-    selDirection.addEventListener("change", function () { state.direction = selDirection.value; renderLibrary(); });
-    selYear.addEventListener("change", function () { state.year = selYear.value; renderLibrary(); });
-    selLanguage.addEventListener("change", function () { state.language = selLanguage.value; renderLibrary(); });
-    selType.addEventListener("change", function () { state.type = selType.value; renderLibrary(); });
+    if (expandBtn) expandBtn.addEventListener("click", function () { toggleLibraryYears(true); writeLibraryState("push"); });
+    if (collapseBtn) collapseBtn.addEventListener("click", function () { toggleLibraryYears(false); writeLibraryState("push"); });
+    selDirection.addEventListener("change", function () { state.direction = selDirection.value; state.paper = ""; state.openYears = null; writeLibraryState("push"); renderLibrary(); });
+    selYear.addEventListener("change", function () { state.year = selYear.value; state.paper = ""; state.openYears = null; writeLibraryState("push"); renderLibrary(); });
+    selLanguage.addEventListener("change", function () { state.language = selLanguage.value; state.paper = ""; state.openYears = null; writeLibraryState("push"); renderLibrary(); });
+    selType.addEventListener("change", function () { state.type = selType.value; state.paper = ""; state.openYears = null; writeLibraryState("push"); renderLibrary(); });
     clearBtn.addEventListener("click", function () {
-      state = { q: "", direction: "", year: "", language: "", type: "", sort: "newest" };
+      state = { q: "", direction: "", year: "", language: "", type: "", sort: "newest", paper: "", openYears: null };
       searchInput.value = ""; selSort.value = "newest"; selDirection.value = ""; selYear.value = ""; selLanguage.value = ""; selType.value = "";
+      writeLibraryState("push");
       renderLibrary();
+      searchInput.focus();
     });
   }
 
@@ -332,13 +530,23 @@
       if (!paper) return;
       var card = document.createElement("article");
       card.className = "deep-card";
+      card.id = "deep-" + paper.id;
+      card.tabIndex = -1;
       var top = document.createElement("div"); top.className = "deep-card-head";
       var title = document.createElement("h3"); title.textContent = d.title;
       var status = document.createElement("span"); status.className = "deep-status"; status.textContent = d.reading_status;
       var metaLine = document.createElement("p"); metaLine.className = "deep-meta";
       metaLine.textContent = paper.year + " · " + paper.venue + " · 主库 " + paper.id;
       var detail = document.createElement("details");
-      var summary = document.createElement("summary"); summary.textContent = "展开深读卡";
+      detail.open = new URLSearchParams(window.location.search).get("paper") === paper.id;
+      detail.addEventListener("toggle", function () {
+        var url = new URL(window.location.href);
+        if (detail.open) url.searchParams.set("paper", paper.id);
+        else if (url.searchParams.get("paper") === paper.id) url.searchParams.delete("paper");
+        replaceLocation(url, "replace");
+      });
+      var shouldFocus = detail.open;
+      var summary = document.createElement("summary"); summary.textContent = "展开《" + paper.title + "》深读卡";
       detail.appendChild(summary);
       var basis = document.createElement("p"); basis.className = "deep-basis"; basis.textContent = d.summary_basis;
       detail.appendChild(basis);
@@ -379,11 +587,13 @@
       addSection("复现判断", d.reproduction_status_reason);
       addSection("代码、数据、许可与硬件核验", d.artifact_status);
       addSection("结果边界", d.separation);
-      var back = makeLink("library.html?q=" + encodeURIComponent(paper.title), "返回论文库记录 " + paper.id);
+      var backText = "返回论文库记录 " + paper.id;
+      var back = makePaperLink("library.html", paper.id, card.id, backText, backText + "：《" + paper.title + "》");
       back.className = "deep-back";
       card.appendChild(top); top.appendChild(title); top.appendChild(status);
       card.appendChild(metaLine); card.appendChild(detail); card.appendChild(back);
       deepReadBox.appendChild(card);
+      if (shouldFocus) focusPaperTarget(card.id);
     });
   }
 
@@ -418,7 +628,8 @@
           (m.paper_ids || []).forEach(function (id) {
             var pp = papers.find(function (p) { return p.id === id; });
             if (!pp) return;
-            var a = makeLink("library.html?q=" + encodeURIComponent(pp.title), id + " · " + pp.title);
+            var linkText = id + " · " + pp.title;
+            var a = makePaperLink("library.html", pp.id, "", linkText, linkText);
             a.className = "topic-paper-link";
             td.appendChild(a); td.appendChild(document.createElement("br"));
           });
@@ -485,14 +696,15 @@
         if (list.dataset.rendered === "1") return; list.dataset.rendered = "1";
         group.paperIds.forEach(function (id) {
           var item = data.papers.find(function (x) { return x.id === id; }); if (!item) return;
-          var card = document.createElement("article"); card.className = "mm-paper-card";
+          var card = document.createElement("article"); card.className = "mm-paper-card"; card.id = "topic-" + item.id; card.tabIndex = -1;
           var title = document.createElement("h4"); title.textContent = item.title;
           var meta = document.createElement("p"); meta.className = "mm-meta"; meta.textContent = (item.paper_id || item.id) + " · " + item.year + " · " + item.venue + " · " + (item.security_domain || "网络安全") + " · 证据 " + (item.evidence_level || "L1") + (item.paper_id ? " · 主库重叠" : " · 专题独有 · 未纳入主库");
           var authors = document.createElement("p"); authors.className = "mm-meta"; authors.textContent = (item.authors || []).join("; ");
           var note = document.createElement("p"); note.className = "mm-note"; note.textContent = item.note_zh || "";
           card.appendChild(title); card.appendChild(meta); card.appendChild(authors); card.appendChild(note);
           var mainPaper = item.paper_id ? papers.find(function (x) { return x.id === item.paper_id; }) : null;
-          var link = mainPaper ? makeLink("library.html?q=" + encodeURIComponent(mainPaper.title), "在主库查看 " + item.paper_id) : makeLink(item.url, "原文 / DOI 入口"); link.className = "mm-link";
+          var linkText = "在主库查看 " + item.paper_id;
+          var link = mainPaper ? makePaperLink("library.html", item.paper_id, card.id, linkText, linkText + "：《" + mainPaper.title + "》") : makeLink(item.url, "原文 / DOI 入口"); link.className = "mm-link";
           card.appendChild(link); list.appendChild(card);
         });
       }
@@ -524,7 +736,7 @@
         list.dataset.rendered = "1";
         group.paperIds.forEach(function (id) {
         var item = data.papers.find(function (x) { return x.id === id; }); if (!item) return;
-        var card = document.createElement("article"); card.className = "mm-paper-card";
+        var card = document.createElement("article"); card.className = "mm-paper-card"; card.id = "topic-" + item.id; card.tabIndex = -1;
         var title = document.createElement("h4"); title.textContent = item.title;
         var metaLine = document.createElement("p"); metaLine.className = "mm-meta";
         metaLine.textContent = (item.paper_id || item.id) + " · " + item.year + " · " + item.venue + " · " + (item.methodType || "研究论文") + (item.paper_id ? " · 主库重叠" : " · 专题独有 · 未纳入主库") + " · " + (item.model_role || "模型分析") + " · 证据 " + (item.evidence_level || "L1");
@@ -532,7 +744,8 @@
         var note = document.createElement("p"); note.className = "mm-note"; note.textContent = item.note_zh || "";
         card.appendChild(title); card.appendChild(metaLine); card.appendChild(authors); card.appendChild(note);
         var mainPaper = item.paper_id ? papers.find(function (x) { return x.id === item.paper_id; }) : null;
-        var link = mainPaper ? makeLink("library.html?q=" + encodeURIComponent(mainPaper.title), "在主库查看 " + item.paper_id) : makeLink(item.url, "原文 / DOI 入口");
+        var linkText = "在主库查看 " + item.paper_id;
+        var link = mainPaper ? makePaperLink("library.html", item.paper_id, card.id, linkText, linkText + "：《" + mainPaper.title + "》") : makeLink(item.url, "原文 / DOI 入口");
         link.className = "mm-link";
         card.appendChild(link); list.appendChild(card);
         });
@@ -575,6 +788,8 @@
         if (!paper) return;
         var card = document.createElement("article");
         card.className = "ai-paper-card";
+        card.id = "paper-topic-" + paper.id;
+        card.tabIndex = -1;
         var title = document.createElement("h4");
         title.textContent = paper.title;
         var metaLine = document.createElement("p");
@@ -583,7 +798,8 @@
         var note = document.createElement("p");
         note.className = "ai-paper-note";
         note.textContent = paper.note_zh;
-        var link = makeLink("library.html?q=" + encodeURIComponent(paper.title), linkPrefix + paper.id);
+        var linkText = linkPrefix + paper.id;
+        var link = makePaperLink("library.html", paper.id, card.id, linkText, linkText + "：《" + paper.title + "》");
         link.className = "ai-paper-link";
         card.appendChild(title);
         card.appendChild(metaLine);
@@ -667,8 +883,7 @@
   }
 
   function analysisText(record) {
-    var paper = null;
-    for (var i = 0; i < papers.length; i++) { if (papers[i].id === record.paper_id) { paper = papers[i]; break; } }
+    var paper = paperById[record.paper_id] || null;
     return {
       title: paper ? paper.title : record.paper_id,
       venue: paper ? paper.venue : "",
@@ -681,13 +896,15 @@
   function filteredAnalyses() {
     var q = anState.q.trim().toLowerCase();
     return analyses.filter(function (record) {
+      if (anState.paper && record.paper_id !== anState.paper) return false;
       if (anState.direction && record.direction !== anState.direction) return false;
       if (anState.strength && record.evidence_strength !== anState.strength) return false;
       var flags = analysisFlagList(record);
       if (anState.flag === "flagged" && !flags.length) return false;
       if (anState.flag === "mismatch" && !flags.some(function (f) { return f.indexOf("direction_mismatch") === 0; })) return false;
       if (!q) return true;
-      var hay = [record.paper_id, record.problem, record.limitations, record.quote, flags.join(" "),
+      var meta = analysisText(record);
+      var hay = [meta.title, meta.venue, meta.doi, record.paper_id, record.problem, record.limitations, record.quote, flags.join(" "),
         (record.features || []).join(" "), (record.innovation || []).join(" ")].join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
@@ -697,11 +914,13 @@
     var meta = analysisText(record);
     var card = document.createElement("article");
     card.className = "analysis-card";
+    card.id = "analysis-" + record.paper_id;
+    card.tabIndex = -1;
     var head = document.createElement("div"); head.className = "analysis-head";
     var dir = document.createElement("span"); dir.className = "badge badge-direction"; dir.textContent = record.direction;
     var strength = document.createElement("span");
     strength.className = "analysis-strength analysis-strength-" + record.evidence_strength;
-    strength.textContent = { high: "证据强度：高", medium: "证据强度：中", low: "证据强度：低" }[record.evidence_strength] || "证据强度：未标";
+    strength.textContent = { high: "摘要信息充分度：高", medium: "摘要信息充分度：中", low: "摘要信息充分度：低" }[record.evidence_strength] || "摘要信息充分度：未标";
     head.appendChild(dir); head.appendChild(strength);
     var title = document.createElement("h3"); title.textContent = meta.title;
     var metaLine = document.createElement("p"); metaLine.className = "analysis-meta";
@@ -710,7 +929,7 @@
     var pb = document.createElement("strong"); pb.textContent = "问题："; problem.appendChild(pb);
     problem.appendChild(document.createTextNode(record.problem || ""));
     card.appendChild(head); card.appendChild(title); card.appendChild(metaLine);
-    var inLibrary = makeLink("library.html?q=" + encodeURIComponent(meta.title), "在论文库查看");
+    var inLibrary = makePaperLink("library.html", record.paper_id, card.id, "在论文库查看", "在论文库查看《" + meta.title + "》");
     inLibrary.className = "analysis-library-link";
     card.appendChild(inLibrary);
     card.appendChild(problem);
@@ -747,27 +966,43 @@
     return card;
   }
 
-  function renderAnalyses() {
+  function renderAnalyses(stateMode) {
     if (!analysesBox || !analyses.length) return;
     var list = filteredAnalyses();
     analysesBox.innerHTML = "";
     var order = dirList.length ? dirList : Object.keys(list.reduce(function (acc, r) { acc[r.direction] = true; return acc; }, {}));
     var groups = {};
+    var firstVisibleGroup = true;
     list.forEach(function (record) { (groups[record.direction] = groups[record.direction] || []).push(record); });
     order.forEach(function (direction, index) {
       var records = groups[direction];
       if (!records || !records.length) return;
       var details = document.createElement("details");
       details.className = "analysis-group";
-      if (index === 0) details.open = true;
+      details.dataset.direction = direction;
+      var requestedOpen = (new URLSearchParams(window.location.search).get("open") || "").split(",");
+      var hasPaper = records.some(function (record) { return record.paper_id === anState.paper; });
+      if (requestedOpen.indexOf(direction) !== -1 || (anState.paper && hasPaper) || firstVisibleGroup) details.open = true;
+      if (details.open) firstVisibleGroup = false;
       var summary = document.createElement("summary");
       summary.textContent = direction + " · " + records.length + " 篇";
       details.appendChild(summary);
       var body = document.createElement("div");
       body.className = "analysis-group-body";
-      records.forEach(function (record) { body.appendChild(analysisCard(record)); });
+      var rendered = false;
+      function renderGroup() {
+        if (rendered) return;
+        rendered = true;
+        records.forEach(function (record) { body.appendChild(analysisCard(record)); });
+        if (anState.paper && records.some(function (record) { return record.paper_id === anState.paper; })) focusPaperTarget("analysis-" + anState.paper);
+      }
+      details.addEventListener("toggle", function () {
+        if (details.open) renderGroup();
+        writeAnalysisState("replace");
+      });
       details.appendChild(body);
       analysesBox.appendChild(details);
+      if (details.open) renderGroup();
     });
     if (!list.length) {
       var empty = document.createElement("p"); empty.className = "ai-unavailable";
@@ -783,10 +1018,13 @@
       var mismatch = list.filter(function (r) {
         return (r.flags || []).some(function (f) { return String(f).indexOf("direction_mismatch") === 0; });
       }).length;
-      anSummary.textContent = "当前 " + list.length + " 条 · 证据强度 高 " + high + " / 中 " + medium + " / 低 " + low +
+      anSummary.textContent = "当前 " + list.length + " 条 · 摘要信息充分度 高 " + high + " / 中 " + medium + " / 低 " + low +
         " · 有质量标记 " + flagged + " 条（其中方向错配 " + mismatch + " 条）";
     }
-    if (anClear) anClear.hidden = !(anState.q || anState.direction || anState.strength || anState.flag);
+    if (anClear) anClear.hidden = !(anState.q || anState.paper || anState.direction || anState.strength || anState.flag);
+    renderReturnContext();
+    writeAnalysisState(stateMode || "replace");
+    if (anState.paper && list.length) focusPaperTarget("analysis-" + anState.paper);
   }
 
   function initAnalysisControls() {
@@ -797,16 +1035,18 @@
       var option = document.createElement("option"); option.value = direction; option.textContent = direction;
       anDirection.appendChild(option);
     });
-    anSearch.addEventListener("input", function () { anState.q = anSearch.value; renderAnalyses(); });
-    anDirection.addEventListener("change", function () { anState.direction = anDirection.value; renderAnalyses(); });
-    if (anStrength) anStrength.addEventListener("change", function () { anState.strength = anStrength.value; renderAnalyses(); });
-    if (anFlag) anFlag.addEventListener("change", function () { anState.flag = anFlag.value; renderAnalyses(); });
+    anSearch.addEventListener("input", function () { anState.q = anSearch.value; anState.paper = ""; writeAnalysisState("replace"); renderAnalyses(); });
+    anDirection.addEventListener("change", function () { anState.direction = anDirection.value; anState.paper = ""; writeAnalysisState("push"); renderAnalyses(); });
+    if (anStrength) anStrength.addEventListener("change", function () { anState.strength = anStrength.value; anState.paper = ""; writeAnalysisState("push"); renderAnalyses(); });
+    if (anFlag) anFlag.addEventListener("change", function () { anState.flag = anFlag.value; anState.paper = ""; writeAnalysisState("push"); renderAnalyses(); });
     if (anClear) anClear.addEventListener("click", function () {
-      anState = { q: "", direction: "", strength: "", flag: "" };
+      anState = { q: "", direction: "", strength: "", flag: "", paper: "" };
       anSearch.value = ""; anDirection.value = "";
       if (anStrength) anStrength.value = "";
       if (anFlag) anFlag.value = "";
+      writeAnalysisState("push");
       renderAnalyses();
+      anSearch.focus();
     });
   }
 
@@ -821,38 +1061,95 @@
     $("stat-langs").textContent = langs;
   }
 
-  // Deep links from other pages: library.html?q=<title>&direction=<name>. Applied
-  // before the first render so the shared URL shows the filtered result directly.
-  function applyQueryParams() {
-    if (!cardsBox || !window.location.search) return;
-    var params = new URLSearchParams(window.location.search);
-    var q = params.get("q") || "";
-    var direction = params.get("direction") || "";
-    if (!q && !direction) return;
-    state.q = q;
-    if (searchInput) searchInput.value = q;
-    if (direction && selDirection && dirList.indexOf(direction) !== -1) {
-      state.direction = direction;
-      selDirection.value = direction;
-    }
+  // Prefer the generated classic-script bundle so file:// pages do not rely on fetch.
+  var OFFLINE = (typeof window !== "undefined" && window.__LIBRARY_DATA__) || null;
+  function loadJSON(path) {
+    var key = path.replace(/^data\//, "").replace(/\.json$/, "").replace(/-/g, "_");
+    if (OFFLINE && Object.prototype.hasOwnProperty.call(OFFLINE, key)) return Promise.resolve(OFFLINE[key]);
+    return fetch(path, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error(path + " HTTP " + response.status);
+      return response.json();
+    });
   }
 
+  function pageDataPaths() {
+    var paths = ["data/papers.json"];
+    if (deepReadBox) paths.push("data/deep-reads.json");
+    if (careerBox) paths.push("data/career-topic.json");
+    if (analysesBox) paths.push("data/paper-analyses.json");
+    return paths;
+  }
+
+  function loadOptionalPageData() {
+    var optional = [];
+    if (aiSupplementBox) optional.push(["data/ai-supplement.json", renderAISupplement]);
+    if (mathSupplementBox) optional.push(["data/math-supplement.json", renderMathSupplement]);
+    if (mathModelingBox) optional.push(["data/math-modeling-papers.json", renderMathModeling]);
+    if (cybersecurityBox) optional.push(["data/cybersecurity-papers.json", renderCybersecurity]);
+    optional.forEach(function (entry) {
+      loadJSON(entry[0]).then(entry[1]).catch(function () { entry[1](null); });
+    });
+  }
+
+  function fail(err) {
+    if (appError) appError.hidden = false;
+    if (appErrorMessage) appErrorMessage.textContent = "页面数据加载失败：" + ((err && err.message) || "未知错误") + "。请检查离线数据包是否随页面复制，或通过 HTTP 服务重新打开后重试。";
+    if (appRetry) appRetry.hidden = false;
+    if (window.console && console.error) console.error("Paper library data load failed", err);
+  }
+
+  function loadPageData() {
+    var paths = pageDataPaths();
+    Promise.all(paths.map(loadJSON)).then(function (values) {
+      var data = { papers: [], meta: {}, directions: [], deepReads: [], careerTopic: null, paperAnalyses: [] };
+      paths.forEach(function (path, index) {
+        var key = path.replace(/^data\//, "").replace(/\.json$/, "").replace(/-/g, "_");
+        var value = values[index];
+        if (key === "papers") {
+          data.papers = value.papers || [];
+          data.meta = value.meta || {};
+          data.directions = value.directions || [];
+        }
+        else if (key === "deep_reads") data.deepReads = value.papers || [];
+        else if (key === "career_topic") data.careerTopic = value;
+        else if (key === "paper_analyses") data.paperAnalyses = value.analyses || [];
+      });
+      if (!data.papers) throw new Error("Missing required paper data");
+      if (appError) appError.hidden = true;
+      boot(data);
+    }).catch(fail);
+  }
+
+  window.addEventListener("popstate", handlePagePopState);
+  window.addEventListener("hashchange", restoreHashTarget);
+  if (appRetry) appRetry.addEventListener("click", loadPageData);
+  loadPageData();
   function boot(data) {
     papers = data.papers || [];
+    paperById = Object.create(null);
+    papers.forEach(function (paper) { paperById[paper.id] = paper; });
     meta = data.meta || {};
     dirList = data.directions || [];
     deepReads = data.deepReads || [];
+    deepReadById = Object.create(null);
+    deepReads.forEach(function (item) { deepReadById[item.paper_id] = item; });
     careerTopic = data.careerTopic || null;
-    papers.sort(function (a, b) { return b.year - a.year; }); // 默认新→旧
+    analyses = data.paperAnalyses || [];
+    analysisById = Object.create(null);
+    analyses.forEach(function (record) { analysisById[record.paper_id] = record; });
     renderStats();
     renderFeatured();
     initControls();
-    applyQueryParams();
+    initAnalysisControls();
+    restoreLibraryState();
+    restoreAnalysisState();
+    renderReturnContext();
     renderLibrary();
     renderDeepReads();
     renderCareerTopic();
-    initAnalysisControls();
     renderAnalyses();
+    loadOptionalPageData();
+    restoreHashTarget();
   }
 
   function initHeroParticles() {
@@ -921,60 +1218,4 @@
     window.addEventListener("resize", resize, { passive: true });
     resize(); draw();
   }
-
-  function fail(err) {
-    cardsBox.innerHTML = "";
-    countBox.textContent = "";
-    var box = document.createElement("div");
-    box.className = "empty";
-    var p1 = document.createElement("p");
-    p1.textContent = "⚠️ 论文数据加载失败。";
-    var p2 = document.createElement("p");
-    p2.className = "empty-sub";
-    p2.textContent = "请确认 data/offline-data.js 与 data/*.json 都已随页面一起复制。若两者都缺失，可用静态 HTTP 服务打开（如 python -m http.server 8000 后访问 http://localhost:8000/ ）。";;
-    box.appendChild(p1); box.appendChild(p2);
-    cardsBox.parentNode.insertBefore(box, cardsBox);
-  }
-
-  // Prefer the generated offline bundle so the page also works when opened
-  // directly as a file; fall back to HTTP for the multi-file layout. The key
-  // mapping must stay in sync with SOURCES in scripts/build_offline_bundle.py.
-  var OFFLINE = (typeof window !== "undefined" && window.__LIBRARY_DATA__) || null;
-  function loadJSON(path) {
-    var key = path.replace(/^data\//, "").replace(/\.json$/, "").replace(/-/g, "_");
-    if (OFFLINE && Object.prototype.hasOwnProperty.call(OFFLINE, key)) {
-      return Promise.resolve(OFFLINE[key]);
-    }
-    return fetch(path, { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error(path + " HTTP " + r.status);
-      return r.json();
-    });
-  }
-
-  Promise.all([
-    loadJSON("data/papers.json"),
-    loadJSON("data/deep-reads.json"),
-    loadJSON("data/career-topic.json"),
-    loadJSON("data/paper-analyses.json")
-  ])
-    .then(function (data) {
-      data[0].deepReads = data[1].papers || [];
-      data[0].careerTopic = data[2];
-      data[0].paperAnalyses = data[3];
-      analyses = (data[3] && data[3].analyses) || [];
-      boot(data[0]);
-      loadJSON("data/ai-supplement.json")
-        .then(renderAISupplement)
-        .catch(function () { renderAISupplement(null); });
-      loadJSON("data/math-supplement.json")
-        .then(renderMathSupplement)
-        .catch(function () { renderMathSupplement(null); });
-      loadJSON("data/math-modeling-papers.json")
-        .then(renderMathModeling)
-        .catch(function () { renderMathModeling(null); });
-      loadJSON("data/cybersecurity-papers.json")
-        .then(renderCybersecurity)
-        .catch(function () { renderCybersecurity(null); });
-    })
-    .catch(fail);
 })();

@@ -52,7 +52,10 @@ class SitePageTests(unittest.TestCase):
     def test_no_same_page_anchors_remain(self):
         for name, html in self.rendered.items():
             with self.subTest(page=name):
-                self.assertEqual(re.findall(r'href="#[^"]*"', html), [])
+                anchors = re.findall(r'href="#([^"]*)"', html)
+                self.assertEqual([anchor for anchor in anchors if anchor != "main-content"], [])
+                self.assertIn('class="skip-link" href="#main-content"', html)
+
 
     def test_boards_are_split_by_container(self):
         expectations = {
@@ -91,11 +94,13 @@ class SitePageTests(unittest.TestCase):
                 self.assertIn(f'{key}: "{page}"', js)
         self.assertIn("window.location.replace(legacyPageByHash[legacyHash]", js)
 
-    def test_cross_page_links_use_library_query(self):
+    def test_cross_page_links_use_stable_paper_ids(self):
         js = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn('"#library"', js)
-        self.assertGreaterEqual(js.count('library.html?q="'), 4)
-        self.assertIn('params.get("q")', js)
+        self.assertIn('makePaperLink("library.html", record.paper_id', js)
+        self.assertIn('makePaperLink("library.html", paper.id', js)
+        self.assertNotIn('library.html?q=" + encodeURIComponent(meta.title)', js)
+        self.assertIn('params.set("paper", paperId)', js)
 
 
 if __name__ == "__main__":

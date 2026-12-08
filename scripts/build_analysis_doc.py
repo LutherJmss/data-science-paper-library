@@ -57,7 +57,7 @@ def render():
         f"有摘要、可深读且尚未分析 {queue['totals']['ready']} 篇；仅书目、无法深读 {queue['totals']['title_only']} 篇。"
         f"本批完成后剩余可深读 {queue['totals']['ready'] - len(doc['analyses'])} 篇。")
     add("- **本文件生成方式**：`scripts/build_analysis_doc.py` 从 `data/paper-analyses.json` 渲染；"
-        "每条记录绑定 `paper_id` 与一句本地存档摘要引文，`validate_topic.py` 会逐字核对引文，编造的总结无法通过构建。")
+        "每条记录绑定 `paper_id` 与一句本地存档摘要引文，`validate_topic.py` 核对引文来源一致性；这不证明分析主张由引文充分支持。")
     add("")
     add("## 证据边界（先读这一节）")
     add("")
@@ -103,7 +103,7 @@ def render():
             for innovation in record["innovation"]:
                 add(f"  - {innovation}")
             add(f"- **局限**：{record['limitations']}")
-            add(f"- **证据强度**：{STRENGTH_LABEL[record['evidence_strength']]}")
+            add(f"- **摘要信息充分度**：{STRENGTH_LABEL[record['evidence_strength']]}")
             flags = record.get("flags") or []
             add(f"- **质量标记**：{'；'.join(flags) if flags else '无'}")
             add(f"- **原文依据**：> {normalize_quote(record['quote'])}")

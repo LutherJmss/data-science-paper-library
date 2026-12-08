@@ -7,6 +7,7 @@
         <p>支持按中英文题名、作者、DOI 搜索；可按方向、年份、语言与文献类型筛选。</p>
       </div>
     </div>
+    <a id="return-context" class="section-jump return-context" href="" hidden></a>
     <form class="filters" id="filters" onsubmit="return false;">
       <div class="search-row">
         <label class="sr-only" for="search-input">搜索论文</label>
@@ -35,7 +36,7 @@
         </label>
       </div>
     </form>
-    <div class="library-actions"><p class="result-count" id="result-count" aria-live="polite"></p><div class="library-bulk-actions"><button type="button" class="btn-ghost btn-small" id="expand-years">展开全部年份</button><button type="button" class="btn-ghost btn-small" id="collapse-years">折叠全部年份</button></div></div>
+    <div class="library-actions"><p class="result-count" id="result-count" aria-live="polite"></p><div class="library-bulk-actions" id="library-bulk-actions"><button type="button" class="btn-ghost btn-small" id="expand-years">展开全部年份</button><button type="button" class="btn-ghost btn-small" id="collapse-years">折叠全部年份</button></div></div>
     <div class="cards" id="cards"></div>
     <div class="empty" id="empty" hidden>
       <p>😕 没有找到符合条件的论文。</p>

@@ -1,9 +1,9 @@
 """Shared checks for the per-paper analysis records.
 
-A deep-analysis claim is only as good as its evidence. Every record must point at
-a real corpus paper, and its `quote` must appear verbatim in that paper's stored
-abstract evidence after tag stripping and whitespace folding. That makes an
-invented summary fail the build instead of shipping as prose.
+The validator checks record consistency and quote provenance: a quote must appear
+in stored abstract evidence after normalization. This makes an invented quotation
+fail validation, but does not establish that every analytical claim follows from
+that quotation or that the claim is true beyond the abstract.
 """
 import html
 import re
@@ -14,6 +14,14 @@ SPACE_RE = re.compile(r"\s+")
 REQUIRED = ("paper_id", "direction", "problem", "features",
             "innovation", "limitations", "evidence_strength", "quote")
 STRENGTHS = {"high", "medium", "low"}
+TEMPLATE_INNOVATIONS = {
+    "摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。",
+    "摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。",
+}
+
+
+def is_template_record(record):
+    return any(text in TEMPLATE_INNOVATIONS for text in (record.get("innovation") or []))
 
 
 # Crossref abstracts mix Unicode dashes (U+2010..U+2015) with ASCII hyphens and
@@ -40,7 +48,7 @@ def evidence_for(paper, abstract_index):
 
 
 def validate(analysis_doc, papers, abstract_index):
-    """Return a list of problems; empty means the analysis set is consistent."""
+    """Return consistency and quote-provenance problems; no semantic review is implied."""
     problems = []
     by_id = {p["id"]: p for p in papers}
     seen = set()

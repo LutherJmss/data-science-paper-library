@@ -6,9 +6,10 @@
 <title>论文深度分析 · 数据科学与大数据技术论文库</title>
 <meta name="description" content="897 篇可获取摘要论文的逐篇特征与创新点，附可在原始摘要中核对的引文。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=3fe4451ba371">
+<link rel="stylesheet" href="css/style.css?v=041a1b86309a">
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">📚 数据科学与大数据技术论文库</a>
@@ -27,7 +28,11 @@
   </div>
 </header>
 
-<main id="top">
+<main id="main-content" tabindex="-1">
+  <div class="app-error" id="app-error" hidden>
+    <p id="app-error-message" role="alert"></p>
+    <button type="button" id="app-retry" class="btn-ghost">重试加载</button>
+  </div>
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -35,9 +40,11 @@
         <p class="eyebrow">摘要级深度分析 · 897 篇</p>
         <h1>论文深度分析</h1>
         <p>对可获取摘要的论文逐篇提取问题、方法/设计特征、创新点与局限；每条都附可在原始摘要中逐字核对的引文。仅书目记录不在此列，也不被写成读过。</p>
+        <p>“摘要信息充分度”描述摘要提供的方法、数据与指标等信息，不是论文质量、全文核查或创新成立评价。897 条全量（含模板 162 条）：高 438 / 中 350 / 低 109；735 条非模板：高 438 / 中 221 / 低 76。模板条目保留作分析记录，不作为创新证据。</p>
       </div>
       <a class="section-jump" href="PAPER_ANALYSES.md">阅读完整报告 <span aria-hidden="true">↗</span></a>
     </div>
+    <a id="return-context" class="section-jump return-context" href="" hidden></a>
     <form class="filters" id="analysis-filters" onsubmit="return false;">
       <div class="search-row">
         <label class="sr-only" for="an-search">搜索分析</label>
@@ -48,7 +55,7 @@
         <label for="an-direction">方向
           <select id="an-direction"><option value="">全部方向</option></select>
         </label>
-        <label for="an-strength">证据强度
+        <label for="an-strength">摘要信息充分度
           <select id="an-strength">
             <option value="">全部</option>
             <option value="high">高</option>
@@ -76,12 +83,12 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>数据科学与大数据技术论文库 · 本地静态研究工具 · 更新于 2026-12-07</p>
+    <p>数据科学与大数据技术论文库 · 本地静态研究工具 · 更新于 2026-12-08</p>
     <p class="footer-small">第三方书目信息按纯文本展示；外部链接仅作原文入口，不收集任何数据。</p>
   </div>
 </footer>
 
 <script src="data/offline-data.js?v=7e81f5df26ff" defer></script>
-<script src="js/app.js?v=1daa65bfd2e1" defer></script>
+<script src="js/app.js?v=5f083c2e3bed" defer></script>
 </body>
 </html>

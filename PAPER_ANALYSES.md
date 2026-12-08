@@ -2,7 +2,7 @@
 
 - **批次**：`B1-B13-2026-11-29`；共 897 篇，分 18 批取样（先 8 方向均衡，后期按剩余池集中在 ML/DM/DB），2021–2026 优先。
 - **覆盖现状**：主库 1000 篇中，此前已分析 74 篇；有摘要、可深读且尚未分析 897 篇；仅书目、无法深读 29 篇。本批完成后剩余可深读 0 篇。
-- **本文件生成方式**：`scripts/build_analysis_doc.py` 从 `data/paper-analyses.json` 渲染；每条记录绑定 `paper_id` 与一句本地存档摘要引文，`validate_topic.py` 会逐字核对引文，编造的总结无法通过构建。
+- **本文件生成方式**：`scripts/build_analysis_doc.py` 从 `data/paper-analyses.json` 渲染；每条记录绑定 `paper_id` 与一句本地存档摘要引文，`validate_topic.py` 核对引文来源一致性；这不证明分析主张由引文充分支持。
 
 ## 证据边界（先读这一节）
 
@@ -250,7 +250,7 @@
 - **创新点**：
   - 提出面向开放域 LLM 的幻觉分类法与问题分解，便于跨任务比较检测/缓解路线。
 - **局限**：综述不提供新检测器或统一实验；分类法覆盖度与基准选择依赖作者判断，摘要未给出量化对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey: 创新在组织框架而非新方法
 - **原文依据**：> LLMs are prone to hallucination, generating plausible yet nonfactual content
 
@@ -265,7 +265,7 @@
 - **创新点**：
   - 把软体机器人与机器学习结合做直肠功能仿生平台；属医工交叉，非通用 ML 方法。
 - **局限**：方向错配：医工软体机器人归入机器学习；摘要未给模型性能指标。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 医工软体机器人归入机器学习；domain_specific
 - **原文依据**：> we developed a soft robotic system that includes a power supply
 
@@ -280,7 +280,7 @@
 - **创新点**：
   - 把“先验数据拟合网络”范式搬到表格预测，用一次预训练替代逐数据集调参，改变小数据表格任务的成本结构。
 - **局限**：摘要未给出失败案例、超过 1 万样本时的退化曲线与推理成本；Nature 论文的基准选择需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> outperforms all previous methods on datasets with up to 10,000 samples
 
@@ -295,7 +295,7 @@
 - **创新点**：
   - 证明推理行为可由 RL 自发涌现，把“教模型推理”转为“给模型可验证奖励”。
 - **局限**：摘要未给训练规模、奖励设计与失败模式；可验证任务之外的泛化未在摘要说明。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> incentivized through pure reinforcement learning
 
@@ -310,7 +310,7 @@
 - **创新点**：
   - 提出 what/where/how 三维评测框架，把分散的 LLM 评测工作放到同一坐标系。
 - **局限**：框架本身不产生新基准；覆盖随领域快速变化而过时，摘要无元评估。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey: 创新在组织框架
 - **原文依据**：> focusing on three key dimensions
 
@@ -325,7 +325,7 @@
 - **创新点**：
   - 把 DETR 的端到端优势做到实时，证明无 NMS 检测器可实用。
 - **局限**：摘要未给各硬件上的延迟曲线；与 YOLOv10 的直接对比需看后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> the first real-time end-to-end object detector
 
@@ -340,7 +340,7 @@
 - **创新点**：
   - 用一致双重分配消除 NMS，同时做整体效率-精度设计，而非局部模块改进。
 - **局限**：摘要未给跨硬件延迟；与 RT-DETR 的取舍需对读。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> reliance on the non-maximum suppression (NMS)
 
@@ -355,7 +355,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Landslide susceptibility mapping is a crucial tool for disaster prevention and management. The performance of conventional data-driven model is greatly influenced by the quality of the samples data. The random selection
 
@@ -370,7 +370,7 @@
 - **创新点**：
   - 用多源高密度数据证伪“单一泥灰岩层即主隔水层”的常规判断，给出空间变异性证据。
 - **局限**：属水文地质实证，非机器学习方法论文；归入 ML 方向属主题映射偏差，引用时须注明领域。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 水文地质实证归入机器学习；domain_specific
 - **原文依据**：> corresponds to head loss in only 62% of the 24 boreholes
 
@@ -385,7 +385,7 @@
 - **创新点**：
   - 把 TransRL 按模型/算法/实现/应用组织，形成决策场景的选型地图。
 - **局限**：综述无统一实验；领域迭代快。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> multiangle systematic survey of various Transformer-based RL (TransRL) models
 
@@ -400,7 +400,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Today’s deep learning methods focus on how to design the objective functions to make the prediction as close as possible to the target. Meanwhile, an appropriate neural network architecture has to be designed. Existing m
 
@@ -415,7 +415,7 @@
 - **创新点**：
   - 用受控实验证明简单连接器与数据配比即可达到 SOTA，降低架构复杂度的必要性。
 - **局限**：摘要未给 11 个基准的逐项数值与训练成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> fully-connected vision-language connector in LLaVA
 
@@ -430,7 +430,7 @@
 - **创新点**：
   - 把 RAG 评测从端到端分数拆成四项可归因能力，并给出双语基准，使瓶颈可定位。
 - **局限**：摘要未给具体分数与模型清单；基准规模与领域覆盖需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> noise robustness, negative rejection, information integration, and counterfactual robustness
 
@@ -445,7 +445,7 @@
 - **创新点**：
   - 用“语义层面”的熵而非词面概率检测幻觉，使检测不依赖标准答案。
 - **局限**：摘要未给跨领域误报/漏报率；语义等价判定本身依赖模型。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> general method for detecting hallucinations in LLMs
 
@@ -460,7 +460,7 @@
 - **创新点**：
   - 用位置受控实验揭示“lost in the middle”现象，把长上下文能力从‘能输入’与‘能用’区分开。
 - **局限**：摘要未给模型清单与任务规模；现象是否随训练方式改变需看后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> performance is often highest when relevant information occurs at the beginning or end
 
@@ -475,7 +475,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Position encoding has recently been shown to be effective in transformer architecture. It enables valuable supervision for dependency modeling between elements at different positions of the sequence. In this paper, we fi
 
@@ -490,7 +490,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Large-scale contrastive vision-language pretraining has shown significant progress in visual representation learning. Unlike traditional visual systems trained by a fixed set of discrete labels, a new paradigm was introd
 
@@ -505,7 +505,7 @@
 - **创新点**：
   - 把开放词表能力注入实时检测器，并保持可重参数化的部署效率。
 - **局限**：摘要未给开放词表基准与推理延迟对照。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Re-parameterizable Vision-Language Path Aggregation Network (RepVL-PAN)
 
@@ -520,7 +520,7 @@
 - **创新点**：
   - 教学型综述，无新方法；价值在组件级解释的完整性。
 - **局限**：摘要未给实验或新证据；不适合作为方法创新引用。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；tutorial
 - **原文依据**：> elementary understanding of CNN components and their functions
 
@@ -535,7 +535,7 @@
 - **创新点**：
   - 把 LLM 的安全“能力”与“风险”放在同一综述中对照。
 - **局限**：综述无统一实验；快速演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> This paper explores the intersection of LLMs with security and privacy
 
@@ -550,7 +550,7 @@
 - **创新点**：
   - 用统一框架把 LLM agent 的构建要素与应用场景对齐。
 - **局限**：综述不提供新实验；框架覆盖度依赖文献选择。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> proposing a unified framework that encompasses much of previous work
 
@@ -565,7 +565,7 @@
 - **创新点**：
   - 以“输入 × 推理流程”统一 2D/3D 姿态估计文献，便于跨任务迁移方法。
 - **局限**：综述无统一实验；260 篇的选择标准影响覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> More than 260 research papers since 2014
 
@@ -580,7 +580,7 @@
 - **创新点**：
   - 用“变换/架构/生成”三分法组织表格深度学习，便于对照 GBDT 基线。
 - **局限**：综述无统一实验；与 TabPFN 等新范式需对读。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> categorize these methods into three groups: data transformations
 
@@ -595,7 +595,7 @@
 - **创新点**：
   - 系统整理 DRL 的瓶颈与方法谱系，作为入门与选型参考。
 - **局限**：综述无统一实验；领域迭代快。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> Deep reinforcement learning (DRL) integrates the feature representation ability of deep learning
 
@@ -610,7 +610,7 @@
 - **创新点**：
   - 用数据引擎与规模而非新架构，把深度估计做成基础模型。
 - **局限**：摘要未给各基准的具体提升与算力成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we scale up the dataset by designing a data engine to collect and automatically annotate large-scale unlabeled data
 
@@ -625,7 +625,7 @@
 - **创新点**：
   - 系统性 XAI 综述；价值在分类与落地约束梳理，无新算法。
 - **局限**：综述无统一实验；分类与选型建议依赖纳入文献。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> inherently complex and lacks explanations of the decision making process
 
@@ -640,7 +640,7 @@
 - **创新点**：
   - 用系统综述方法把 LLM4SE 的证据按四问组织，给出可比较的研究地图。
 - **局限**：文献截止 2024-01，快速过时；纳入标准与质量评估需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> selected and analyzed 395 research articles from January 2017 to January 2024
 
@@ -655,7 +655,7 @@
 - **创新点**：
   - 把多模态评测从感知题提升到专家级学科推理，并给出跨学科题目分布。
 - **局限**：题目来源与答案标注质量影响结论；摘要未给各模型分数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> MMMU includes 11.5K meticulously collected multimodal questions
 
@@ -670,7 +670,7 @@
 - **创新点**：
   - 把“视频生成质量”拆成可分别测量的维度，避免单一分数掩盖短板。
 - **局限**：维度权重与人工判断仍含主观性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> into specific, hierarchical, and disentangled dimensions
 
@@ -685,7 +685,7 @@
 - **创新点**：
   - 按版本给出架构/训练变化的连贯对照，属教学型综述。
 - **局限**：无统一复现实验；版本间比较依赖原文报告。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> examining the innovations and contributions in each iteration
 
@@ -700,7 +700,7 @@
 - **创新点**：
   - 系统整理 ViT 及其变体，说明“少归纳偏置”为何在视觉可行。
 - **局限**：综述无统一实验；领域迭代快。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> transformer-based models perform similar to or better than other types of networks
 
@@ -715,7 +715,7 @@
 - **创新点**：
   - 用极简基线证伪“Transformer 必然更适合长时序”的流行假设，属负结果式贡献。
 - **局限**：结论限于所测数据集与预测设定；不否定 Transformer 在其他时序任务的价值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：negative_result
 - **原文依据**：> embarrassingly simple one-layer linear models named LTSF-Linear
 
@@ -730,7 +730,7 @@
 - **创新点**：
   - 把操作系统分页思想引入注意力 KV cache 管理，直接提升可批处理请求数。
 - **局限**：摘要未给吞吐提升倍数与实现限制。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> PagedAttention, an attention algorithm inspired by the classical virtual memory
 
@@ -745,7 +745,7 @@
 - **创新点**：
   - 以二十年时间线组织检测技术演进，连接早期手工特征与深度方法。
 - **局限**：综述无统一实验；新模型持续出现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> rapid technological evolution of object detection
 
@@ -760,7 +760,7 @@
 - **创新点**：
   - 把 NLG 幻觉的度量与缓解放在同一框架下，早于 LLM 专用综述。
 - **局限**：覆盖至 2023 年，LLM 时代新方法未纳入。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> provide a broad overview of the research progress and challenges
 
@@ -775,7 +775,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Instruction tuning large language models (LLMs) using machine-generated instruction-following data has been shown to improve zero-shot capabilities on new tasks, but the idea is less explored in the multimodal field. We
 
@@ -790,7 +790,7 @@
 - **创新点**：
   - 把工业软测量的数据驱动方法系统化；领域应用综述。
 - **局限**：冶金领域综述，归入 ML 属主题映射偏差；无统一实验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：direction_mismatch: 冶金软测量归入机器学习；survey
 - **原文依据**：> Soft sensors are a key technology for predicting molten iron quality indices
 
@@ -805,7 +805,7 @@
 - **创新点**：
   - 数据发布论文，创新在天文数据产品与处理管线，不属机器学习方法。
 - **局限**：归入机器学习方向属主题映射偏差；应作为天文数据基础设施引用。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 天文数据发布归入机器学习；dataset_paper
 - **原文依据**：> third data release of the European Space Agency
 
@@ -820,7 +820,7 @@
 - **创新点**：
   - 把分散的 PEFT 方法收敛到统一术语与分类下，便于比较不同设计。
 - **局限**：综述无统一实验；不同 PEFT 的公平对比依赖原文设置。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> optimizes a small portion of the model parameters while keeping the rest fixed
 
@@ -835,7 +835,7 @@
 - **创新点**：
   - 用“数据引擎 + 可提示模型”把分割做成基础模型，而非逐任务训练。
 - **局限**：摘要未给各任务零样本分数分布；许可与隐私约束需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：foundation_model
 - **原文依据**：> over 1 billion masks on 11M licensed and privacy respecting images
 
@@ -850,7 +850,7 @@
 - **创新点**：
   - 把不确定性来源、度量与应用放在统一框架下，便于选择估计方法。
 - **局限**：综述无统一基准；不同方法的可比性依赖原文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> different types and sources of uncertainty have been identified
 
@@ -865,7 +865,7 @@
 - **创新点**：
   - 按进化计算视角整理 NAS，把搜索算子与架构表示对应。
 - **局限**：综述无统一实验；搜索成本对比依赖原文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> Neural architecture search (NAS) is a type of technology that can design the architectures automatically
 
@@ -880,7 +880,7 @@
 - **创新点**：
   - 以系统视角审视联邦学习，指出基础设施缺口。
 - **局限**：综述无统一实验；快速演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> federated learning has been a hot research topic in enabling the collaborative training of machine learning models among different organizations
 
@@ -895,7 +895,7 @@
 - **创新点**：
   - 用零卷积把条件分支“无损”接入预训练扩散模型，成为可控生成的事实标准。
 - **局限**：摘要未给各控制类型的效果量化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> connected with "zero convolutions" (zero-initialized convolution layers) that progressively grow the parameters from zero
 
@@ -910,7 +910,7 @@
 - **创新点**：
   - 把扩散模型的两阶段框架讲清并系统整理视觉应用。
 - **局限**：综述无统一实验；快速演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> a forward diffusion stage and a reverse diffusion stage
 
@@ -925,7 +925,7 @@
 - **创新点**：
   - 以效率改进手段为轴组织 X-former，便于按瓶颈选模型。
 - **局限**：综述无统一基准；效率结论依赖实现与硬件。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> a large and thoughtful selection of recent efficiency-flavored
 
@@ -940,7 +940,7 @@
 - **创新点**：
   - 把 ViT 的瓶颈定位到内存效率而非 FLOPs，用级联分组注意力提速。
 - **局限**：摘要未给各设备上的延迟对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> speed of existing transformer models is commonly bounded by memory inefficient operations
 
@@ -955,7 +955,7 @@
 - **创新点**：
   - GQA 以分组 KV 头在质量与速度间取折中，并给出低成本 uptraining 配方；成为 LLaMA-2 等的事实标准。
 - **局限**：摘要未给各模型规模的速度/质量曲线。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> grouped-query attention (GQA), a generalization of multi-query attention
 
@@ -970,7 +970,7 @@
 - **创新点**：
   - 系统梳理带噪标签学习的方法谱系。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> learning from noisy labels (robust training) is becoming an important task
 
@@ -985,7 +985,7 @@
 - **创新点**：
   - 用“预训练-提示-预测”框架统一 prompt-based learning，成为该方向的标准综述。
 - **局限**：综述无统一实验；方法命名与分类随社区演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> prompt-based learning is based on language models that model the probability of text directly
 
@@ -1000,7 +1000,7 @@
 - **创新点**：
   - 把“反思”变成强化信号，让 agent 无需微调即可从失败中学习。
 - **局限**：反思质量依赖底层 LLM；长程任务的效果未在摘要量化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> reinforce language agents not by updating weights, but instead through linguistic feedback
 
@@ -1015,7 +1015,7 @@
 - **创新点**：
   - 把优化目标从 FLOPs 改为 FLOPS 利用率，用 PConv 提高实际速度。
 - **局限**：摘要未给各设备加速比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> We observe that such reduction in FLOPs, however, does not necessarily lead to a similar level of
 
@@ -1030,7 +1030,7 @@
 - **创新点**：
   - DiT 证明扩散模型随 Transformer 规模可预测地变好；成为 Sora 类系统的基础。
 - **局限**：摘要未给具体 FID 数值与训练成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> DiTs with higher Gflops
 
@@ -1045,7 +1045,7 @@
 - **创新点**：
   - 用联合嵌入预测架构替代手工增强，学到更语义化的表示。
 - **局限**：摘要未给下游任务数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> predict the representations of various target blocks in the same image
 
@@ -1060,7 +1060,7 @@
 - **创新点**：
   - 把 PFL 作为独立子领域系统化，区分全局模型与个性化目标。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> explore the domain of personalized FL (PFL) to address the fundamental challenges of FL on hetero
 
@@ -1075,7 +1075,7 @@
 - **创新点**：
   - 按“结构适配”组织时序 Transformer，指出其优势与局限。
 - **局限**：综述无统一实验；与 LTSF-Linear 等负结果形成对照，需要一起读。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> systematically review Transformer schemes for time series modeling
 
@@ -1090,7 +1090,7 @@
 - **创新点**：
   - 把推理从线性链变为可搜索的树，引入回溯与前瞻。
 - **局限**：推理成本随分支数增长；摘要未给成本分析。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> generalizes over the popular Chain of Thought approach to prompting language models
 
@@ -1105,7 +1105,7 @@
 - **创新点**：
   - 用“唯一标识符 + 少量图像”把主体注入扩散模型，开启个性化生成方向。
 - **局限**：摘要未给多样性/保真度量。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> fine-tune a pretrained text-to-image model such that it learns to bind a unique identifier with that specific subject
 
@@ -1120,7 +1120,7 @@
 - **创新点**：
   - 用 CNN+Transformer 混合与 CDC 模块，把深度估计做到可边缘部署的体积。
 - **局限**：摘要未给参数量与精度对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a hybrid architecture called Lite-Mono
 
@@ -1135,7 +1135,7 @@
 - **创新点**：
   - 把 Retinex 分解与退化恢复合并到单阶段 Transformer。
 - **局限**：摘要未给指标与效率对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> One-stage Retinex-based Framework (ORF)
 
@@ -1150,7 +1150,7 @@
 - **创新点**：
   - 证明架构与自监督需联合设计，并用 GRN 把 MAE 扩展到 ConvNet。
 - **局限**：摘要未给各任务提升幅度。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Driven by improved architectures and better representation learning frameworks
 
@@ -1165,7 +1165,7 @@
 - **创新点**：
   - 把 XAI 放在“通向可信 AI”的目标下评估进展。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> Artificial intelligence (AI) is currently being utilized in a wide range of sop
 
@@ -1180,7 +1180,7 @@
 - **创新点**：
   - 把可信 AI 的多项要求放在同一框架下对照，而非单点技术综述。
 - **局限**：综述无统一实验；要求之间的冲突多停留在讨论层面。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> make these systems safe, reliable, and trustworthy
 
@@ -1195,7 +1195,7 @@
 - **创新点**：
   - 把“不增加推理成本的训练技巧”系统化（bag-of-freebies），配合架构与缩放。
 - **局限**：摘要未给各硬件延迟。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> trainable bag-of-freebies
 
@@ -1210,7 +1210,7 @@
 - **创新点**：
   - 以“动态权重调整”统一视觉注意力机制。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> attention mechanism can be regarded as a dynamic weight adjustment process
 
@@ -1225,7 +1225,7 @@
 - **创新点**：
   - 思维链提示，用中间步骤显著提升复杂推理，开启提示推理方向。
 - **局限**：效果依赖模型规模；摘要未给各任务具体提升。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：foundational
 - **原文依据**：> generating a chain of thought
 
@@ -1240,7 +1240,7 @@
 - **创新点**：
   - 事件视觉的系统综述，覆盖传感器特性到应用。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> asynchronously measure per-pixel brightness changes
 
@@ -1255,7 +1255,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Large pre-trained vision-language models like CLIP have shown great potential in learning representations that are transferable across a wide range of downstream tasks. Different from the traditional representation learn
 
@@ -1270,7 +1270,7 @@
 - **创新点**：
   - MAE 用高掩码比例 + 非对称架构实现可扩展自监督视觉学习。
 - **局限**：摘要未给各下游任务提升。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> asymmetric encoder-decoder architecture
 
@@ -1285,7 +1285,7 @@
 - **创新点**：
   - 用掩码注意力 + 掩码分类统一三类分割任务。
 - **局限**：摘要未给各任务精度。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Its key components in-clude masked attention, which extracts localized features
 
@@ -1300,7 +1300,7 @@
 - **创新点**：
   - 把自注意力移到通道维度，使 Transformer 可用于高分辨率恢复。
 - **局限**：摘要未给各任务指标。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> named Restoration Transformer (Restormer), achieves state-of-the-art results
 
@@ -1315,7 +1315,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> A key element in solving real-life data science problems is selecting the types of models to use. Tree ensemble models (such as XGBoost) are usually recommended for classification and regression problems with tabular dat
 
@@ -1330,7 +1330,7 @@
 - **创新点**：
   - 把视觉 Transformer 的架构假设与任务适配放在同一综述中。
 - **局限**：综述无统一实验；视觉领域迭代快。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> Transformers enable modeling long dependencies between input sequence elements
 
@@ -1345,7 +1345,7 @@
 - **创新点**：
   - DRL 算法 × 自动驾驶任务的分类综述。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> taxonomy of automated driving tasks
 
@@ -1360,7 +1360,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Making language models bigger does not inherently make them better at following a user's intent. For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user. In o
 
@@ -1375,7 +1375,7 @@
 - **创新点**：
   - 把 Transformer 引入 3D 医学分割以捕获长程依赖。
 - **局限**：摘要未给 Dice 等指标。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> dubbed as UNEt TRansformers (UNETR), that utilizes a transformer as the encoder
 
@@ -1390,7 +1390,7 @@
 - **创新点**：
   - 五分类框架组织 MTL 算法。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> classify different MTL algorithms into five categories
 
@@ -1405,7 +1405,7 @@
 - **创新点**：
   - 把 prompt 学习引入视觉-语言模型，少量标签即可适配。
 - **局限**：摘要未给各数据集数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> turns context words in a prompt into a set of learnable vectors
 
@@ -1420,7 +1420,7 @@
 - **创新点**：
   - 以 closed/open-world 划分组织 Re-ID 综述。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> closed-world and open-world settings
 
@@ -1435,7 +1435,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Ensemble learning combines several individual models to obtain better generalization performance. Currently, deep learning architectures are showing better performance compared to the shallow or traditional models. Deep
 
@@ -1450,7 +1450,7 @@
 - **创新点**：
   - ProtTrans：大规模蛋白语言模型，把 NLP 预训练迁移到蛋白质。
 - **局限**：摘要未给下游任务具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：foundation_model
 - **原文依据**：> trained two auto-regressive models (Transformer-XL, XLNet) and four auto-encoder models
 
@@ -1465,7 +1465,7 @@
 - **创新点**：
   - 把扩散过程移到潜空间，大幅降低训练与推理成本；Stable Diffusion 基础。
 - **局限**：摘要未给具体加速倍数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：foundational
 - **原文依据**：> By decomposing the image formation process into a sequential application of den
 
@@ -1480,7 +1480,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Neural networks have shown tremendous growth in recent years to solve numerous problems. Various types of neural networks have been introduced to deal with different types of problems. However, the main goal of any neura
 
@@ -1494,7 +1494,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We introduce Flamingo, a family of Visual Language Models (VLM) with this ability.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study
 - **原文依据**：> Building models that can be rapidly adapted to novel tasks using only a handful of annotated examples is an open challenge for multimodal machine learning research.
 
@@ -1508,7 +1508,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：While these successes are often attributed to LLMs' ability for few-shot learning, we show that LLMs are decent zero-shot reasoners by simply adding "Let's think step by step" before each answer.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study
 - **原文依据**：> Pretrained large language models (LLMs) are widely used in many sub-fields of natural language processing (NLP) and generally known as excellent few-shot learners with task-specific exemplars.
 
@@ -1522,7 +1522,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present Point-BERT, a new paradigm for learning Transformers to generalize the concept of BERT [8] to 3D point cloud.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We present Point-BERT, a new paradigm for learning Transformers to generalize the concept of BERT [8] to 3D point cloud.
 
@@ -1536,7 +1536,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present a novel approach to federated learning that endows its aggregation process with greater robustness to potential poisoning of local data or model parameters of participating devices.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We present a novel approach to federated learning that endows its aggregation process with greater robustness to potential poisoning of local data or model parameters of participating devices.
 
@@ -1551,7 +1551,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The current modus operandi in adapting pre-trained models involves updating all the backbone parameters, i.e., full fine-tuning. This paper introduces Visual Prompt Tuning (VPT) as an efficient and effective alternative
 
@@ -1565,7 +1565,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：As speech signal contains multi-faceted information including speaker identity, paralinguistics, spoken content, etc., learning universal representations for all speech tasks is challenging.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Self-supervised learning (SSL) achieves great success in speech recognition, while limited exploration has been attempted for other speech processing tasks.
 
@@ -1580,7 +1580,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> While deep learning has enabled tremendous progress on text and image datasets, its superiority on tabular data is not clear. We contribute extensive benchmarks of standard and novel deep learning methods as well as tree
 
@@ -1595,7 +1595,7 @@
 - **创新点**：
   - 用多分辨率哈希编码把神经图形训练从小时级压到秒级，且不牺牲质量。
 - **局限**：摘要未给各任务的具体加速比与质量指标；哈希冲突处理需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a small neural network is augmented by a multiresolution hash table of trainable feature vectors
 
@@ -1609,7 +1609,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Recent keypoint-free methods bypass the detection of repeatable keypoints which is difficult in low-overlap scenarios, showing great potential in registration.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We study the problem of extracting accurate correspondences for point cloud registration.
 
@@ -1623,7 +1623,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present an extension of mip-NeRF (a NeRF variant that addresses sampling and aliasing) that uses a non-linear scene parameterization, online distillation, and a novel distortion-based regularizer to overcome the chal-lenges presented by unbounded scenes.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Though neural radiance fields (NeRF) have demon-strated impressive view synthesis results on objects and small bounded regions of space, they struggle on “un-bounded” scenes, where the camera may point in any di-rection and content may exist at any distance.
 
@@ -1638,7 +1638,7 @@
 - **创新点**：
   - 摘要围绕“Plenoxels: Radiance Fields without Neural Networks”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We introduce Plenoxels (plenoptic voxels), a systemfor photorealistic view synthesis. Plenoxels represent a scene as a sparse 3D grid with spherical harmonics. This representation
 
@@ -1653,7 +1653,7 @@
 - **创新点**：
   - 摘要围绕“PVT v2: Improved baselines with pyramid vision transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Transformers have recently lead to encouraging progress in computer vision. In this work, we present new baselines by improving the original Pyramid Vision Transformer (PVT v1) by
 
@@ -1668,7 +1668,7 @@
 - **创新点**：
   - 摘要围绕“Swin Transformer V2: Scaling Up Capacity and Resolution”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present techniques for scaling Swin Transformer [35] up to 3 billion parameters and making it capable of training with images of up to 1,536x1,536 resolution. By scaling up capa
 
@@ -1683,7 +1683,7 @@
 - **创新点**：
   - 摘要围绕“SwinFusion: Cross-domain Long-range Learning for General Image Fusion via Swin Transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This study proposes a novel general image fusion framework based on cross-domain long-range learning and Swin Transformer, termed as SwinFusion. On the one hand, an attention-guide
 
@@ -1698,7 +1698,7 @@
 - **创新点**：
   - 把 ViT 的自注意力当作细粒度判别区域的定位器，替代额外的区域检测模块。
 - **局限**：摘要未给数据集列表与提升幅度；细粒度场景的算力成本需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we first evaluate the effectiveness of the ViT framework in the fine-grained recognition setting
 
@@ -1713,7 +1713,7 @@
 - **创新点**：
   - 摘要围绕“TransFusion: Robust LiDAR-Camera Fusion for 3D Object Detection with Transformers”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> LiDAR and camera are two important sensors for 3D object detection in autonomous driving. Despite the increasing popularity of sensor fusion in this field, the robustness against i
 
@@ -1728,7 +1728,7 @@
 - **创新点**：
   - 摘要围绕“Uformer: A General U-Shaped Transformer for Image Restoration”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper, we present Uformer, an effective and efficient Transformer-based architecture for image restoration, in which we build a hierarchical encoder-decoder network using t
 
@@ -1743,7 +1743,7 @@
 - **创新点**：
   - 摘要围绕“Video Swin Transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The vision community is witnessing a modeling shift from CNNs to Transformers, where pure Transformer architectures have attained top accuracy on the major video recognition benchm
 
@@ -1758,7 +1758,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The expanding scale and inherent complexity of biological data have encouraged a growing use of machine learning in biology to build informative and predictive models of the underlying biological processes. All machine l
 
@@ -1773,7 +1773,7 @@
 - **创新点**：
   - 用更快的同源搜索与工程优化把蛋白结构预测变成普惠工具，属可用性突破。
 - **局限**：工具论文，精度上限仍由底层模型决定；摘要未给与 AlphaFold2 的逐项精度对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> prediction of close to 1,000 structures per day
 
@@ -1788,7 +1788,7 @@
 - **创新点**：
   - 把模型、数据集与基准成绩放在同一综述中，便于选型与复现。
 - **局限**：综述截止时间早于 LLM 时代；定量对比受原文设置影响。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> comprehensive review of more than 150 deep learning--based models
 
@@ -1803,7 +1803,7 @@
 - **创新点**：
   - 给出聚类调整的适用条件与失效边界，纠正“见相关就聚类”的惯例。
 - **局限**：计量经济学方法论文，归入机器学习属主题映射偏差；结论依赖抽样框架假设。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 计量经济学方法归入机器学习；methodology
 - **原文依据**：> Why do we adjust standard errors for clustering in some ways but not others
 
@@ -1818,7 +1818,7 @@
 - **创新点**：
   - 摘要围绕“A ConvNet for the 2020s”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The “Roaring 20s” of visual recognition began with the introduction of Vision Transformers (ViTs), which quickly superseded ConvNets as the state-of-the-art image classification mo
 
@@ -1833,7 +1833,7 @@
 - **创新点**：
   - 摘要以综述/分类方式组织“A survey of transformers”相关研究，贡献重点在证据归纳与研究方向梳理。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Transformers have achieved great success in many artificial intelligence fields, such as natural language processing, computer vision, and audio processing. Therefore, it is natura
 
@@ -1848,7 +1848,7 @@
 - **创新点**：
   - 摘要围绕“Grounded Language-Image Pre-training”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper presents a grounded language-image pretraining (GLIP) model for learning object-level, language-aware, and semantic-rich visual representations. GLIP unifies object dete
 
@@ -1863,7 +1863,7 @@
 - **创新点**：
   - 摘要围绕“Scaling Up Your Kernels to 31×31: Revisiting Large Kernel Design in CNNs”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We revisit large kernel design in modern convolutional neural networks (CNNs). Inspired by recent advances in vision transformers (ViTs), in this paper, we demonstrate that using a
 
@@ -1878,7 +1878,7 @@
 - **创新点**：
   - 按方法与应用场景系统连接深度学习 UQ 研究，并单独讨论强化学习。
 - **局限**：综述不提出统一新算法；不同应用的比较标准和证据强度依赖纳入研究。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；uncertainty_quantification
 - **原文依据**：> Uncertainty quantification (UQ) methods play a pivotal role in reducing the impact of uncertainties during both optimization and decision making processes.
 
@@ -1893,7 +1893,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Attention has arguably become one of the most important concepts in the deep learning field. It is inspired by the biological systems of humans that tend to focus on the distinctive parts when processing large amounts of
 
@@ -1908,7 +1908,7 @@
 - **创新点**：
   - 把偏差来源、公平定义与缓解手段放在同一综述中，揭示定义之间的冲突。
 - **局限**：综述无统一实验；公平定义的选择本身含价值判断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> accounting for fairness has gained significant importance
 
@@ -1923,7 +1923,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Deep learning (DL), a branch of machine learning (ML) and artificial intelligence (AI) is nowadays considered as a core technology of today’s Fourth Industrial Revolution (4IR or Industry 4.0). Due to its learning capabi
 
@@ -1938,7 +1938,7 @@
 - **创新点**：
   - 把 PINN 系统化并给出 RAR 采样策略，同时以 DeepXDE 库降低实现门槛。
 - **局限**：摘要未给高维/多尺度 PDE 的误差对比；PINN 的收敛性仍是开放问题。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tutorial；library
 - **原文依据**：> propose a new residual-based adaptive refinement (RAR) method
 
@@ -1953,7 +1953,7 @@
 - **创新点**：
   - 将离线聚类伪标签与 masked prediction 结合，学习连续输入中的声学和语言模型。
 - **局限**：摘要报告 Librispeech/Libri-light 及最高相对 WER 降幅，但模型规模和训练资源会影响复现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：self_supervised_learning；speech
 - **原文依据**：> Self-supervised approaches for speech representation learning are challenged by three unique problems: (1) there are multiple sound units in each input utterance, (2) there is no lexicon of input sound units during the pre-training phase, and (3) sound units have variable lengths with no explicit segmentation.
 
@@ -1968,7 +1968,7 @@
 - **创新点**：
   - 针对 LSTF 重构注意力与解码方式，把 Transformer 的复杂度从二次降到可控。
 - **局限**：后续 LTSF-Linear 等工作质疑其相对简单基线的优势，需对读。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：contested_by_negative_result
 - **原文依据**：> quadratic time complexity, high memory usage
 
@@ -1983,7 +1983,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> It is widely known that neural networks (NNs) are universal approximators of continuous functions. However, a less known but powerful result is that a NN with a single hidden layer can accurately approximate any nonlinea
 
@@ -1998,7 +1998,7 @@
 - **创新点**：
   - 概念梳理型教程，无新方法；价值在术语澄清。
 - **局限**：教程性质，无实验；不适合作为方法创新引用。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tutorial
 - **原文依据**：> summarize the fundamentals of machine learning and deep learning
 
@@ -2013,7 +2013,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> In the current age of the Fourth Industrial Revolution (4IR or Industry 4.0), the digital world has a wealth of data, such as Internet of Things (IoT) data, cybersecurity data, mobile data, business data, social media da
 
@@ -2028,7 +2028,7 @@
 - **创新点**：
   - 以序列到序列和全局 Transformer 上下文替代经典 FCN 编解码骨架。
 - **局限**：摘要报告多个数据集指标，但未给出计算量、训练成本和在 Cityscapes 上的具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：transformer；semantic_segmentation
 - **原文依据**：> Most recent semantic segmentation methods adopt a fully-convolutional network (FCN) with an encoder-decoder architecture.
 
@@ -2043,7 +2043,7 @@
 - **创新点**：
   - 教学型综述，覆盖面广但无新方法。
 - **局限**：综述无统一实验；内容随领域快速过时。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；tutorial
 - **原文依据**：> the deep learning (DL) computing paradigm has been deemed the Gold Standard
 
@@ -2058,7 +2058,7 @@
 - **创新点**：
   - 将多尺度时间关系建模、变量选择和门控结合成可解释预测架构。
 - **局限**：摘要称优于基线但未给出数据集、指标、解释可靠性或计算成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：time_series；interpretability；transformer
 - **原文依据**：> Multi-horizon forecasting often contains a complex mix of inputs - including static (i.e.
 
@@ -2073,7 +2073,7 @@
 - **创新点**：
   - 用受控实验证伪“容量+正则”解释，提出需要重新思考泛化。
 - **局限**：负结果/立场文，未给出替代理论；结论限于所测架构与训练方式。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：negative_result；position_paper
 - **原文依据**：> easily fit a random labeling of the training data
 
@@ -2088,7 +2088,7 @@
 - **创新点**：
   - 用并行多分辨率流和反复信息交换直接维护高分辨率语义表示。
 - **局限**：摘要称多任务优越但未提供统一对比表、计算成本和不同分支贡献。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：high_resolution；vision_backbone
 - **原文依据**：> High-resolution representations are essential for position-sensitive vision problems, such as human pose estimation, semantic segmentation, and object detection.
 
@@ -2103,7 +2103,7 @@
 - **创新点**：
   - 实证揭示 stop-gradient 在简单 Siamese 结构中是关键，并挑战常见训练组件的必要性。
 - **局限**：摘要给出假设和 proof-of-concept，但未说明全部训练超参和理论证明范围。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：self_supervised_learning；representation_learning
 - **原文依据**：> Siamese networks have become a common structure in various recent models for unsupervised visual representation learning.
 
@@ -2118,7 +2118,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Despite great progress in simulating multiphysics problems using the numerical discretization of partial differential equations (PDEs), one still cannot seamlessly incorporate noisy data into existing algorithms, mesh ge
 
@@ -2133,7 +2133,7 @@
 - **创新点**：
   - 以数据/模型视角连接分散研究，并把综述分类与实证比较结合。
 - **局限**：综述实验使用有限数据集和模型，不能代表所有迁移场景；不等同于提出新迁移算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；transfer_learning
 - **原文依据**：> Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source domains.
 
@@ -2148,7 +2148,7 @@
 - **创新点**：
   - 将点云深度学习方法按三类核心任务组织并提供跨数据集比较视角。
 - **局限**：综述结论依赖纳入方法和数据集；摘要未给出比较表及评价协议细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；point_cloud
 - **原文依据**：> Point cloud learning has lately attracted increasing attention due to its wide applications in many areas, such as computer vision, autonomous driving, and robotics.
 
@@ -2163,7 +2163,7 @@
 - **创新点**：
   - 以极简 dropout 增强建立无监督方案，并用 NLI 标注扩展监督方案。
 - **局限**：摘要报告 STS Spearman 76.3%/81.6% 和相对提升，但模型主要是 BERT base，泛化需另测。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：sentence_embedding；contrastive_learning
 - **原文依据**：> This paper presents SimCSE, a simple contrastive learning framework that greatly advances the state-of-the-art sentence embeddings.
 
@@ -2177,7 +2177,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper presents a new vision Transformer, called Swin Transformer, that capably serves as a general-purpose backbone for computer vision.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper presents a new vision Transformer, called Swin Transformer, that capably serves as a general-purpose backbone for computer vision.
 
@@ -2192,7 +2192,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Federated learning (FL) is a new breed of Artificial Intelligence (AI) that builds upon decentralized data and training that brings learning to the edge or directly on-device. FL is a new research area often referred to
 
@@ -2206,7 +2206,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Deep neural networks provide unprecedented performance gains in many real-world problems in signal and image processing.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Deep neural networks provide unprecedented performance gains in many real-world problems in signal and image processing.
 
@@ -2220,7 +2220,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, we report the surprising empirical finding that CLIP (Radford et al., 2021), a cross-modal model pretrained on 400M image+caption pairs from the web, can be used for robust automatic evaluation of image captioning without the need for references.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Image captioning has conventionally relied on reference-based automatic evaluations, where machine captions are compared against captions written by humans.
 
@@ -2234,7 +2234,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Recent studies on mobile network design have demonstrated the remarkable effectiveness of channel attention (e.g., the Squeeze-and-Excitation attention) for lifting model performance, but they generally neglect the positional information, which is important for generating spatially selective attenti
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Recent studies on mobile network design have demonstrated the remarkable effectiveness of channel attention (e.g., the Squeeze-and-Excitation attention) for lifting model performance, but they generally neglect the positional information, which is important for generating spatially selective attention maps.
 
@@ -2248,7 +2248,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present in this paper a new architecture, named Convolutional vision Transformer (CvT), that improves Vision Transformer (ViT) in performance and efficiency by introducing convolutions into ViT to yield the best of both de-signs.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We present in this paper a new architecture, named Convolutional vision Transformer (CvT), that improves Vision Transformer (ViT) in performance and efficiency by introducing convolutions into ViT to yield the best of both de-signs.
 
@@ -2262,7 +2262,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, we question if self-supervised learning provides new properties to Vision Transformer (ViT) [16] that stand out compared to convolutional networks (convnets).
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this paper, we question if self-supervised learning provides new properties to Vision Transformer (ViT) [16] that stand out compared to convolutional networks (convnets).
 
@@ -2276,7 +2276,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this work, we aim to: 1) provide a timely overview of this active emerging field, with a focus on “post hoc” explanations, and explain its theoretical foundations; 2) put interpretability algorithms to a test both from a theory and comparative evaluation perspective using extensive simulations; 3
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> With the broader and highly successful usage of machine learning (ML) in industry and the sciences, there has been a growing demand for explainable artificial intelligence (XAI).
 
@@ -2291,7 +2291,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper surveys the recent attempts, both from the machine learning and operations research communities, at leveraging machine learning to solve combinatorial optimization problems. Given the hard nature of these prob
 
@@ -2305,7 +2305,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paradigm provides an opportunity to tackle many conventional challenges of deep learning, including data and computation bottlenecks, as well as generalization.
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> The field of meta-learning, or learning-to-learn, has seen a dramatic rise in interest in recent years.
 
@@ -2319,7 +2319,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Although many studies have been proposed to address this challenge, we find that they fail to achieve high performance in image datasets with deep learning models.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Federated learning enables multiple parties to collaboratively train a machine learning model without communicating their local data.
 
@@ -2333,7 +2333,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Inspired by this success, we investigate the application of self-attention networks to 3D point cloud processing.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Self-attention networks have revolutionized natural language processing and are making impressive strides in image analysis tasks such as image classification and object detection.
 
@@ -2347,7 +2347,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen and instead optimizes a sequence of continuous task-specific vectors, which we call the prefix.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Fine-tuning is the de facto way of leveraging large pretrained language models for downstream tasks.
 
@@ -2361,7 +2361,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Unlike the recently-proposed Vision Transformer (ViT) that was designed for image classification specifically, we introduce the Pyramid Vision Transformer (PVT), which overcomes the difficulties of porting Transformer to various dense prediction tasks.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Although convolutional neural networks (CNNs) have achieved great success in computer vision, this work investigates a simpler, convolution-free backbone network use-fid for many dense prediction tasks.
 
@@ -2376,7 +2376,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Recurrent Neural Networks (RNNs) have become competitive forecasting methods, as most notably shown in the winning method of the recent M4 competition. However, established statistical models such as exponential smoothin
 
@@ -2391,7 +2391,7 @@
 - **创新点**：
   - 把特征选择做成可解释的序列决策，使表格模型同时给出归因。
 - **局限**：后续 TabPFN 等在中小样本上超过其精度；摘要未给各数据集差距。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> TabNet uses sequential attention to choose which features to reason from
 
@@ -2405,7 +2405,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：More remarkably, through ablations on model size using T5, we show that prompt tuning becomes more competitive with scale: as models exceed billions of parameters, our method “closes the gap” and matches the strong performance of model tuning (where all model weights are tuned).
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this work, we explore “prompt tuning,” a simple yet effective mechanism for learning “soft prompts” to condition frozen language models to perform specific downstream tasks.
 
@@ -2420,7 +2420,7 @@
 - **创新点**：
   - 按“时间信息注入方式”组织深度时序预测综述。
 - **局限**：综述无统一实验；与后续负结果需对读。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> survey common encoder and decoder designs
 
@@ -2434,7 +2434,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We introduce dense prediction transformers, an architecture that leverages vision transformers in place of convolutional networks as a backbone for dense prediction tasks.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We introduce dense prediction transformers, an architecture that leverages vision transformers in place of convolutional networks as a backbone for dense prediction tasks.
 
@@ -2448,7 +2448,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present pure-transformer based models for video classification, drawing upon the recent success of such models in image classification.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We present pure-transformer based models for video classification, drawing upon the recent success of such models in image classification.
 
@@ -2462,7 +2462,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We propose a highly effective unsupervised generative adversarial network, dubbed EnlightenGAN, that can be trained without low/normal-light image pairs, yet proves to generalize very well on various real-world test images.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Deep learning-based methods have achieved remarkable success in image restoration and enhancement, but are they still competitive when there is a lack of paired training data?
 
@@ -2477,7 +2477,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Low-level details and high-level semantics are both essential to the semantic segmentation task. However, to speed up the model inference, current approaches almost always sacrifice the low-level details, leading to a co
 
@@ -2492,7 +2492,7 @@
 - **创新点**：
   - 摘要围绕“Clustered Federated Learning: Model-Agnostic Distributed Multitask Optimization Under Privacy Constraints”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Federated learning (FL) is currently the most widely adopted framework for collaborative training of (deep) machine learning models under privacy constraints. Albeit its popularity
 
@@ -2507,7 +2507,7 @@
 - **创新点**：
   - 摘要围绕“CrossViT: Cross-Attention Multi-Scale Vision Transformer for Image Classification”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The recently developed vision transformer (ViT) has achieved promising results on image classification compared to convolutional neural networks. Inspired by this, in this paper, w
 
@@ -2522,7 +2522,7 @@
 - **创新点**：
   - 摘要围绕“D-NeRF: Neural Radiance Fields for Dynamic Scenes”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Neural rendering techniques combining machine learning with geometric reasoning have arisen as one of the most promising approaches for synthesizing novel views of a scene from a s
 
@@ -2537,7 +2537,7 @@
 - **创新点**：
   - 摘要围绕“Dynamic Head: Unifying Object Detection Heads with Attentions”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The complex nature of combining localization and classification in object detection has resulted in the flourished development of methods. Previous works tried to improve the perfo
 
@@ -2552,7 +2552,7 @@
 - **创新点**：
   - 摘要围绕“Graph Convolutional Networks for Hyperspectral Image Classification”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Convolutional neural networks (CNNs) have been attracting increasing attention in hyperspectral (HS) image classification due to their ability to capture spatial-spectral feature r
 
@@ -2567,7 +2567,7 @@
 - **创新点**：
   - 摘要围绕“LoFTR: Detector-Free Local Feature Matching with Transformers”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present a novel method for local image feature matching. Instead of performing image feature detection, description, and matching sequentially, we propose to first establish pix
 
@@ -2582,7 +2582,7 @@
 - **创新点**：
   - 摘要围绕“Mip-NeRF: A Multiscale Representation for Anti-Aliasing Neural Radiance Fields”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The rendering procedure used by neural radiance fields (NeRF) samples a scene with a single ray per pixel and may therefore produce renderings that are excessively blurred or alias
 
@@ -2597,7 +2597,7 @@
 - **创新点**：
   - 摘要围绕“Multi-Stage Progressive Image Restoration”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Image restoration tasks demand a complex balance between spatial details and high-level contextualized information while recovering images. In this paper, we propose a novel synerg
 
@@ -2612,7 +2612,7 @@
 - **创新点**：
   - 摘要围绕“Oriented R-CNN for Object Detection”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Current state-of-the-art two-stage detectors generate oriented proposals through time-consuming schemes. This diminishes the detectors’ speed, thereby becoming the computational bo
 
@@ -2627,7 +2627,7 @@
 - **创新点**：
   - 摘要围绕“PCT: Point cloud transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The irregular domain and lack of ordering make it challenging to design deep neural networks for point cloud processing. This paper presents a novel framework named Point Cloud Tra
 
@@ -2642,7 +2642,7 @@
 - **创新点**：
   - 摘要围绕“pixelNeRF: Neural Radiance Fields from One or Few Images”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We propose pixelNeRF, a learning framework that predicts a continuous neural scene representation conditioned on one or few input images. The existing approach for constructing neu
 
@@ -2657,7 +2657,7 @@
 - **创新点**：
   - 摘要围绕“PlenOctrees for Real-time Rendering of Neural Radiance Fields”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We introduce a method to render Neural Radiance Fields (NeRFs) in real time using PlenOctrees, an octree-based 3D representation which supports view-dependent effects. Our method c
 
@@ -2672,7 +2672,7 @@
 - **创新点**：
   - 摘要围绕“PoinTr: Diverse Point Cloud Completion with Geometry-Aware Transformers”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Point clouds captured in real-world applications are of-ten incomplete due to the limited sensor resolution, single viewpoint, and occlusion. Therefore, recovering the complete poi
 
@@ -2687,7 +2687,7 @@
 - **创新点**：
   - 摘要围绕“Pre-Trained Image Processing Transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> As the computing power of modern hardware is increasing strongly, pre-trained deep learning models (e.g., BERT, GPT-3) learned on large-scale datasets have shown their effectivenes
 
@@ -2702,7 +2702,7 @@
 - **创新点**：
   - 摘要围绕“SA-Net: Shuffle Attention for Deep Convolutional Neural Networks”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Attention mechanisms, which enable a neural network to accurately focus on all the relevant elements of the input, have become an essential component to improve the performance of
 
@@ -2717,7 +2717,7 @@
 - **创新点**：
   - 摘要围绕“Segmenter: Transformer for Semantic Segmentation”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Image segmentation is often ambiguous at the level of individual image patches and requires contextual information to reach label consensus. In this paper we introduce Segmenter, a
 
@@ -2732,7 +2732,7 @@
 - **创新点**：
   - 摘要围绕“Sparse R-CNN: End-to-End Object Detection with Learnable Proposals”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present Sparse R-CNN, a purely sparse method for object detection in images. Existing works on object detection heavily rely on dense object candidates, such as k anchor boxes p
 
@@ -2747,7 +2747,7 @@
 - **创新点**：
   - 摘要围绕“SwinIR: Image Restoration Using Swin Transformer”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Image restoration is a long-standing low-level vision problem that aims to restore high-quality images from low-quality images (e.g., downscaled, noisy and compressed images). Whil
 
@@ -2762,7 +2762,7 @@
 - **创新点**：
   - 摘要围绕“Taming Transformers for High-Resolution Image Synthesis”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Designed to learn long-range interactions on sequential data, transformers continue to show state-of-the-art results on a wide variety of tasks. In contrast to CNNs, they contain n
 
@@ -2777,7 +2777,7 @@
 - **创新点**：
   - 摘要围绕“Tokens-to-Token ViT: Training Vision Transformers from Scratch on ImageNet”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Transformers, which are popular for language modeling, have been explored for solving vision tasks recently, e.g., the Vision Transformer (ViT) for image classification. The ViT mo
 
@@ -2792,7 +2792,7 @@
 - **创新点**：
   - 摘要围绕“TOOD: Task-aligned One-stage Object Detection”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> One-stage object detection is commonly implemented by optimizing two sub-tasks: object classification and localization, using heads with two parallel branches, which might lead to
 
@@ -2807,7 +2807,7 @@
 - **创新点**：
   - 摘要围绕“TransReID: Transformer-based Object Re-Identification”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Extracting robust feature representation is one of the key challenges in object re-identification (ReID). Although convolution neural network (CNN)-based methods have achieved grea
 
@@ -2822,7 +2822,7 @@
 - **创新点**：
   - 用三轨并行网络整合多源几何信息，使非 DeepMind 团队也能达到接近的精度。
 - **局限**：摘要为评论性介绍，未给完整基准；算力与数据库依赖需看原文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> three-track network to process sequence, distance, and coordinate information simultaneously
 
@@ -2837,7 +2837,7 @@
 - **创新点**：
   - 摘要以综述/分类方式组织“Image Segmentation Using Deep Learning: A Survey”相关研究，贡献重点在证据归纳与研究方向梳理。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Image segmentation is a key task in computer vision and image processing with important applications such as scene understanding, medical image analysis, robotic perception, video
 
@@ -2852,7 +2852,7 @@
 - **创新点**：
   - 摘要围绕“Machine Learning Force Fields”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In recent years, the use of machine learning (ML) in computational chemistry has enabled numerous advances previously out of reach due to the computational complexity of traditiona
 
@@ -2867,7 +2867,7 @@
 - **创新点**：
   - 把两类不确定性的概念、来源与方法系统对齐，成为该主题的标准入门。
 - **局限**：综述无统一实验；方法选择依赖具体任务。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> The notion of uncertainty is of major importance in machine learning
 
@@ -2882,7 +2882,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Multi-object tracking (MOT) is an important problem in computer vision which has a wide range of applications. Formulating MOT as multi-task learning of object detection and re-ID in a single network is appealing since i
 
@@ -2897,7 +2897,7 @@
 - **创新点**：
   - 摘要围绕“Frozen in Time: A Joint Video and Image Encoder for End-to-End Retrieval”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Our objective in this work is video-text retrieval - in particular a joint embedding that enables efficient text-to-video retrieval. The challenges in this area include the design
 
@@ -2912,7 +2912,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> In recent years, deep neural networks have been successful in both industry and academia, especially for computer vision tasks. The great success of deep learning is mainly due to its scalability to encode large-scale da
 
@@ -2927,7 +2927,7 @@
 - **创新点**：
   - 摘要以综述/分类方式组织“Self-Supervised Visual Feature Learning With Deep Neural Networks: A Survey”相关研究，贡献重点在证据归纳与研究方向梳理。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Large-scale labeled data are generally required to train deep neural networks in order to obtain better performance in visual feature learning from images or videos for computer vi
 
@@ -2942,7 +2942,7 @@
 - **创新点**：
   - 用规模化预训练加文本示例替代任务专用微调，展示了上下文学习路线的可行性。
 - **局限**：摘要同时报告了少数任务上的困难、训练语料相关的方法学问题与社会影响；没有给出跨领域部署成本和长期稳定性分析。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> we train GPT-3, an autoregressive language model with 175 billion parameters
 
@@ -2957,7 +2957,7 @@
 - **创新点**：
   - 把从组装、比对到变异注释的 SARS-CoV-2 分析步骤整合到在线平台。
 - **局限**：摘要未提供平台吞吐、数据更新、准确率或模块间性能评估；只说明可免费访问。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：bioinformatics；online_platform
 - **原文依据**：> Since the first reported severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) infection in December 2019, coronavirus disease 2019 (COVID-19) has become a global pandemic, spreading to more than 200 countries and regions worldwide.
 
@@ -2972,7 +2972,7 @@
 - **创新点**：
   - 将单倍型、系统发育、群体扩张和流行病学推断结合分析早期传播。
 - **局限**：摘要基于疫情早期的 93 个基因组和截至 2020-02-29 的数据，样本代表性与传播方向推断受限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：genomics；phylogenomics；early_pandemic_data
 - **原文依据**：> The outbreak of COVID-19 started in mid-December 2019 in Wuhan, China.
 
@@ -2986,7 +2986,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This survey focuses on Data Augmentation, a data-space solution to the problem of limited data.
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> Deep convolutional neural networks have performed remarkably well on many Computer Vision tasks.
 
@@ -3001,7 +3001,7 @@
 - **创新点**：
   - 天文数据发布，创新在数据产品与处理管线，不属机器学习方法。
 - **局限**：方向错配：天文数据发布不构成 ML 方法证据。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 天文数据发布归入机器学习；dataset_paper
 - **原文依据**：> We present the second Gaia data release
 
@@ -3016,7 +3016,7 @@
 - **创新点**：
   - 把类别不平衡直接编码进损失函数，并使一阶段检测器达到两阶段精度。
 - **局限**：摘要只说明相对速度/精度结论，未给出训练设置和各数据集指标。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：object_detection；loss_design
 - **原文依据**：> The highest accuracy object detectors to date are based on a two-stage approach popularized by R-CNN, where a classifier is applied to a sparse set of candidate object locations.
 
@@ -3030,7 +3030,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, we take one step forward by investigating the construction of feed-forward denoising convolutional neural networks (DnCNNs) to embrace the progress in very deep architecture, learning algorithm, and regularization method into image denoising.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The discriminative model learning for image denoising has been recently attracting considerable attentions due to its favorable denoising performance.
 
@@ -3045,7 +3045,7 @@
 - **创新点**：
   - 把结构验证做成可持续维护的共享服务，属科研基础设施。
 - **局限**：方向错配：结构生物学验证工具归入机器学习。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 结构生物学验证归入机器学习；tool_paper
 - **原文依据**：> describes the current update on macromolecular model validation services
 
@@ -3059,7 +3059,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We present an interpretation of Inception modules in convolutional neural networks as being an intermediate step in-between regular convolution and the depthwise separable convolution operation (a depthwise convolution followed by a pointwise convolution).
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We present an interpretation of Inception modules in convolutional neural networks as being an intermediate step in-between regular convolution and the depthwise separable convolution operation (a depthwise convolution followed by a pointwise convolution).
 
@@ -3074,7 +3074,7 @@
 - **创新点**：
   - 残差学习框架缓解深度增加带来的优化困难，使网络深度有效扩展。
 - **局限**：摘要报告多个竞赛和数据集结果，但未展开复杂度、训练时长和残差结构消融。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：residual_network；computer_vision
 - **原文依据**：> Deeper neural networks are more difficult to train.
 
@@ -3089,7 +3089,7 @@
 - **创新点**：
   - 以适当因子化卷积和正则化重新设计 Inception 的缩放方式。
 - **局限**：摘要的错误率是特定验证/测试设置下结果，未说明部署延迟和消融。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：cnn_architecture；efficiency
 - **原文依据**：> Convolutional networks are at the core of most state of-the-art computer vision solutions for a wide variety of tasks.
 
@@ -3104,7 +3104,7 @@
 - **创新点**：
   - 用统一单网络替代候选区域加分类器的多阶段流程。
 - **局限**：摘要明确指出 YOLO 定位错误较多；速度和精度取决于模型版本与数据域。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：object_detection；real_time
 - **原文依据**：> We present YOLO, a new approach to object detection.
 
@@ -3118,7 +3118,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This survey paper formally defines transfer learning, presents information on current solutions, and reviews applications applied to transfer learning.
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> Machine learning and data mining techniques have been used in numerous real-world applications.
 
@@ -3133,7 +3133,7 @@
 - **创新点**：
   - 把热图从单图函数变成可组合布局系统，支持多源注释对齐。
 - **局限**：方向错配：生物信息可视化工具归入机器学习；与 VA-020 同源工具。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 生物信息可视化归入机器学习；tool_paper；duplicate_tool_with: VA-020
 - **原文依据**：> arranging multiple parallel heatmaps and including user-defined annotation graphics
 
@@ -3148,7 +3148,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The Soil Conservation Service curve number (SCS-CN) method, also known as the Natural Resources Conservation Service curve number (NRCS-CN) method, is popular for computing the volume of direct surface runoff for a given
 
@@ -3163,7 +3163,7 @@
 - **创新点**：
   - 将批归一化置于网络层内，使优化稳定性与正则化效果同时成为架构组件。
 - **局限**：摘要中的收益来自特定图像分类模型和数据集；不同任务、批大小与分布变化下的行为需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Batch Normalization allows us to use much higher learning rates and be less careful about initialization
 
@@ -3178,7 +3178,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The theory of reinforcement learning provides a normative account, deeply rooted in psychological and neuroscientific perspectives on animal behaviour, of how agents may optimize their control of an environment. To use r
 
@@ -3193,7 +3193,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The ImageNet Large Scale Visual Recognition Challenge is a benchmark in object category classification and detection on hundreds of object categories and millions of images. The challenge has been run annually from 2010
 
@@ -3208,7 +3208,7 @@
 - **创新点**：
   - 把动量式信息与自适应尺度结合为一个少调参的通用优化器，并给出理论和经验两类证据。
 - **局限**：摘要未展开不同任务、学习率策略和长期训练稳定性的边界；经验优势仍依赖实验设置。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> based on adaptive estimates of lower-order moments
 
@@ -3223,7 +3223,7 @@
 - **创新点**：
   - 把区域提议与 CNN 特征结合，并将预训练/微调作为数据稀缺时的性能杠杆。
 - **局限**：摘要结果基于 VOC 2012 与特定候选区域设置，未说明速度和跨域泛化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：object_detection；transfer_learning
 - **原文依据**：> Object detection performance, as measured on the canonical PASCAL VOC dataset, has plateaued in the last few years.
 
@@ -3238,7 +3238,7 @@
 - **创新点**：
   - 教材型整合，把学习理论与算法范式连成体系。
 - **局限**：教材性质，无新研究贡献。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：textbook
 - **原文依据**：> provides a theoretical account of the fundamentals underlying machine learning
 
@@ -3253,7 +3253,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Automated vertical electrical sounding (VES) inversion schemes were applied for hydrogeological characterisation at a semi-arid area in the southeastern part of the East Nile Delta, Egypt. The apparent resistivity measur
 
@@ -3267,7 +3267,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, we propose a novel neural network model called RNN Encoder-Decoder that consists of two recurrent neural networks (RNN).
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this paper, we propose a novel neural network model called RNN Encoder-Decoder that consists of two recurrent neural networks (RNN).
 
@@ -3282,7 +3282,7 @@
 - **创新点**：
   - 用经验贝叶斯收缩把噪声大的基因估计拉向整体趋势，提升稳定性。
 - **局限**：方向错配：生物统计工具归入机器学习；方法假设需与实验设计匹配。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 生物统计归入机器学习；tool_paper
 - **原文依据**：> using shrinkage estimation for dispersions and fold changes
 
@@ -3297,7 +3297,7 @@
 - **创新点**：
   - 把隐性实践经验显性化，成为应用机器学习的经典指引。
 - **局限**：经验性文章，无实验证据；部分建议随工具演进。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：practitioner_note
 - **原文依据**：> Tapping into the "folk knowledge" needed to advance machine learning applications.
 
@@ -3311,7 +3311,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In the present study, we analyzed the data from the National Institute for Longevity Sciences-Longitudinal Study of Aging (NILS-LSA) to ascertain the prevalence and 10-year incidence of hearing loss in Japanese elderly people.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study
 - **原文依据**：> AIM: The number of hearing-impaired elderly people in Japan remains to be clarified.
 
@@ -3326,7 +3326,7 @@
 - **创新点**：
   - 把 SVM 的工程细节（收敛、多分类、概率、调参）做成可复用库。
 - **局限**：工具论文；2011 年后深度学习主流化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> LIBSVM is a library for Support Vector Machines
 
@@ -3340,7 +3340,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this article, this eigendecomposition is used to propose a new view of MC based on its interpretation in the simple context of linear regression.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The computation of Moran's index of spatial autocorrelation requires the definition of a spatial weighting matrix.
 
@@ -3355,7 +3355,7 @@
 - **创新点**：
   - 气象再分析基础设施，创新在同化系统与数据产品，不属机器学习方法。
 - **局限**：方向错配：气象再分析归入机器学习。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 气象再分析归入机器学习；dataset_paper
 - **原文依据**：> ERA-Interim is the latest global atmospheric reanalysis
 
@@ -3369,7 +3369,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This survey focuses on categorizing and reviewing the current progress on transfer learning for classification, regression, and clustering problems.
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> A major assumption in many machine learning and data mining algorithms is that the training and future data must be in the same feature space and have the same distribution.
 
@@ -3383,7 +3383,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：pandas is a new library which aims to facilitate working with these data sets and to provide a set of fundamental building blocks for implementing statistical models.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study；abstract_detail:limited
 - **原文依据**：> In this paper we are concerned with the practical issues of working with data sets common to finance, statistics, and other related fields.
 
@@ -3397,7 +3397,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：High-throughput sequencing assays such as RNA-Seq, ChIP-Seq or barcode counting provide quantitative readouts in the form of count data.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only；abstract_detail:limited
 - **原文依据**：> High-throughput sequencing assays such as RNA-Seq, ChIP-Seq or barcode counting provide quantitative readouts in the form of count data.
 
@@ -3412,7 +3412,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper presents a systematic analysis of twenty four performance measures used in the complete spectrum of Machine Learning classification tasks, i.e., binary, multi-class, multi-labelled, and hierarchical. For each
 
@@ -3426,7 +3426,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper describes the Seventh Data Release of the Sloan Digital Sky Survey (SDSS), marking the completion of the original goals of the SDSS and the end of the phase known as SDSS-II.
 - **局限**：这是基于摘要可见范围的综述性分析；摘要未提供纳入标准、完整比较表或全文论证，不能据此声称提出新算法。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:survey
 - **原文依据**：> This paper describes the Seventh Data Release of the Sloan Digital Sky Survey (SDSS), marking the completion of the original goals of the SDSS and the end of the phase known as SDSS-II.
 
@@ -3441,7 +3441,7 @@
 - **创新点**：
   - 建立随机子空间测量与凸优化恢复相配套的压缩感知框架。
 - **局限**：摘要含复杂渐近界和理论条件，但未提供噪声、有限样本实验或工程实现评价。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：compressed_sensing；theory
 - **原文依据**：> Suppose x is an unknown vector in Ropfm(a digital image or signal); we plan to measure n general linear functionals of x and then reconstruct.
 
@@ -3456,7 +3456,7 @@
 - **创新点**：
   - 用互补先验把深层网络训练拆成可逐层贪心的过程，开启深度学习预训练范式。
 - **局限**：2006 年方法；现代残差/注意力架构已取代。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2006
 - **原文依据**：> eliminate the explaining-away effects
 
@@ -3471,7 +3471,7 @@
 - **创新点**：
   - 把改进 PSO 用于混沌参数估计；属应用改进，非通用 ML 方法。
 - **局限**：中文物理期刊；方向错配且缺少与主流估计方法的对比。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 混沌参数估计归入机器学习；venue_tier
 - **原文依据**：> improve the newly developed particle swarm optimization (PSO)
 
@@ -3485,7 +3485,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Here we introduce an LC/MS-based data analysis approach, XCMS, which incorporates novel nonlinear retention time alignment, matched filtration, peak detection, and peak matching.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Metabolite profiling in biomarker discovery, enzyme substrate assignment, drug activity/specificity determination, and basic metabolic research requires new data preprocessing approaches to correlate specific metabolites to their biological origin.
 
@@ -3499,7 +3499,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：OBJECTIVES: Implementation of the International Statistical Classification of Disease and Related Health Problems, 10th Revision (ICD-10) coding system presents challenges for using administrative data.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> OBJECTIVES: Implementation of the International Statistical Classification of Disease and Related Health Problems, 10th Revision (ICD-10) coding system presents challenges for using administrative data.
 
@@ -3514,7 +3514,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> In this tutorial we give an overview of the basic ideas underlying Support Vector (SV) machines for function estimation. Furthermore, we include a summary of currently used algorithms for training SV machines, covering b
 
@@ -3529,7 +3529,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Linear registration and motion correction are important components of structural and functional brain image analysis. Most modern methods optimize some intensity-based cost function to determine the best registration. To
 
@@ -3543,7 +3543,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Presents a theoretically very simple, yet efficient, multiresolution approach to gray-scale and rotation invariant texture classification based on local binary patterns and nonparametric discrimination of sample and prototype distributions.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Presents a theoretically very simple, yet efficient, multiresolution approach to gray-scale and rotation invariant texture classification based on local binary patterns and nonparametric discrimination of sample and prototype distributions.
 
@@ -3557,7 +3557,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Eutectic mixtures of urea and a range of quaternary ammonium salts are liquid at ambient temperatures and have interesting solvent properties.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：analysis_basis:abstract_only；abstract_detail:limited
 - **原文依据**：> Eutectic mixtures of urea and a range of quaternary ammonium salts are liquid at ambient temperatures and have interesting solvent properties.
 
@@ -3572,7 +3572,7 @@
 - **创新点**：
   - 把 boosting 统一为函数空间梯度下降，奠定 GBDT 的理论与算法基础。
 - **局限**：2001 年经典；现代实现与正则化细节需参考后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2001
 - **原文依据**：> connection is made between stagewise additive expansions and steepest-descent minimization
 
@@ -3587,7 +3587,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> PLS-regression (PLSR) is the PLS approach in its simplest, and in chemistry and technology, most used form (two-block predictive PLS). PLSR is a method for relating two data matrices, X and Y, by a linear multivariate mo
 
@@ -3602,7 +3602,7 @@
 - **创新点**：
   - 用模型-based 聚类把群体结构推断变成可概率化的分配问题（STRUCTURE 基础）。
 - **局限**：方向错配：群体遗传学方法归入机器学习；K 选择与计算成本需注意。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 群体遗传学归入机器学习；domain_specific
 - **原文依据**：> model-based clustering method for using multilocus genotype data
 
@@ -3617,7 +3617,7 @@
 - **创新点**：
   - 把面板单位根检验统一到“独立检验组合”框架，放宽同质性假设。
 - **局限**：计量经济学方法，归入机器学习属主题映射偏差。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 计量经济学归入机器学习；methodology
 - **原文依据**：> This paper suggests the Fisher test as a panel
 
@@ -3632,7 +3632,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Is perception of the whole based on perception of its parts? There is psychological and physiological evidence for parts-based representations in the brain, and certain computational theories of object recognition rely o
 
@@ -3647,7 +3647,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this article I describe and compare a number of alternative generic strategies for the analysis of process data, looking at the consequences of these strategies for emerging theories. I evaluate the strengths and weak
 
@@ -3662,7 +3662,7 @@
 - **创新点**：
   - 从单模块识别扩展到可整体优化的图变换网络，并验证商业支票场景。
 - **局限**：摘要报告商业部署和识别优势，但未提供数据规模、误差定义或与现代模型的比较。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：cnn；document_recognition
 - **原文依据**：> Multilayer neural networks trained with the back-propagation algorithm constitute the best example of a successful gradient based learning technique.
 
@@ -3677,7 +3677,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper we consider estimation of the autoregressive error components model. When the autoregressive parameter is moderately large and the number of time series observations is moderately small, the usual Generalis
 
@@ -3691,7 +3691,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We consider the design of channel codes for improving the data rate and/or the reliability of communications over fading channels using multiple transmit antennas.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We consider the design of channel codes for improving the data rate and/or the reliability of communications over fading channels using multiple transmit antennas.
 
@@ -3706,7 +3706,7 @@
 - **创新点**：
   - 把多重检验目标从“零错误”改为“错误比例期望”，大幅提升发现功效。
 - **局限**：1995 年经典；依赖假设与后续 BH 变体需结合使用。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1995
 - **原文依据**：> controlling the expected proportion of falsely rejected hypotheses
 
@@ -3721,7 +3721,7 @@
 - **创新点**：
   - 用 PCSE 纠正面板误差结构下的标准误偏差，影响政治经济学实证实践。
 - **局限**：方向错配：政治学计量方法归入机器学习。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 政治学计量归入机器学习；methodology
 - **原文依据**：> panel-corrected standard errors
 
@@ -3735,7 +3735,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：We argue that the development of absorptive capacity, and, in turn, innovative performance are history- or path-dependent and argue how lack of investment in an area of expertise early on may foreclose the future development of a technical capability in that area.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this paper, we argue that the ability of a firm to recognize the value of new, external information, assimilate it, and apply it to commercial ends is critical to its innovative capabilities.
 
@@ -3750,7 +3750,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper we demonstrate that finite linear combinations of compositions of a fixed, univariate function and a set of affine functionals can uniformly approximate any continuous function of n real variables with supp
 
@@ -3764,7 +3764,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper proposes a very tractable approach to modeling changes in regime.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper proposes a very tractable approach to modeling changes in regime.
 
@@ -3778,7 +3778,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Furthermore, when the true model is of finite dimension, AICC is found to provide better model order choices than any other asymptotically efficient method.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> A bias correction to the Akaike information criterion, AIC, is derived for regression and autoregressive time series models.
 
@@ -3792,7 +3792,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper proposes new tests for detecting the presence of a unit root in quite general time series models.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper proposes new tests for detecting the presence of a unit root in quite general time series models.
 
@@ -3806,7 +3806,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：The relationship between co-integration and error correction models, first suggested in Granger (1981), is here extended and used to develop estimation procedures, tests, and empirical examples.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The relationship between co-integration and error correction models, first suggested in Granger (1981), is here extended and used to develop estimation procedures, tests, and empirical examples.
 
@@ -3821,7 +3821,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We describe a new learning procedure, back-propagation, for networks of neurone-like units. The procedure repeatedly adjusts the weights of the connections in the network so as to minimize a measure of the difference bet
 
@@ -3836,7 +3836,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present the first algorithms that allow the estimation of non-negative Lyapunov exponents from an experimental time series. Lyapunov exponents, which provide a qualitative and quantitative characterization of dynamica
 
@@ -3850,7 +3850,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper does not introduce a new detection technique, but instead studies the reliability and efficiency of detection with the most commonly used technique, the periodogram, in the case where the observation times are unevenly spaced.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study
 - **原文依据**：> Detection of a periodic signal hidden in noise is frequently a goal in astronomical data analysis.
 
@@ -3865,7 +3865,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Let the time series Y_t satisfy Y_t = a + pY_{t-1} + e_t, where Y_1 is fixed and the e_t are normal independent (0,sigma^2) random variables. The likelihood ratio test of the hypothesis that (a, p) = (0, 1) is investigat
 
@@ -3879,7 +3879,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：Representations for the limit distributions of the estimator of ρ and of the regression t test are derived.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only；abstract_detail:limited
 - **原文依据**：> Let n observations Y 1 , Y 2 , ..., Y n be generated by the model Y t = ρ Y t - 1 + e t , where Y 0 is a fixed constant and {e t } t = 1 n is a sequence of independent normal random variables with mean 0 and variance σ 2 .
 
@@ -3894,7 +3894,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> The theory of deterministic sequencing and scheduling has expanded rapidly during the past years. In this paper we survey the state of the art with respect to optimization and approximation algorithms and interpret these
 
@@ -3908,7 +3908,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：A new technique, called slope constraint, is successfully introduced, in which the warping function slope is restricted so as to improve discrimination between words in different categories.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper reports on an optimum dynamic progxamming (DP) based time-normalization algorithm for spoken word recognition.
 
@@ -3925,7 +3925,7 @@
 - **创新点**：
   - 把含隐变量的最大似然统一为 E 步/M 步交替，成为统计与机器学习的通用工具。
 - **局限**：1977 年经典；局部最优与收敛速度问题仍存。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1977
 - **原文依据**：> A broadly applicable algorithm for computing maximum likelihood estimates from incomplete data
 
@@ -3939,7 +3939,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：This paper presents a general statistical methodology for the analysis of multivariate categorical data arising from observer reliability studies.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper presents a general statistical methodology for the analysis of multivariate categorical data arising from observer reliability studies.
 
@@ -3954,7 +3954,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The statistical properties of least-squares frequency analysis of unequally spaced data are examined. It is shown that, in the least-squares spectrum of gaussian noise, the reduction in the sum of squares at a particular
 
@@ -3969,7 +3969,7 @@
 - **创新点**：
   - 把模型识别形式化为最小化 AIC 的估计过程，而非仅依赖假设检验。
 - **局限**：摘要未给出数值例子细节或有限样本性质；结论限于其统计假设。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：model_selection；aic
 - **原文依据**：> The history of the development of statistical hypothesis testing in time series analysis is reviewed briefly and it is pointed out that the hypothesis testing procedure is not adequately defined as the procedure for statistical model identification.
 
@@ -3984,7 +3984,7 @@
 - **创新点**：
   - 用半参数比例风险模型把协变量效应与时间基线分离，奠定 Cox 回归。
 - **局限**：1972 年经典；比例风险假设需检验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1972
 - **原文依据**：> The hazard function (age-specific failure rate) is taken to be a function of the explanatory variables
 
@@ -3998,7 +3998,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：In this paper, a simple and robust (point as well as interval) estimator of β based on Kendall's [6] rank correlation tau is studied.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only；domain_or_system_study
 - **原文依据**：> The least squares estimator of a regression coefficient β is vulnerable to gross errors and the associated confidence interval is, in addition, sensitive to non-normality of the parent distribution.
 
@@ -4012,7 +4012,7 @@
 - **创新点**：
   - 摘要报告的方法或贡献线索：However, in a large sample analysis, we will show in theM-category case thatR^{\ast} \leq R \leq R^{\ast}(2 --MR^{\ast}/(M-1)), where these bounds are the tightest possible, for all suitably smooth underlying distributions.
 - **局限**：本分析只依据本地摘要；摘要未给出的完整方法细节、实验设置、复现条件与全文论证不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The nearest neighbor decision rule assigns to an unclassified sample point the classification of the nearest of a set of previously classified points.
 
@@ -4027,7 +4027,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In attempting to analyze, on digital computers, data from basically continuous physical experiments, numerical methods of performing familiar operations must be developed. The operations of differentiation and filtering
 
@@ -4044,7 +4044,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> With the development of sensing technology, lots of spatio-temporal data springs up in different fields. The spatio-temporal graph is a major type of spatio-temporal data with complex structure, spatio-temporal features,
 
@@ -4059,7 +4059,7 @@
 - **创新点**：
   - 把 XAI-IDS 的证据按技术类型与收益/代价归类，指出可解释性与精度权衡是主要未解问题。
 - **局限**：综述结论依赖纳入文献质量；摘要未给出检索式、纳入标准与偏倚评估细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> rule-based and tree-based XAI models are preferred for their interpretability
 
@@ -4074,7 +4074,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Graph Neural Networks (GNNs) have become a prominent technique for the analysis of graph-based data and knowledge extraction. This data can be either structured or unstructured. GNN approaches are particularly beneficial
 
@@ -4089,7 +4089,7 @@
 - **创新点**：
   - 以标记节点距离作为结构编码，缓解深层 GNN 的过平滑。
 - **局限**：摘要未给基准对比数值；标记节点选择策略的稳定性需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> using marker nodes that are picked at random and in strategic way
 
@@ -4104,7 +4104,7 @@
 - **创新点**：
   - 把预测目标从平均误差转向极值表现，专门建模尾部事件。
 - **局限**：期刊影响力一般；摘要未给极值指标（如峰值误差）数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> forecasting extreme events remains challenging
 
@@ -4119,7 +4119,7 @@
 - **创新点**：
   - 把指数平滑系数的在线估计交给深度模型，形成自适应混合。
 - **局限**：单一应用场景；摘要未给与纯深度基线的误差对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：single_dataset
 - **原文依据**：> optimal smoothing coefficients of the Exponential Smoothing (ES) model are estimated and updated online
 
@@ -4134,7 +4134,7 @@
 - **创新点**：
   - 用各向异性 DPP 先验替代普通潜因子混合先验，在保持密度可解的同时强制簇间排斥。
 - **局限**：摘要只给模拟场景结论；真实高维数据的推断成本、先验敏感性未在摘要量化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> repulsive point process prior for the component-specific means
 
@@ -4149,7 +4149,7 @@
 - **创新点**：
   - RBM 协同过滤的应用复现；属成熟方法的工程实现，创新有限。
 - **局限**：会议论文集、单数据集；摘要未给指标数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：single_dataset；no_numbers_in_abstract
 - **原文依据**：> utilizing a Restricted Boltzmann Machine (RBM) for the dataset Movielens-1M
 
@@ -4164,7 +4164,7 @@
 - **创新点**：
   - 把嵌入协同过滤与内容回归拼成混合推荐流程；属工程组合，摘要未显示相对基线的提升幅度。
 - **局限**：单一数据集、仅误差指标；无冷启动子集评估、无排序指标，创新强度有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：single_dataset；incremental: 组合式改进
 - **原文依据**：> achieving values of 0.69 and 0.51, respectively
 
@@ -4179,7 +4179,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In recent years, Graph Neural Networks (GNNs) have demonstrated exceptional performance in semi-supervised node classification. However, their effectiveness remains constrained by challenges such as insufficient supervis
 
@@ -4194,7 +4194,7 @@
 - **创新点**：
   - 用子空间分解 + 集成缓解 GMM 在高维下的参数爆炸。
 - **局限**：摘要未给高维基准的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> subspace-based GMM clustering ensemble (SubGMM-CE)
 
@@ -4209,7 +4209,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Graph convolutional networks (GCNs) have received widespread attention in the field of knowledge graph embedding (KGE) due to their powerful graph modeling and neighbor information aggregation capabilities. The GCNs-base
 
@@ -4224,7 +4224,7 @@
 - **创新点**：
   - 混合模型组合；摘要未给数据集与指标，创新强度待核。
 - **局限**：会议短文、摘要无数字；不宜作为强证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> often struggle with high false positive rates, occlusions, varying lighting conditions
 
@@ -4239,7 +4239,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Node classification in class-imbalanced graph data remains a critical challenge, as traditional graph neural networks (GNNs) either assume class-balanced graph structures or inadequately address class imbalance. This oft
 
@@ -4254,7 +4254,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Message-passing Graph Neural Networks (GNNs) are remarkably successful in graph representation learning. Most of them propagate and aggregate information within fixed-size receptive-fields (RFs) for all nodes. In this pa
 
@@ -4269,7 +4269,7 @@
 - **创新点**：
   - 把 LLM↔KG 的双向增强整理成路线图，明确三类融合范式。
 - **局限**：路线图性质，无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> KGs can enhance LLMs by providing external knowledge for inference and interpretability
 
@@ -4284,7 +4284,7 @@
 - **创新点**：
   - 把反事实解释的评价维度固化为可复现基准，使不同方法首次可在同一组指标上比较。
 - **局限**：基准的选择与数据集合影响排名；摘要未给各方法的胜负结论。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> report quantitative benchmarking assessing minimality, actionability, stability
 
@@ -4299,7 +4299,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Graph Neural Network (GNN) is an emerging technique for graph-based learning tasks such as node classification. In this work, we reveal the vulnerability of GNN to the imbalance of node labels. Traditional solutions for
 
@@ -4314,7 +4314,7 @@
 - **创新点**：
   - 以表示空间的数学性质而非模型家族组织 KGE 文献，使方法选择可与空间假设对应。
 - **局限**：分类边界可能重叠；汇总实验结果来自不同协议，可比性有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey: 创新在分类框架
 - **原文依据**：> build a fine-grained classification to categorise the models
 
@@ -4329,7 +4329,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Many practical problems involve the optimization of computationally expensive blackbox functions. The computational cost resulting from expensive function evaluations considerably limits the number of true objective func
 
@@ -4344,7 +4344,7 @@
 - **创新点**：
   - 把“熵驱动特征排序”前置到流聚类之前，使降维同时完成特征选择。
 - **局限**：仅用 NSL-KDD（入侵检测）单数据集；摘要未给聚类纯度/漂移指标数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：single_dataset
 - **原文依据**：> performs real-time feature ranking based on entropy within a sliding time window
 
@@ -4359,7 +4359,7 @@
 - **创新点**：
   - 把工业通信协议与检测模型串成产线闭环；属工程集成。
 - **局限**：会议短文；摘要无精度/节拍数据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> integrating OPC-UA and YOLO v8
 
@@ -4374,7 +4374,7 @@
 - **创新点**：
   - 教材型整合，无新方法。
 - **局限**：书章/教材，摘要仅一句；不宜作为研究证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook
 - **原文依据**：> This book shows how to use supervised, semi-supervised, and unsupervised approaches
 
@@ -4389,7 +4389,7 @@
 - **创新点**：
   - 把描述编码前置到训练前，减少在线推理成本。
 - **局限**：摘要未给低资源场景的精度-成本曲线。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Pre-Encoded Masked Language Model (PEMLM)
 
@@ -4404,7 +4404,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Internet of Things (IoT) devices are increasingly used in various applications in our daily lives. The network structure for IoT is heterogeneous and can create a complex architecture depending on the application and geo
 
@@ -4419,7 +4419,7 @@
 - **创新点**：
   - 把 NCF 混合架构用于课程推荐；摘要未给数据集、基线或指标，创新强度无法判断。
 - **局限**：期刊可信度低、摘要无实验数字；只能作为方法线索，不能作为效果证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；no_numbers_in_abstract
 - **原文依据**：> integrating matrix factorization with multi-layer perceptron
 
@@ -4434,7 +4434,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Advances in recent techniques for scientific data collection in the era of big data allow for the systematic accumulation of large quantities of data at various data-capturing sites. Similarly, exponential growth in the
 
@@ -4449,7 +4449,7 @@
 - **创新点**：
   - 以“信息类型 × 任务”组织 GNN 推荐文献，便于按可用信号选模型。
 - **局限**：综述不提供统一实验；分类边界可能重叠。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> provide a taxonomy of GNN-based recommendation models
 
@@ -4464,7 +4464,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Graph embedding is an important technique for improving the quality of link prediction models on knowledge graphs. Although embedding based on neural networks can capture latent features with high expressive power, geome
 
@@ -4479,7 +4479,7 @@
 - **创新点**：
   - 把卷积 GAN 的生成能力用于时序表示学习，减少对标签的依赖。
 - **局限**：摘要未给分类/聚类指标；GAN 训练稳定性需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Generative Adversarial Networks (GANs) have achieved great success
 
@@ -4494,7 +4494,7 @@
 - **创新点**：
   - 用双熵项分别约束簇结构与特征权重，使特征贡献可在聚类中显式调节。
 - **局限**：摘要未给高维真实数据集结果与相对 FCM 的提升幅度。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> non-Euclidean distance combining feature weights and entropy weights
 
@@ -4509,7 +4509,7 @@
 - **创新点**：
   - 按 KG 结构定制 GNN 聚合方式，而非直接套用通用 GNN。
 - **局限**：会议短文；摘要未给链接预测指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> three customized GNNs
 
@@ -4524,7 +4524,7 @@
 - **创新点**：
   - 把同配性从图级细化到节点级，用局部相似度做可插拔的加权融合。
 - **局限**：摘要未给真实基准的具体提升；IRDC 的额外开销未说明。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> local similarity (LocalSim) to learn node-level weighted fusion
 
@@ -4539,7 +4539,7 @@
 - **创新点**：
   - 把语义关系显式加入图嵌入目标，而非只用结构邻接。
 - **局限**：期刊影响力一般；摘要未给下游任务提升数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> most graph embedding methods do not consider the semantic relationships
 
@@ -4554,7 +4554,7 @@
 - **创新点**：
   - 把嵌入从“每实体一向量”改为“用结构信息按需生成”，使参数量与实体数解耦。
 - **局限**：摘要未给精度-参数曲线与推理延迟；编码器泛化到新实体需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> only learn the embeddings for a small set of entities
 
@@ -4569,7 +4569,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Nature-inspired algorithms have been successful for more efficient clustering of unlabeled data, and have effectively been used to improve a wide variety of numerical optimization problems, and when these algorithms are
 
@@ -4584,7 +4584,7 @@
 - **创新点**：
   - 把聚类半径从固定超参改为随局部密度自适应，属物理分析专用算法。
 - **局限**：高能物理专用，归入数据挖掘属主题映射偏差；摘要无与其他聚类器的系统对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：direction_mismatch: 粒子物理喷注重建归入数据挖掘；domain_specific
 - **原文依据**：> allows the radius to vary dynamically based on local kinematics
 
@@ -4599,7 +4599,7 @@
 - **创新点**：
   - 规则基线与时序预测结合的早期预警；规则部分可解释。
 - **局限**：单数据集、竞赛式评估；摘要未给前瞻验证。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：single_dataset
 - **原文依据**：> F-score as high as 0.874
 
@@ -4614,7 +4614,7 @@
 - **创新点**：
   - 给出具体权重配比的经验结果；属组合式工程调参，非新模型。
 - **局限**：单数据集、权重网格有限；多样化指标提升可能以精度为代价。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：single_dataset；incremental
 - **原文依据**：> 0.95 weight of collaborative filtering and 0.05 content-based recommendation system
 
@@ -4629,7 +4629,7 @@
 - **创新点**：
   - 把推荐对象从消费者商品转为商户选品创意；应用型组合。
 - **局限**：会议短文、摘要无数据与指标。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> product recommendation can help users recommend a product
 
@@ -4644,7 +4644,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Knowledge graph embedding (KGE) focuses on representing the entities and relations of a knowledge graph (KG) into the continuous vector spaces, which can be employed to predict the missing triples to achieve knowledge gr
 
@@ -4659,7 +4659,7 @@
 - **创新点**：
   - 把推荐对象从“用户-商品”改为“门店-商品”，使线下小业态可用协同过滤。
 - **局限**：摘要未给准确率数值与门店规模；业务规则可能主导效果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> developed a store-based collaborative filtering recommendation system
 
@@ -4674,7 +4674,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> At present, few studies have considered the clustering analysis of high-dimensional data collected by many sensors in a real-time streaming environment. Existing clustering analysis algorithms for high-dimensional data a
 
@@ -4689,7 +4689,7 @@
 - **创新点**：
   - 用“个体性编码器 + 多粒度一致性约束”补偿 GCN 在少标签下的信息坍缩。
 - **局限**：摘要未给标签比例-精度曲线与计算开销。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Individuality-enhanced and Multi-granularity Consistency-preserving graph neural Network
 
@@ -4704,7 +4704,7 @@
 - **创新点**：
   - 把图中心性作为可解释特征注入 GNN，并用特征选择控制噪声。
 - **局限**：期刊影响力有限；摘要无数据集与提升幅度。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> based on graph centrality measures to capture rich information
 
@@ -4719,7 +4719,7 @@
 - **创新点**：
   - 五种推荐算法的对比应用；属复现与组合，创新有限。
 - **局限**：会议短文、单场景；摘要未给指标数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> compare five recommendation system algorithms
 
@@ -4734,7 +4734,7 @@
 - **创新点**：
   - 给出时间序列无监督异常检测的结构化分类，便于按数据类型选方法。
 - **局限**：综述无统一实验；分类边界可能重叠。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> a taxonomy is presented based on the main aspects that characterize an outlier detection technique
 
@@ -4749,7 +4749,7 @@
 - **创新点**：
   - 把跨社区的时间序列异常检测算法放到统一评测语境下比较。
 - **局限**：综述/评测结论依赖所选数据集与指标；新方法出现后需更新。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> there is no comprehensive study that systematically evaluates and compares the different approaches
 
@@ -4764,7 +4764,7 @@
 - **创新点**：
   - 以“模型-语言-构建”三层组织知识图谱导论，兼顾工业与学术视角。
 - **局限**：导论性质，未深入单一技术；新模型未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> we provide a comprehensive introduction to knowledge graphs
 
@@ -4779,7 +4779,7 @@
 - **创新点**：
   - 用补丁级记忆库替代图像级嵌入，在仅有正常样本时实现强异常检测。
 - **局限**：摘要未给 MVTec 等基准的具体分数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> fit a model using nominal (non-defective) example images only
 
@@ -4794,7 +4794,7 @@
 - **创新点**：
   - 把 NER 深度方法按表示-编码-解码三层组织。
 - **局限**：综述无统一实验；LLM 时代方法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> Named entity recognition (NER) is the task to identify mentions of rigid designators
 
@@ -4809,7 +4809,7 @@
 - **创新点**：
   - 把交通时序拆成扩散与固有两部分分别建模，纠正“全部由扩散产生”的粗粒度假设。
 - **局限**：摘要未给路网规模与对比数值；解耦方式的可解释性需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> traffic data encompasses two different kinds of hidden time series signals
 
@@ -4824,7 +4824,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Traffic forecasting is important for the success of intelligent transportation systems. Deep learning models, including convolution neural networks and recurrent neural networks, have been extensively applied in traffic
 
@@ -4839,7 +4839,7 @@
 - **创新点**：
   - 把 Transformer 与自条件化结合，在无标签、低时延约束下做多变量异常检测与定位。
 - **局限**：摘要未给推理时延与基线对比数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> TranAD uses focus score-based self-conditioning
 
@@ -4854,7 +4854,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The knowledge graph stores complicated relations between entities, containing the majority of factual triples formed by relations between head and tail entities. However, due to sparsity in current large-scale knowledge
 
@@ -4869,7 +4869,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Node classification for highly imbalanced graph data is challenging, with existing graph neural networks (GNNs) typically utilizing a balanced class distribution to learn node embeddings on graph data. However, when deal
 
@@ -4884,7 +4884,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Capturing the composition patterns of relations is a vital task in knowledge graph completion. It also serves as a fundamental step towards multi-hop reasoning over learned knowledge. Previously, several rotation-based t
 
@@ -4899,7 +4899,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> A large number of knowledge graphs have been constructed at present. However, there is diversity and heterogeneity among different knowledge graphs. The relation and attribute of the knowledge graph contain rich semantic
 
@@ -4914,7 +4914,7 @@
 - **创新点**：
   - 把自适应变异与统计近似用于混合聚类，主要收益在计算成本。
 - **局限**：摘要未给聚类质量与时间对比数值；元启发式结果随机性强。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：incremental
 - **原文依据**：> Reducing the computation time required in the K-means phase
 
@@ -4929,7 +4929,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Graph Neural Networks are neural architectures specifically designed for graph-structured data, which have been receiving increasing attention recently and applied to different domains and applications. In this chapter,
 
@@ -4944,7 +4944,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The goal of representation learning of knowledge graph is to encode both entities and relations into a low-dimensional embedding space. Many recent works have demonstrated the benefits of knowledge graph embedding on kno
 
@@ -4959,7 +4959,7 @@
 - **创新点**：
   - 对比研究；属实证比较，非新方法。
 - **局限**：会议短文；摘要未给数据集与指标数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> a comparative analysis of the performance of ML and Deep Learning (DL) based NIDS
 
@@ -4974,7 +4974,7 @@
 - **创新点**：
   - 循环卷积聚合邻居；属常规 GNN 改进。
 - **局限**：会议短文、小数据集；摘要无提升数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：small_datasets；no_numbers_in_abstract
 - **原文依据**：> compared our proposed model with a baseline model on three citation network datasets
 
@@ -4989,7 +4989,7 @@
 - **创新点**：
   - 把高维二值数据的聚类建模为“簇 × 维度块”的双向划分。
 - **局限**：摘要未给聚类质量指标；爬山易局部最优。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：incremental
 - **原文依据**：> generate overlapping clusters with similar values along clusters of dimensions
 
@@ -5004,7 +5004,7 @@
 - **创新点**：
   - 把高维 AIS 属性纳入航路点聚类，再构图，提升航线规划精度。
 - **局限**：摘要未给精度对比与计算耗时；单数据源。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> using Clustering in QUEst (CLIQUE) and Balance Iterative Reducing
 
@@ -5019,7 +5019,7 @@
 - **创新点**：
   - 综述型整理；无新方法或评估。
 - **局限**：会议短文、综述；不宜作为方法证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey；no_evaluation
 - **原文依据**：> Course Recommendation System is required in the education institution
 
@@ -5034,7 +5034,7 @@
 - **创新点**：
   - 把异常定位表述为强化学习决策问题，利用片段级弱标签。
 - **局限**：摘要未给定位精度与推理速度；RL 训练稳定性需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> adapting the prioritized Dueling deep Q-networks to the anomaly detection problem
 
@@ -5049,7 +5049,7 @@
 - **创新点**：
   - 混合推荐组合；摘要无数据与指标，创新强度无法判断。
 - **局限**：会议短文、摘要无实验；不宜作为证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> Hybrid Recommendation combines the predictions of two or more recommendation techniques
 
@@ -5064,7 +5064,7 @@
 - **创新点**：
   - 在混合自动聚类中显式排除离群点参与质心更新，降低噪声影响。
 - **局限**：摘要未给聚类指标与运行时间对比；元启发式随机性需多次运行。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：incremental
 - **原文依据**：> the exclusion of outliers from the centroid update
 
@@ -5079,7 +5079,7 @@
 - **创新点**：
   - 用合成关系表示替代传统转移评分，处理复杂关系模式。
 - **局限**：摘要未给链接预测指标提升。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> we propose a novel transition-based method, TranS, for KGE
 
@@ -5094,7 +5094,7 @@
 - **创新点**：
   - 用最小冗余 + 互信息重构子空间划分，使集成聚类适配高维。
 - **局限**：期刊可信度一般；摘要未给高维基准的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> subspace division based on minimum redundancy
 
@@ -5109,7 +5109,7 @@
 - **创新点**：
   - 不平衡学习用于视频异常检测；摘要未给具体机制与指标。
 - **局限**：会议短文、无数字；创新强度无法判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> applying the deep learning algorithms to imbalanced data learning for AD in real-world unlabeled and imbalanced surveillance video
 
@@ -5124,7 +5124,7 @@
 - **创新点**：
   - 把文献摘要→实体关系抽取→图嵌入扩展串成自动流水线，减少专家规则。
 - **局限**：摘要未给扩展准确率与领域规模；文献摘要质量决定上限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> domain-specific knowledge graph expansion method based on graph embedding
 
@@ -5139,7 +5139,7 @@
 - **创新点**：
   - 把图池化引入少标签节点分类以利用全局结构。
 - **局限**：期刊影响力一般；摘要未给准确率提升。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> these methods lack the “graph pooling mechanism,”
 
@@ -5154,7 +5154,7 @@
 - **创新点**：
   - 用时间特定超平面而非简单时间戳拼接来编码时效关系。
 - **局限**：期刊影响力有限；摘要未给时序基准的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> time-specific hyperplanes
 
@@ -5169,7 +5169,7 @@
 - **创新点**：
   - 提出 Transformer 时序预训练框架（TS2Vec 前身之一），证明复用已有样本即可获益。
 - **局限**：摘要未给下游任务具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> unsupervised pre-training scheme, which can offer substantial performance benefits over fully supervised learning
 
@@ -5184,7 +5184,7 @@
 - **创新点**：
   - 用简单的 CutPaste 自监督学习替代复杂增强，在 MVTec 上取得强结果。
 - **局限**：摘要未给各数据集分数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> CutPaste, a simple data augmentation strategy that cuts an image patch and pastes at a random location
 
@@ -5199,7 +5199,7 @@
 - **创新点**：
   - 用判别式训练替代纯生成重建，使特征提取可针对检测能力优化。
 - **局限**：摘要未给 MVTec 分数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we cast surface anomaly detection primarily as a discriminative problem
 
@@ -5214,7 +5214,7 @@
 - **创新点**：
   - 把结构学习、GNN 预测与注意力解释合成一条可解释的异常检测链。
 - **局限**：摘要未给误报率与解释质量的定量评估。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> combines a structure learning approach with graph neural networks
 
@@ -5229,7 +5229,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present a new framework for Patch Distribution Modeling, PaDiM, to concurrently detect and localize anomalies in images in a one-class learning setting. PaDiM makes use of a pretrained convolutional neural network (CN
 
@@ -5244,7 +5244,7 @@
 - **创新点**：
   - 把深浅异常检测方法放进统一框架，说明其本质共性。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> bring methods of this field into a systematic and unified perspective
 
@@ -5259,7 +5259,7 @@
 - **创新点**：
   - 用自监督信号矫正邻居聚合的偏差，同时改善长尾与鲁棒性。
 - **局限**：摘要未给具体指标提升。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> representations are vulnerable to noisy interactions
 
@@ -5274,7 +5274,7 @@
 - **创新点**：
   - 用 NIST 原则作为评价骨架，把 XAI 方法从清单变成可对照的分析。
 - **局限**：综述无统一实验；原则到方法的映射含作者判断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> National Institute of Standards four principles of explainability
 
@@ -5289,7 +5289,7 @@
 - **创新点**：
   - 同时对抗伪装造成的不一致与欺诈样本不平衡。
 - **局限**：摘要未给具体机制与指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> a new fraud detection model FRAUDRE based on Graph Neural Networks
 
@@ -5304,7 +5304,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Knowledge graphs contain knowledge of multiple real-world domains and can be regarded as directed graphs composed of entities and relations. Existing knowledge graph embedding methods often overlook the hierarchy structu
 
@@ -5319,7 +5319,7 @@
 - **创新点**：
   - 通过增量条件模式树复用历史结果，减少原始数据库重复扫描。
 - **局限**：摘要报告 3% 支持度下平均快 46%，但未说明数据规模和不同增量比例下的稳定性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：incremental_mining；reported_result:46_percent
 - **原文依据**：> One of the most challenging tasks in association rule mining is that when a new incremental database is added to an original database, some existing frequent itemsets may become infrequent itemsets and vice versa.
 
@@ -5334,7 +5334,7 @@
 - **创新点**：
   - 把评测单位从全局聚合细化到关系/度数分层，揭示设计选择的真实影响。
 - **局限**：摘要未给分层后的具体结论；方法覆盖截至 2021。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：evaluation_study
 - **原文依据**：> insufficient attention has been paid to the effect of the design choices
 
@@ -5349,7 +5349,7 @@
 - **创新点**：
   - 把密度变化、元启发式参数优化和哈希去冗余结合。
 - **局限**：摘要报告在多数数据集和最高 6400 维度上的表现，但未说明与每个基线的具体差异。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：subspace_clustering；metaheuristic
 - **原文依据**：> Subspace clustering is one of the efficient techniques for determining the clusters in different subsets of dimensions.
 
@@ -5364,7 +5364,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Unsupervised graph representation learning is a challenging task that embeds graph data into a low-dimensional space without label guidance. Recently, graph autoencoders have been proven to be an effective way to solve t
 
@@ -5379,7 +5379,7 @@
 - **创新点**：
   - 将隐私机制、域对抗和联邦协作结合到跨图节点分类。
 - **局限**：摘要称在五个数据集上有效，但未给出隐私预算、通信成本和具体指标。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：federated_learning；graph_privacy
 - **原文依据**：> In this paper, we propose a novel distributed scalable federated graph neural network (FGNN) to solve the cross-graph node classification problem.
 
@@ -5394,7 +5394,7 @@
 - **创新点**：
   - 把聚类对象从单维序列扩展到多维序列整体。
 - **局限**：期刊影响力一般；摘要未给真实多维数据的结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> a novel clustering algorithm specifically designed to deal with multi-dimensional time-series
 
@@ -5409,7 +5409,7 @@
 - **创新点**：
   - 把关系旋转与实体旋转统一进嵌入模型，以同时处理关系模式和多折关系。
 - **局限**：摘要只声称达到 state of the art，没有数据集、指标或消融信息。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：knowledge_graph；embedding
 - **原文依据**：> Knowledge graphs are typical large-scale multi-relational structures and useful for many artificial intelligence tasks.
 
@@ -5424,7 +5424,7 @@
 - **创新点**：
   - 分析历史数据与模型参数中隐式知识的作用，并以局部历史保留控制记忆成本。
 - **局限**：摘要报告保留不超过 50% 感受野可达至少 95% 准确率，但任务和数据集范围有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：lifelong_learning；graph_neural_network
 - **原文依据**：> Graph neural networks (GNNs) have emerged as the standard method for numerous tasks on graph-structured data such as node classification.
 
@@ -5439,7 +5439,7 @@
 - **创新点**：
   - 把双曲嵌入的层级结构同时用于状态增强、奖励塑形和路径约束。
 - **局限**：摘要仅报告两个真实数据集上的有效答案和充分路径，未给出指标与训练成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：knowledge_graph_reasoning；reinforcement_learning
 - **原文依据**：> Some unseen facts in knowledge graphs (KGs) can be complemented by multi-hop knowledge graph reasoning.
 
@@ -5454,7 +5454,7 @@
 - **创新点**：
   - 把 EISEN Cosine 相关距离引入 KSOM，缓解重叠簇。
 - **局限**：数据集偏小且经典；期刊影响力有限，缺少高维大规模验证。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：small_datasets
 - **原文依据**：> EISEN Cosine correlation formula
 
@@ -5469,7 +5469,7 @@
 - **创新点**：
   - 用特征权重让 mean shift 在高维下仍能自动确定簇数，而不是先降维。
 - **局限**：摘要未给高维基准的对比数值与权重稳定性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> feature-weighted variant of mean shift
 
@@ -5484,7 +5484,7 @@
 - **创新点**：
   - 以特征聚类组织顺序过滤，减少冗余特征对选择过程的影响。
 - **局限**：摘要只概述优于七种算法，未提供数据集名称、指标或选择稳定性。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：feature_selection；feature_clustering
 - **原文依据**：> Feature selection has become the focus of many research applications specially when datasets tend to be huge.
 
@@ -5499,7 +5499,7 @@
 - **创新点**：
   - 把多资产时间序列重编码为图像序列，利用视频预测处理跨资产关系。
 - **局限**：摘要声称优于 ARIMA、Prophet 等基线，但未说明样本期、交易成本和非平稳性处理。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：time_series；video_prediction
 - **原文依据**：> Time series forecasting is essential for decision making in many domains.
 
@@ -5514,7 +5514,7 @@
 - **创新点**：
   - 把相似度度量的组合交给遗传算法搜索，属组合式调优。
 - **局限**：期刊影响力有限；摘要未给数据集与误差数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_numbers_in_abstract
 - **原文依据**：> similarity measures use only the co-rated item ratings
 
@@ -5529,7 +5529,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Providing accurate information about travel time to passengers is important in public transportation. In this aspect, the travel time of buses between two consecutive stops can be handled as time series. In this study, w
 
@@ -5544,7 +5544,7 @@
 - **创新点**：
   - 减少专家主观选择，通过混合特征聚类和配置搜索支持维护需求预测。
 - **局限**：摘要没有给出聚类数、数据规模或预测误差的具体数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：domain_application；mixed_feature_clustering
 - **原文依据**：> The efficiency of pavement lifecycle planning highly depends on the accuracy of condition predictions.
 
@@ -5559,7 +5559,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Network Anomaly detection is an open issue that considers the problem of finding patterns in data that do not conform to expected behavior. Anomalies exhibit themselves in network statistics differently; therefore develo
 
@@ -5574,7 +5574,7 @@
 - **创新点**：
   - 把图表示学习的四个 AutoML 组件统一纳入可搜索框架。
 - **局限**：摘要未说明搜索空间大小、搜索成本和与手工模型的具体差异。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：automl；graph_representation
 - **原文依据**：> Graphs are ubiquitous and play an essential role in the real world.
 
@@ -5589,7 +5589,7 @@
 - **创新点**：
   - 以 LSTM 记忆单元缓解长序列梯度消失，并与传统时间序列流程对照。
 - **局限**：摘要更像综述/案例介绍，未给出模型配置、预测指标或显著性检验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：time_series；lstm；review_or_case_study
 - **原文依据**：> Ever-growing time series data and brute computing power availability are causing a paradigm shift towards deep learning approaches; they are structured to require a minimum amount of feature engineering from the user.
 
@@ -5604,7 +5604,7 @@
 - **创新点**：
   - 在统一一类分类实验中横向比较多类深度模型，并讨论其局限。
 - **局限**：摘要未报告各模型具体指标、异常比例和数据集来源。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：anomaly_detection；benchmark
 - **原文依据**：> Deep learning is a machine learning technique which is inspired by basic human instincts and functionality of the brain.
 
@@ -5619,7 +5619,7 @@
 - **创新点**：
   - 将双曲极坐标双嵌入与注意力上下文结合以刻画两类层级关系。
 - **局限**：摘要报告三个基准链路预测收益，但未给出具体指标、空间维度和消融结果。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：knowledge_graph；hyperbolic_embedding
 - **原文依据**：> Knowledge graph enhanced information retrieval systems have attracted considerable attention due to their ability to improve performance and provide additional explainability.
 
@@ -5634,7 +5634,7 @@
 - **创新点**：
   - 从孤立节点混合扩展到邻居结构混合，形成图感知增强方法。
 - **局限**：摘要只称多个 GNN 有明显提升，未给出各数据集提升幅度和增强成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：graph_augmentation；node_classification
 - **原文依据**：> Graph neural networks (GNNs) are powerful models for learning representations of relational data, and have achieved impressive results both academically and industrially.
 
@@ -5649,7 +5649,7 @@
 - **创新点**：
   - 将历史轨道相似检索与异常检测、统计比较整合为面向操作员的工具。
 - **局限**：摘要明确称为 preliminary，尚需增加数据和测试；未说明模型、基线和部署前验证。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：anomaly_detection；domain_application；preliminary
 - **原文依据**：> View Video Presentation: https://doi.org/10.2514/6.2021-4008.vid The Deep Space Network (DSN) is NASA’s international array of antennas that support interplanetary spacecraft missions.
 
@@ -5664,7 +5664,7 @@
 - **创新点**：
   - 应用型用户协同过滤；摘要无数据、基线与指标，创新强度无法判断。
 - **局限**：期刊影响力低、无实验数字；只能作为应用线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_numbers_in_abstract
 - **原文依据**：> recommend restaurants to users using their past preferences
 
@@ -5679,7 +5679,7 @@
 - **创新点**：
   - 通过统一分类框架组织不同图深度学习方法，提供跨架构比较的术语和谱系。
 - **局限**：综述结论依赖纳入文献与分类标准，摘要没有给出系统检索范围、质量评估或统一量化比较。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> We divide the existing methods into five categories based on their model architectures and training strategies
 
@@ -5694,7 +5694,7 @@
 - **创新点**：
   - 把注意力权重引入邻居聚合，统一处理邻居重要性、计算代价以及未见图节点泛化。
 - **局限**：摘要未说明四个基准的具体指标和计算成本；注意力权重的解释性也未在摘要中独立验证。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we enable (implicitly) specifying different weights to different nodes in a neighborhood
 
@@ -5709,7 +5709,7 @@
 - **创新点**：
   - 把节点嵌入从“每节点参数”改为可对未见节点复用的归纳生成函数。
 - **局限**：摘要未给出各数据集的具体增益和采样成本；对节点特征缺失或图分布变化的鲁棒性未说明。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we learn a function that generates embeddings by sampling and aggregating features from a node's local neighborhood
 
@@ -5723,7 +5723,7 @@
 - **创新点**：
   - 将损失函数学习也纳入条件生成框架，减少手工设计映射和损失。
 - **局限**：摘要以示例任务说明有效性，未给出统一定量基准或失败案例。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：conditional_gan；image_translation
 - **原文依据**：> We investigate conditional adversarial networks as a general-purpose solution to image-to-image translation problems.
 
@@ -5738,7 +5738,7 @@
 - **创新点**：
   - 以局部一阶传播规则把谱卷积简化为可扩展的图半监督学习模型。
 - **局限**：摘要没有报告具体数据集规模、指标或相对提升数值；线性扩展的实际常数和深层训练边界需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Our model scales linearly in the number of graph edges
 
@@ -5753,7 +5753,7 @@
 - **创新点**：
   - 把算法层的稀疏处理与系统层的缓存、压缩、分片联合设计。
 - **局限**：摘要未给出与各基线的统一规模、硬件和性能对比数字。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tree_boosting；scalability
 - **原文依据**：> Tree boosting is a highly effective and widely used machine learning method.
 
@@ -5768,7 +5768,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The structural and electronic properties of Pt4 nanoparticles adsorbed on monolayer graphitic carbon nitride (Pt4/g-C3N4), as well as the adsorption behavior of oxygen molecules on the Pt4/g-C3N4 surface have been invest
 
@@ -5783,7 +5783,7 @@
 - **创新点**：
   - 直接优化嵌入而非中间瓶颈层，并以在线三元组挖掘提高训练效率。
 - **局限**：摘要报告 LFW 99.63%、YouTube Faces 95.12% 等结果，但未说明数据划分和部署成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：face_recognition；metric_learning
 - **原文依据**：> Despite significant recent advances in the field of face recognition [10, 14, 15, 17], implementing face verification and recognition efficiently at scale presents serious challenges to current approaches.
 
@@ -5798,7 +5798,7 @@
 - **创新点**：
   - 用随机游走序列将图表示学习转化为类似词序列的学习问题。
 - **局限**：摘要的最高 F1 提升和训练数据节省来自特定社交网络任务，未说明所有图类型的泛化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：graph_representation；random_walk
 - **原文依据**：> We present DeepWalk, a novel approach for learning latent representations of vertices in a network.
 
@@ -5813,7 +5813,7 @@
 - **创新点**：
   - 以高效的预测式架构把大规模语料训练转化为可负担的分布式词表示学习。
 - **局限**：摘要聚焦词相似度和相近测试集；对下游任务迁移、语料偏差和表示稳定性的分析有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> it takes less than a day to learn high quality word vectors from a 1.6 billion words data set
 
@@ -5828,7 +5828,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper, we present Google, a prototype of a large-scale search engine which makes heavy use of the structure present in hypertext. Google is designed to crawl and index the Web efficiently and produce much more sa
 
@@ -5843,7 +5843,7 @@
 - **创新点**：
   - 教材型整合，把大规模数据挖掘的核心算法组织成可教学体系。
 - **局限**：2011 年教材；现代深度学习方法与工具链未覆盖。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：textbook
 - **原文依据**：> This book focuses on practical algorithms
 
@@ -5858,7 +5858,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Organizing data into sensible groupings is one of the most fundamental modes of understanding and learning. Cluster analysis is the formal study of methods and algorithms for grouping, or clustering, objects according to
 
@@ -5873,7 +5873,7 @@
 - **创新点**：
   - 用更激进的索引/过滤换取数量级速度，并明确灵敏度代价。
 - **局限**：生物信息学专用，归入数据挖掘属主题映射偏差。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 生物序列比对归入数据挖掘；domain_specific
 - **原文依据**：> They are often orders of magnitude faster than BLAST
 
@@ -5888,7 +5888,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Recent developments in the quantitative analysis of complex networks, based largely on graph theory, have been rapidly translated to studies of brain network organization. The brain’s structural and functional systems ha
 
@@ -5903,7 +5903,7 @@
 - **创新点**：
   - 把大量挖掘算法做成统一开源工作台，降低教学与实验门槛。
 - **局限**：工具论文，创新在工程与可用性；2009 年后算法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> provides an introduction to the WEKA workbench
 
@@ -5918,7 +5918,7 @@
 - **创新点**：
   - 以异常的可隔离性作为核心信号，形成 iForest。
 - **局限**：摘要未提供数据规模、AUC 数值或子采样参数；结论依赖所列基线。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：anomaly_detection；isolation_forest
 - **原文依据**：> Most existing model-based approaches to anomaly detection construct a profile of normal instances, then identify instances that do not conform to the normal profile as anomalies.
 
@@ -5933,7 +5933,7 @@
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> This paper presents the top 10 data mining algorithms identified by the IEEE International Conference on Data Mining (ICDM) in December 2006: C4.5, k-Means, SVM, Apriori, EM, PageRank, AdaBoost, k NN, Naive Bayes, and CA
 
@@ -5948,7 +5948,7 @@
 - **创新点**：
   - 用消息传递替代随机初始化+迭代精炼，使 exemplar 选择不依赖初值。
 - **局限**：复杂度与消息参数需调；大规模扩展性有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2007
 - **原文依据**：> Real-valued messages are exchanged between data points
 
@@ -5963,7 +5963,7 @@
 - **创新点**：
   - 把空间聚类、面对象近似和空间/非空间属性关系发现放在同一方法链中。
 - **局限**：摘要只给出相对既有方法高效有效的概述，没有具体数据集和性能数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：spatial_mining；clustering
 - **原文依据**：> Spatial data mining is the discovery of interesting relationships and characteristics that may exist implicitly in spatial databases.
 
@@ -5978,7 +5978,7 @@
 - **创新点**：
   - 以全局 normalized cut 取代只依赖局部特征一致性的分割准则。
 - **局限**：摘要仅称结果有鼓舞性，未给出数据集、分割指标或计算代价。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：graph_partitioning；image_segmentation
 - **原文依据**：> We propose a novel approach for solving the perceptual grouping problem in vision.
 
@@ -5993,7 +5993,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> On 26 June 1998 during a field experiment called X-BAIU-98, an orographic rainband, called the Nagasaki line in this study, was observed extending northeastward from the Nagasaki Peninsula in western Kyushu, Japan. The c
 
@@ -6008,7 +6008,7 @@
 - **创新点**：
   - 用局部密度比定义离群程度，使“多离群”可排序而非二值。
 - **局限**：局部密度估计对参数 k 敏感；高维退化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2000
 - **原文依据**：> assign to each object a degree of being an outlier
 
@@ -6023,7 +6023,7 @@
 - **创新点**：
   - 跨学科梳理聚类方法并给出实践建议，是早期标准综述。
 - **局限**：1999 年综述，现代深度聚类未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1999；survey
 - **原文依据**：> presents an overview of pattern clustering methods from a statistical pattern recognition perspective
 
@@ -6038,7 +6038,7 @@
 - **创新点**：
   - 用链接结构的相互增强关系定义权威性（HITS），把网页图变成可计算的信源排名。
 - **局限**：1999 年方法；易受链接操纵，现代搜索已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1999
 - **原文依据**：> algorithmic formulation of the notion of authority
 
@@ -6053,7 +6053,7 @@
 - **创新点**：
   - 用排序而非硬划分表达密度结构，使不同密度簇可共存。
 - **局限**：输出仍需解释与抽取；高维效果有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1999
 - **原文依据**：> does not even exist a global parameter setting
 
@@ -6068,7 +6068,7 @@
 - **创新点**：
   - 把高维子空间搜索、DNF 可解释描述和顺序不变性结合。
 - **局限**：摘要称在大型高维数据上高效准确，但未提供数据规模、运行时间和参数敏感性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：subspace_clustering；interpretability
 - **原文依据**：> Data mining applications place special requirements on clustering algorithms including: the ability to find clusters embedded in subspaces of high dimensional data, scalability, end-user comprehensibility of the results, non-presumption of any canonical data distribution, and insensitivity to the order of input records.
 
@@ -6083,7 +6083,7 @@
 - **创新点**：
   - 把漏斗图不对称性变成可操作的偏倚检验（Egger 检验），影响后续元分析实践。
 - **局限**：医学统计方法，归入数据挖掘属主题映射偏差。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 医学元分析统计归入数据挖掘；methodology
 - **原文依据**：> Funnel plots (plots of effect estimates against sample size)
 
@@ -6098,7 +6098,7 @@
 - **创新点**：
   - 把多种语言特性组合进面向统计计算的新语言设计。
 - **局限**：摘要没有给出语言名称、语法细节、性能实验或用户规模。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：statistical_computing_language
 - **原文依据**：> In this article we discuss our experience designing and implementing a statistical computing language.
 
@@ -6113,7 +6113,7 @@
 - **创新点**：
   - 用聚类特征树做单遍摘要，把 I/O 与内存成本从数据量中解耦。
 - **局限**：对非球形簇与高维效果有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1996
 - **原文依据**：> incrementally and dynamically clusters incoming multi-dimensional
 
@@ -6128,7 +6128,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> A new graphical display is proposed for partitioning techniques. Each cluster is represented by a so-called silhouette, which is based on the comparison of its tightness and separation. This silhouette shows which object
 
@@ -6143,7 +6143,7 @@
 - **创新点**：
   - 用统一的灰度空间依赖特征跨三类图像分类任务验证通用性。
 - **局限**：摘要报告 89%、82%、83% 的测试准确率，但未说明特征参数和与现代方法的比较。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：texture_features；image_classification
 - **原文依据**：> Texture is one of the important characteristics used in identifying objects or regions of interest in an image, whether the image be a photomicrograph, an aerial photograph, or a satellite image.
 
@@ -6160,7 +6160,7 @@
 - **创新点**：
   - 把实体解析用于航空机型这一高异质标识域，解决无公共键的对齐问题。
 - **局限**：会议短文；摘要未给匹配准确率与人工成本下降幅度。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> The lack of standardization in aircraft type identification
 
@@ -6175,7 +6175,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper develops and evaluates a deterministic entity-resolution framework for matching shadow-fleet tanker records across heterogeneous maritime datasets under conditions of identifier suppression, manipulation and c
 
@@ -6191,7 +6191,7 @@
   - 把错误判定从“改动最少”改为基于属性依赖的后验判断，能同时处理相互冲突的多错误。
   - 并行与增量算法面向约束清洗的效率瓶颈，而非只改判定准则。
 - **局限**：摘要未报告数据集、基线名称与清洗准确率数值；并行加速比与增量收益需看正文表格。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> employs Bayesian statistics to identify erroneous attribute values in conflicting cells
 
@@ -6206,7 +6206,7 @@
 - **创新点**：
   - 把 UQ 与 provenance 合成管道级异常检测信号，并保持逐阶段可追溯。
 - **局限**：摘要未给检测指标；工作坊短文，规模有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> combines Uncertainty Quantification (UQ) techniques with Data Provenance Tracking
 
@@ -6221,7 +6221,7 @@
 - **创新点**：
   - 把血缘聚合做成可调精度-召回的可导航图，并在 Meta 规模落地。
 - **局限**：摘要未给规模指标与拼接准确率。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> an end-to-end lineage aggregator designed to track data flows at scale
 
@@ -6236,7 +6236,7 @@
 - **创新点**：
   - 把 ER 从表内属性比较扩展到无模式数据湖的上下文判断（首步工作）。
 - **局限**：“First Steps”，摘要未给完整评测；成熟度有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：early_stage
 - **原文依据**：> schema-less architecture and heterogeneous data sources
 
@@ -6251,7 +6251,7 @@
 - **创新点**：
   - 概念性提出 agent 化流水线编排的框架叙事；摘要未提供可验证的新方法或结果。
 - **局限**：发表载体与主题明显不匹配（冶金材料期刊），摘要为泛化综述且无评估；引用时只能作为观点来源，不能作为方法证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_mismatch: 冶金材料期刊刊载数据工程综述；no_evaluation: 摘要无实验
 - **原文依据**：> summarize some of the work
 
@@ -6266,7 +6266,7 @@
 - **创新点**：
   - 实践型工具综述；无新方法或评估。
 - **局限**：期刊影响力低、无实验；只能作为工具选型线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_evaluation
 - **原文依据**：> versioning techniques such as snapshotting and Change Data Capture (CDC)
 
@@ -6281,7 +6281,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The rapid growth in interest in deep learning and foundation models (FMs) in particular, has attracted the attention of a diverse range of researchers thanks to their generalization ability. However, the advent of these
 
@@ -6296,7 +6296,7 @@
 - **创新点**：
   - 把工作流兼容性检查前置到编排界面，降低跨工具组合错误。
 - **局限**：平台描述型论文，摘要无使用评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：infrastructure
 - **原文依据**：> leveraging automatic controls for syntactic, semantic, and input/output format compatibility
 
@@ -6311,7 +6311,7 @@
 - **创新点**：
   - 无新方法；属概念与最佳实践综述。
 - **局限**：书章摘要无实现与评估，不能作为技术方案有效性的证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；no_evaluation
 - **原文依据**：> covers the background, relevance, and function of data lineage
 
@@ -6326,7 +6326,7 @@
 - **创新点**：
   - 无新方法；概念梳理。
 - **局限**：无实现与评估；与 DE-072 同书，内容相邻重叠。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；series_overlap: 与 DE-072 同书
 - **原文依据**：> Metadata is essential for DevSecOps
 
@@ -6341,7 +6341,7 @@
 - **创新点**：
   - 把血缘从日志/静态图升级为带本体的语义图，支持可解释追踪。
 - **局限**：实现型论文，摘要无规模与性能数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> graph modeling (Neo4j), ontology representation (RDF)
 
@@ -6356,7 +6356,7 @@
 - **创新点**：
   - 把 FAIR 元数据规范落到国家级健康数据目录的可操作实现，创新在治理基础设施而非算法。
 - **局限**：预印本，未经同行评审；摘要未给采用率、查询性能或用户评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：preprint；infrastructure: 创新在治理落地
 - **原文依据**：> FAIR Data Point-compliant infrastructure
 
@@ -6371,7 +6371,7 @@
 - **创新点**：
   - 把 AI/ML 预测模型的报告规范并入统一清单，成为期刊与审稿的对照标准。
 - **局限**：指南本身不评价模型性能；采纳依赖期刊执行。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：guideline
 - **原文依据**：> TRIPOD+AI provides harmonised guidance for reporting prediction model studies
 
@@ -6386,7 +6386,7 @@
 - **创新点**：
   - 把非专家作为一等用户，把“修复动作选择”转成可由模型建议的判别问题。
 - **局限**：摘要未给用户研究规模与规则类型覆盖；‘唯一解’依赖规则与数据分布。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> exploit machine learning techniques to guide the user to identify the dirty values
 
@@ -6401,7 +6401,7 @@
 - **创新点**：
   - 把“可证明血缘”提升为计算系统的一等目标，并与政策执行绑定。
 - **局限**：概念/框架论文，摘要无原型指标；可证明性的威胁模型需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：position_paper
 - **原文依据**：> We introduce the concept of Honest Computing
 
@@ -6416,7 +6416,7 @@
 - **创新点**：
   - 把元数据管理作为防止数据沼泽的核心机制系统化。
 - **局限**：综述无统一实验；实践细节依赖组织。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> simply dumping all the data into a data lake would only lead to a so-called data swamp
 
@@ -6431,7 +6431,7 @@
 - **创新点**：
   - 把“基准是否合适”本身变成研究对象，揭示学习型匹配评测的隐患。
 - **局限**：摘要未给各基准的具体缺陷结论。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：evaluation_study
 - **原文依据**：> quality of the benchmark datasets typically used in the experimental evaluations
 
@@ -6446,7 +6446,7 @@
 - **创新点**：
   - 用提示工程替代领域特征工程，把 ER 的冷启动成本降下来。
 - **局限**：摘要未给匹配准确率与 token 成本；LLM 版本变化影响复现。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> make ER more seamless and domain-independent
 
@@ -6461,7 +6461,7 @@
 - **创新点**：
   - 把来源记录接入工作流管理系统，覆盖 HPC 任务关系。
 - **局限**：摘要未给实现规模与开销。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> documenting the history of data
 
@@ -6476,7 +6476,7 @@
 - **创新点**：
   - 以仿真方式比较两类场景的血缘追踪权衡；未见真实系统部署或新算法。
 - **局限**：期刊可信度低、以仿真为主；摘要无具体指标数值，不能作为工程结论。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；simulation_only
 - **原文依据**：> trade-offs between real-time processing speed and tracking accuracy
 
@@ -6491,7 +6491,7 @@
 - **创新点**：
   - 用来源追踪定位“哪一步变换导致语义漂移”，把检查从全量阅读变成定向核查。
 - **局限**：摘要未给检查效率与准确率。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> INSPECTOR combines the strengths of provenance tracking techniques with assistive labeling
 
@@ -6506,7 +6506,7 @@
 - **创新点**：
   - 对已发表攻击做可复现重审，区分“攻击可行”与“威胁被高估”。
 - **局限**：摘要未给重审结论的数值；安全结论依赖攻击者知识假设。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：security_evaluation
 - **原文依据**：> Graph Matching Attack (GMA)
 
@@ -6521,7 +6521,7 @@
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Data-centric AI is at the center of a fundamental shift in software engineering where machine learning becomes the new software, powered by big data and computing infrastructure. Here, software engineering needs to be re
 
@@ -6536,7 +6536,7 @@
 - **创新点**：
   - 把二部图匹配作为 ER 的独立环节做跨算法基准，给出可选型依据。
 - **局限**：限于 Clean-Clean 场景；脏数据与多源冲突未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> extensive empirical evaluation of eight bipartite graph matching algorithms
 
@@ -6551,7 +6551,7 @@
 - **创新点**：
   - 把来源图模型扩展到无服务器容器沙箱与跨函数调用。
 - **局限**：摘要未给追踪开销与保真度。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> serverless computing that uses container-based sandboxing over the kernel
 
@@ -6566,7 +6566,7 @@
 - **创新点**：
   - 把无服务器工作流从控制流改为数据流，缩短响应链路并提高资源并行。
 - **局限**：摘要未给延迟与成本对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> control-flow paradigm inherently results in long response latency
 
@@ -6581,7 +6581,7 @@
 - **创新点**：
   - 书章型概念说明，无新方法或评估。
 - **局限**：书章、无实验；只能作为概念线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter；no_evaluation
 - **原文依据**：> looking for a needle in a haystack
 
@@ -6596,7 +6596,7 @@
 - **创新点**：
   - 把“预处理选择”纳入整合方法评测，揭示缩放等常见步骤会改变优化偏好。
 - **局限**：结论针对单细胞模态；新方法出现后排名会变化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> benchmarked 68 method and preprocessing combinations on 85 batches
 
@@ -6611,7 +6611,7 @@
 - **创新点**：
   - 摘要被网页元数据污染，无法判断创新实质。
 - **局限**：摘要质量极差（含作者/单位网页文本）；不宜作为证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：garbled_abstract
 - **原文依据**：> Model Provenance Management in MLOps Pipeline
 
@@ -6627,7 +6627,7 @@ data
 - **创新点**：
   - 把来源追踪嵌入常用数据操作函数，而非事后文档。
 - **局限**：工具论文；覆盖的 tidyverse 函数有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> wrapper around a subset of the standard tidyverse data manipulation tools
 
@@ -6642,7 +6642,7 @@ data
 - **创新点**：
   - 把 FAIR 数字对象作为数据湖分区中的来源载体，使工作流可追溯。
 - **局限**：概念与架构建议，摘要无原型评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：position_paper
 - **原文依据**：> FAIR Digital Objects can be used
 
@@ -6657,7 +6657,7 @@ data
 - **创新点**：
   - 以“通用、低人工”为目标设计 RL 流程（研究进行中）。
 - **局限**：研究进行中，摘要无评估；成熟度低。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：early_stage；no_evaluation
 - **原文依据**：> aims to show how a generic RL process for company matching can be developed
 
@@ -6672,7 +6672,7 @@ data
 - **创新点**：
   - 把实物资产上链拆成四阶段治理框架，并给出风险控制清单。
 - **局限**：案例/框架研究，摘要无量化评估；跨组织治理成本未测。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> keeping the status of a tangible asset in the physical world in sync with its non-fungible token
 
@@ -6687,7 +6687,7 @@ data
 - **创新点**：
   - 书章实践说明，无新方法。
 - **局限**：书章、无实验；只能作为实践线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter；no_evaluation
 - **原文依据**：> broken promises, aka bad upstream data sources
 
@@ -6702,7 +6702,7 @@ data
 - **创新点**：
   - 把图匹配攻击从理论威胁推进到可量化的重识别评估。
 - **局限**：摘要未给攻击成功率数值与防御方案效果。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：security_evaluation
 - **原文依据**：> a recently proposed attack on BF-PPRL based on graph similarities
 
@@ -6717,7 +6717,7 @@ data
 - **创新点**：
   - 把安全研究环境中的处理过程建模为可审计来源图，直接服务透明性要求。
 - **局限**：单案例；摘要未给查询性能与采用成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> designed the Safe Haven Provenance (SHP) ontology
 
@@ -6732,7 +6732,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 人工智能技术因其强大的学习和泛化能力已被广泛应用于各种真实场景中.然而，现有的人工智能技术仍然面临着三大挑战：第一，现有的AI技术使用门槛高，依赖于AI从业者选择合适模型、设计合理参数、编写程序，因此很难被广泛应用到非计算机领域；第二，现有的AI算法训练效率低，造成了大量计算资源的浪费，甚至延误决策时机；第三，现有的AI技术非常强地依赖于高质量数据，如果数据质量较低，可能带来计算结果的错误.数据库技术可以有效解决这3个难题，因此目前，面
 
@@ -6747,7 +6747,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Entity Resolution (ER) is the critical task of identifying records across disparate datasets that represent the same real-world entity. As data has evolved from structured relational tables to the massive, heterogeneous
 
@@ -6762,7 +6762,7 @@ data
 - **创新点**：
   - 把元数据目录做到亿级文件规模并服务选数，属工程系统贡献。
 - **局限**：会议短文，摘要无性能数字与对比系统。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> required to work on the scale of 100 million files
 
@@ -6777,7 +6777,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Machine learning (ML) is an increasingly important scientific tool supporting decision making and knowledge generation in numerous fields. With this, it also becomes more and more important that the results of ML experim
 
@@ -6792,7 +6792,7 @@ data
 - **创新点**：
   - 把数据局部性作为编排目标，而非只优化集群内调度。
 - **局限**：摘要未给传输量与延迟的改善数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> consider data locality in order to reduce the performance penalties from data transfers between remote
 
@@ -6807,7 +6807,7 @@ data
 - **创新点**：
   - 用推送式 API 替代拉取式血缘采集，降低侵入性。
 - **局限**：摘要未给规模与开销。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> uses a push mechanism in the form of REST API to track the metadata
 
@@ -6822,7 +6822,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Machine learning (ML) pipelines are constructed to automate every step of ML tasks, transforming raw data into engineered features, which are then used for training models. Even though ML pipelines provide benefits in te
 
@@ -6837,7 +6837,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The data management discipline has several functions or components with data governance being identified as one of the core components of data management tying together the other data management functions and data initia
 
@@ -6852,7 +6852,7 @@ data
 - **创新点**：
   - 用来源追踪把界面控件与源数据反向链接，实现“在源头改”。
 - **局限**：工作坊短文；摘要未给性能开销。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：workshop
 - **原文依据**：> reverse the evaluation of a value and change it at its source
 
@@ -6867,7 +6867,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Data provenance analysis has been used as an assistive measure for ensuring system integrity. However, such techniques are typically reactive approaches to identify the root cause of an attack in its aftermath. This is i
 
@@ -6882,7 +6882,7 @@ data
 - **创新点**：
   - 把来源信息用于疫苗接种记录的可信追溯；应用型。
 - **局限**：工作坊短文、无评估；创新强度低。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：workshop；no_evaluation
 - **原文依据**：> uses provenance information in order to trace the vaccination history
 
@@ -6897,7 +6897,7 @@ data
 - **创新点**：
   - 用“分块/过滤”双框架统一 ER 加速技术，便于按数据规模选型。
 - **局限**：综述无统一实验；2020 年后新方法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> review a large number of relevant works under two different but related frameworks
 
@@ -6912,7 +6912,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 数据标注是大部分人工智能算法得以有效运行的关键环节.数据标注越准确, 标注的数据量越大, 算法的性能就越好.数据标注行业的发展带动了中国许多城市和城镇的就业, 促使中国逐渐成为世界数据标注的中心.阐述了数据标注的发展概况, 包括起源、应用场景、分类和任务; 列举了目前常用的标注数据集、开源的数据标注工具和商业数据标注平台; 提出了标注中的角色、标准和流程等数据标注规范; 给出了一个情感分析场景中的数据标注实例; 描述各类主流的标注质量评
 
@@ -6927,7 +6927,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 随着信息技术的普及，人类产生的数据量正在以指数级的速度增长，如此海量的数据就要求利用新的方法来管理.数据治理是将一个机构（企业或政府部门）的数据作为战略资产来管理，需要从数据收集到处理应用的一套管理机制，以期提高数据质量，实现广泛的数据共享，最终实现数据价值最大化.目前，各行各业对大数据的研究比较火热，但对于大数据治理的研究还处于起步阶段，一个组织的正确决策离不开良好的数据治理.首先介绍数据治理和大数据治理的概念、发展以及应用的必要性；
 
@@ -6942,7 +6942,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Data governance refers to the exercise of authority and control over the management of data. The purpose of data governance is to increase the value of data and minimize data-related cost and risk. Despite data governanc
 
@@ -6957,7 +6957,7 @@ data
 - **创新点**：
   - 对 FAIR 的批判性评估，指出原则落地的前提条件。
 - **局限**：评论性文章，无实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：position_paper
 - **原文依据**：> provided that a number of ethical, methodological, and organisational challenges are addressed
 
@@ -6972,7 +6972,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 大数据时代下，移动互联网发展与移动终端的普及形成了海量移动对象轨迹数据.轨迹数据含有丰富的时空特征信息，通过轨迹数据处理技术，可以挖掘人类活动规律与行为特征、城市车辆移动特征、大气环境变化规律等信息.海量的轨迹数据也潜在性地暴露出移动对象行为特征、兴趣爱好和社会习惯等隐私信息，攻击者可以根据轨迹数据挖掘出移动对象的活动场景、位置等属性信息.另外，量子计算因其强大的存储和计算能力成为大数据挖掘重要的理论研究方向，用量子计算技术处理轨迹大数
 
@@ -6987,7 +6987,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Provenance refers to any information describing the production process of an end product, which can be anything from a piece of digital data to a physical object. While this survey focuses on the former type of end produ
 
@@ -7002,7 +7002,7 @@ data
 - **创新点**：
   - 把数据管理原则写成简洁可衡量的 FAIR 条款，成为后续数据治理的通用语言。
 - **局限**：原则性文献，非技术实现；落地程度依赖机构执行。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：foundational
 - **原文依据**：> concise and measureable set of principles that we refer to as the FAIR Data Principles
 
@@ -7017,7 +7017,7 @@ data
 - **创新点**：
   - 跨学科整合 ER 的问题定义与方法谱系，作为教学与入门参照。
 - **局限**：2012 年教程，深度学习时代的 ER 方法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tutorial
 - **原文依据**：> This tutorial brings together perspectives on ER from a variety of fields
 
@@ -7032,7 +7032,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> MapReduce systems have become popular for processing large data sets and are increasingly being used in e-science applications. In contrast to simple application scenarios like word count, e-science applications involve
 
@@ -7047,7 +7047,7 @@ data
 - **创新点**：
   - 把数据整理从脚本变成可交互、可复用的转换；影响后续数据准备工具。
 - **局限**：2011 年系统；现代工具已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2011
 - **原文依据**：> Wrangler, an interactive system for creating data transformations
 
@@ -7062,7 +7062,7 @@ data
 - **创新点**：
   - 按 ETL 阶段组织技术地图，是早期 ETL 综述的代表。
 - **局限**：2011 年书章，云原生 ETL 未覆盖。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；book_chapter
 - **原文依据**：> we organize the coverage of the field as follows
 
@@ -7077,7 +7077,7 @@ data
 - **创新点**：
   - 把数据库来源研究系统化为 why/how/where 三问，成为该领域标准教材。
 - **局限**：2007 年综述；现代数据湖来源未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；classic_2007
 - **原文依据**：> the article lacked provenance that readers could have used to determine that it was out of date
 
@@ -7092,7 +7092,7 @@ data
 - **创新点**：
   - 用半环统一来源语义，成为 provenance 半环理论的奠基论文。
 - **局限**：理论论文；工程落地需后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2007；foundational
 - **原文依据**：> particular cases of the same general algorithms involving semirings
 
@@ -7107,7 +7107,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Data exchange is the problem of taking data structured under a source schema and creating an instance of a target schema that reflects the source data as accurately as possible. In this paper, we address foundational and
 
@@ -7122,7 +7122,7 @@ data
 - **创新点**：
   - 用四问分类法统一 e-Science 来源系统，成为来源研究的早期基准。
 - **局限**：2005 年综述，现代数据湖/云原生来源未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2005；survey
 - **原文依据**：> we create a taxonomy of data provenance characteristics
 
@@ -7137,7 +7137,7 @@ data
 - **创新点**：
   - 把本体对应关系的发现、表示与使用串成语义集成流程。
 - **局限**：2004 年短文综述；现代知识图谱对齐未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2004；survey
 - **原文依据**：> brief survey of the approaches to semantic integration
 
@@ -7152,7 +7152,7 @@ data
 - **创新点**：
   - 把数据集成的理论问题系统化，成为经典教程。
 - **局限**：2002 年教程；现代数据湖未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2002；tutorial
 - **原文依据**：> Data integration is the problem of combining data residing at different sources
 
@@ -7167,7 +7167,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Schema matching is the task of finding semantic correspondences between elements of two schemas. It is needed in many database applications, such as integration of web data sources, data warehouse loading and XML message
 
@@ -7182,7 +7182,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The Hippocratic Oath has guided the conduct of physicians for centuries. Inspired by its tenet of preserving privacy, we argue that future database systems must include responsibility for the privacy of data they manage
 
@@ -7197,7 +7197,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Schema matching is a basic problem in many database application domains, such as data integration, E-business, data warehousing, and semantic query processing. In current implementations, schema matching is typically per
 
@@ -7212,7 +7212,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> With the proliferation of database views and curated databases, the issue of data provenance - where a piece of data came from and the process by which it arrived in the database - is becoming increasingly important, esp
 
@@ -7227,7 +7227,7 @@ data
 - **创新点**：
   - 金融学公司治理经典综述；与数据工程治理无方法关联。
 - **局限**：严重方向错配：属金融学文献，不应计入数据治理创新。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 金融公司治理归入数据工程与治理；off_topic
 - **原文依据**：> surveys research on corporate governance
 
@@ -7242,7 +7242,7 @@ data
 - **创新点**：
   - 把数据质量从单一准确率扩展为消费者视角的多维层次框架。
 - **局限**：1996 年研究；维度命名随领域演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1996
 - **原文依据**：> Poor data quality (DQ) can have substantial social and economic impacts
 
@@ -7257,7 +7257,7 @@ data
 - **创新点**：
   - 提出可忽略缺失机制的条件（Rubin 1976），成为缺失数据推断的基石。
 - **局限**：方向归类偏统计学而非数据工程；理论论文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1976；foundational
 - **原文依据**：> missing data are ‘missing at random’
 
@@ -7272,7 +7272,7 @@ data
 - **创新点**：
   - 记录链接的奠基理论（Fellegi-Sunter 模型），至今仍是实体解析基础。
 - **局限**：1969 年理论；现代 ML 方法在其上扩展。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1969；foundational
 - **原文依据**：> A mathematical model is developed to provide a theoretical framework
 
@@ -7289,7 +7289,7 @@ data
 - **创新点**：
   - 用共享缓冲把跨片验证与分片内共识解耦，形成可复用的分片共识模式。
 - **局限**：摘要未给吞吐/延迟与安全证明的量化结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> buffer managed jointly by shard members
 
@@ -7304,7 +7304,7 @@ data
 - **创新点**：
   - 在切换拓扑下实现有限时间的动态极值共识；属控制理论，非存储计算。
 - **局限**：方向错配：多智能体控制归入分布式存储与计算；摘要无实验规模。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：direction_mismatch: 多智能体控制归入分布式存储与计算；control_theory
 - **原文依据**：> finite time under undirected switching network topologies
 
@@ -7319,7 +7319,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The flexibility of serverless resources enables cloud service providers to scale up dynamically and down the resource requirements over time. However, the varying incoming workload and prefixed capacity of worker nodes c
 
@@ -7334,7 +7334,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The implementation of software functions on resource-constrained edge devices has been revolutionized by the integration of serverless and edge computing. However, attaining efficient serverless edge computing is complic
 
@@ -7349,7 +7349,7 @@ data
 - **创新点**：
   - 把 BFT-DML 方法按训练机制分类，便于比较通信与鲁棒性代价。
 - **局限**：综述无统一实验；覆盖以一阶方法为主。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> no comprehensive classification of techniques
 
@@ -7364,7 +7364,7 @@ data
 - **创新点**：
   - 以交易图密度而非地址字符串做分片依据，从源头减少跨片交易数量。
 - **局限**：摘要未给出跨片交易下降比例、吞吐/确认延迟实测，也未说明图规模与在线重分片成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> groups correlated accounts into the same shard by generating the densest subgraphs
 
@@ -7379,7 +7379,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Integrating serverless and edge computing has revolutionized the deployment of software functions on edge devices with limited resources. Nevertheless, the limitations of computing resources, the dynamic nature of users’
 
@@ -7394,7 +7394,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In cloud data centers, precise resource prediction is a critical issue due to the dynamic environment, the presence of irrelevant data points, and the unpredictable nature of resource demand. An accurate prediction helps
 
@@ -7409,7 +7409,7 @@ data
 - **创新点**：
   - 按带宽聚类分片，把“最慢节点决定全局”改为分片内自洽。
 - **局限**：摘要未给吞吐提升与安全性分析数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> groups miners with similar bandwidths into the same shard
 
@@ -7424,7 +7424,7 @@ data
 - **创新点**：
   - 用账户分区在 IoT 场景下同时压低跨片交易与攻击面。
 - **局限**：摘要未给吞吐/攻击成本量化。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> low-cross-committee scaling
 
@@ -7439,7 +7439,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> With great agility, availability, scalability, and resilience, cloud computing has recently become one of the most popular platforms for offering compute, storage, and analytics services to businesses and end users on a
 
@@ -7454,7 +7454,7 @@ data
 - **创新点**：
   - 把服务功能链部署与无服务器伸缩结合，兼顾编排灵活性与资源效率。
 - **局限**：摘要未给部署延迟与成本对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> NFVs allow network services to be programmed as software entities
 
@@ -7469,7 +7469,7 @@ data
 - **创新点**：
   - 把 aBFT 层同时嵌入本地优先与实时发布订阅两类 P2P 框架。
 - **局限**：摘要未给吞吐/延迟与攻击场景实验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> embedding an asynchronous Byzantine fault-tolerant (aBFT) layer into both frameworks
 
@@ -7484,7 +7484,7 @@ data
 - **创新点**：
   - 把无服务器/DevOps 范式迁移到量子计算，降低多后端工程复杂度。
 - **局限**：摘要未给真实量子硬件上的性能数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> holistic Quantum Function-as-a-Service framework
 
@@ -7499,7 +7499,7 @@ data
 - **创新点**：
   - 按攻击类型分层处理，避免为安全牺牲活性吞吐。
 - **局限**：摘要未给吞吐提升与安全性证明细节。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Reticulum, a novel sharding protocol
 
@@ -7514,7 +7514,7 @@ data
 - **创新点**：
   - 把无服务器 AI 推理的系统优化技术按目标归类。
 - **局限**：综述无统一实验；覆盖自 2019 年。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> This survey provides a comprehensive review of recent research on AI model inference systems in serverless environments
 
@@ -7529,7 +7529,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> In recent years, serverless computing has become one of the popular approaches to developing and running applications, allowing developers to run their code directly in the cloud without worrying about managing server in
 
@@ -7544,7 +7544,7 @@ data
 - **创新点**：
   - 把 IoT 设备按簇分层，并用多主节点缓解单主瓶颈。
 - **局限**：摘要未给通信复杂度与容错上限的量化。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> improved k-sums algorithm to build a two-level consensus cluster
 
@@ -7559,7 +7559,7 @@ data
 - **创新点**：
   - 无新方法；属教材式概念介绍与产业综述。
 - **局限**：书章摘要无实验、无系统设计、无对照；不能作为技术效果证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；no_evaluation
 - **原文依据**：> Applications that are serverless can be distributed
 
@@ -7574,7 +7574,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Predicting the number of views for videos is crucial for optimizing resource allocation and reducing costs in cloud-based video hosting platforms. In this manuscript, we propose a novel method for view count prediction u
 
@@ -7589,7 +7589,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper, a Distributed Discrete-time Exponential Sliding Mode Consensus (DDESMC) protocol is proposed for the leader-follower consensus of a Discrete Multi-Agent System (DMAS). The proposed protocol ensures not onl
 
@@ -7604,7 +7604,7 @@ data
 - **创新点**：
   - 把碳强度与硬件代际纳入函数调度目标，与性能共同优化。
 - **局限**：摘要未给碳减排与性能损失的具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> first carbon-aware serverless function scheduler
 
@@ -7619,7 +7619,7 @@ data
 - **创新点**：
   - 把电网碳强度作为无服务器调度的输入信号，与性能目标共同优化。
 - **局限**：摘要未给碳减排量与延迟代价。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> reducing the carbon footprint of these systems
 
@@ -7634,7 +7634,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Integration of blockchain technology offers a robust solution for ensuring reliable data transmission within unmanned aerial vehicle (UAV) networks. Nevertheless, it is crucial to address challenges associated with UAV n
 
@@ -7649,7 +7649,7 @@ data
 - **创新点**：
   - 把纠删码引入 Raft 日志/数据维护，降低存储放大。
 - **局限**：摘要未给存储节省与恢复时间对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> blockchain technology emerges as a potential solution due to its decentralized nature
 
@@ -7664,7 +7664,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> As container technology and microservices mature, applications increasingly shift to microservices and cloud deployment. Growing microservices scale complicates resource scheduling. Traditional methods, based on fixed th
 
@@ -7679,7 +7679,7 @@ data
 - **创新点**：
   - 无新方法；教材式综述。
 - **局限**：无实验与系统贡献；与 DC-090、DC-126 同属一套书章，信息高度重叠。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；series_overlap: 与 DC-090/DC-126 同书
 - **原文依据**：> addressing challenges like cold start latency
 
@@ -7694,7 +7694,7 @@ data
 - **创新点**：
   - 给出无线 PBFT 的解析性能框架，并提出可行区域这一可操作的部署判据。
 - **局限**：模型假设（泊松、ALOHA、无捕获效应等）较强；摘要未与实测网络对照。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analytical_model: 结论依赖建模假设
 - **原文依据**：> derive the end-to-end success probability of the wireless PBFT network
 
@@ -7709,7 +7709,7 @@ data
 - **创新点**：
   - 把卸载目标写成“完成数最大 + 违约时间最小”的双目标，并用 Q-learning 近似求解。
 - **局限**：摘要未给与最优解/启发式的差距。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> formulates the task offloading problem as a nonlinear mathematical programming model
 
@@ -7724,7 +7724,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Distributed consensus protocols require significant effort to design, develop, and verify correctly. Traditional software quality assurance methods rely on developers creating extensive test cases to cover all code branc
 
@@ -7739,7 +7739,7 @@ data
 - **创新点**：
   - 无新方法；教材式综述。
 - **局限**：与 DC-090、DC-122 同书且主题重叠，三篇不宜分别计为独立贡献。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；series_overlap: 与 DC-090/DC-122 同书
 - **原文依据**：> explores key technologies such as function-as-a-service (FaaS)
 
@@ -7754,7 +7754,7 @@ data
 - **创新点**：
   - 用光交换替代固定电交换，让超算拓扑可按负载重构。
 - **局限**：系统论文，摘要未给各拓扑下的基准数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> Optical circuit switches (OCSes) dynamically reconfigure its interconnect topology
 
@@ -7769,7 +7769,7 @@ data
 - **创新点**：
   - 把 DAI 与 EECC 的交叉研究系统化，梳理编排维度。
 - **局限**：综述无统一实验；覆盖面广但深度受限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> distributed artificial intelligence (DAI) empowered by end-edge-cloud computing
 
@@ -7784,7 +7784,7 @@ data
 - **创新点**：
   - 把绿色数据中心的软件技术系统化。
 - **局限**：综述无统一实验；预测数值需谨慎引用。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> software-based technologies that can be used for building green data centers
 
@@ -7799,7 +7799,7 @@ data
 - **创新点**：
   - 为 BFT IoT 系统提供可计算的可用性评估模型。
 - **局限**：模型假设较强；摘要未给案例数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analytical_model
 - **原文依据**：> Analytical models and solutions are presented as well as a detailed analysis for the evaluation of the availability
 
@@ -7814,7 +7814,7 @@ data
 - **创新点**：
   - 用链下跨片机制替代“每次跨片交换都上链共识”，把分片收益从共识开销中释放出来。
 - **局限**：摘要未给吞吐/延迟数值与安全证明强度；链下机制的可信假设需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> off-chain cross-shard mechanism
 
@@ -7829,7 +7829,7 @@ data
 - **创新点**：
   - 用测量纠正“跨片交易是主因”的假设，并以账户迁移均衡负载。
 - **局限**：摘要未给迁移开销与吞吐提升数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：measurement_study
 - **原文依据**：> the main culprit is theimbalanced transaction loadon different blockchain shards
 
@@ -7844,7 +7844,7 @@ data
 - **创新点**：
   - 把排序下推到网络设备并做认证，降低 BFT 的协议开销。
 - **局限**：需要可编程网络设备支持；摘要未给吞吐数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> re-examining the ordering responsibility between the network and the BFT protocol
 
@@ -7859,7 +7859,7 @@ data
 - **创新点**：
   - 用结构化综述澄清概念边界，而非提出新技术。
 - **局限**：概念综述，无实验；定义采纳度待观察。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> we present a Structured Literature Review (SLR) and usage trends
 
@@ -7874,7 +7874,7 @@ data
 - **创新点**：
   - 三目标联合的卸载框架；摘要无实验数字。
 - **局限**：摘要未给对比与数值；创新强度待核。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> security, load balancing, and energy-aware task offloading framework
 
@@ -7889,7 +7889,7 @@ data
 - **创新点**：
   - 把分布式学习与分片区块链结合做能效优化；属架构综合。
 - **局限**：摘要未给能耗模型与实验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> researchers have started to conceptualize Metaverse with the vision of
 
@@ -7904,7 +7904,7 @@ data
 - **创新点**：
   - 用 Federation + 分片扩展 NameNode；属工程组合。
 - **局限**：会议论文集；摘要无性能数字。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> In today's world, 2.5 exabytes of data are generated and processed by the IT industry
 
@@ -7919,7 +7919,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Recently, there has been growing interest in distributed models for addressing issues related to Cloud computing environments, particularly resource allocation. This involves two main approaches: task scheduling, where t
 
@@ -7934,7 +7934,7 @@ data
 - **创新点**：
   - 用 Semi-Markov 模型刻画边缘函数伸缩，逼近最优策略。
 - **局限**：摘要未给与基线策略的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> we propose Semi-Markov Decision Process-based (SMDP) theoretical model, which yields optimal solution
 
@@ -7949,7 +7949,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Cloud computing is a computing model, that offers scalable, cost-efficient computing resources based on a pay-as-you-go model to its users. The serverless computing model also known as Function as a Service enables users
 
@@ -7964,7 +7964,7 @@ data
 - **创新点**：
   - 用地理局部性聚类参与者，减少跨片通信。
 - **局限**：摘要未给吞吐提升数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> clustering participants using their geographical properties
 
@@ -7979,7 +7979,7 @@ data
 - **创新点**：
   - 与 DC-119 内容重叠；同一系统的不同发表版本，不应重复计为独立贡献。
 - **局限**：与 DC-119 重复；摘要未给数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：duplicate_of: DC-119
 - **原文依据**：> NFVs allows network services to be programmed as software entities
 
@@ -7994,7 +7994,7 @@ data
 - **创新点**：
   - 给异步函数调用加“延迟执行”语义，用调度换性能与成本。
 - **局限**：摘要未给延迟与成本改善数值；适用负载有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> enable delayed execution of asynchronous function calls
 
@@ -8009,7 +8009,7 @@ data
 - **创新点**：
   - 标准化综述，无新算法；价值在把算法谱系与安全假设并列。
 - **局限**：政府技术报告，非同行评审研究论文；摘要无实验对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；gov_report
 - **原文依据**：> This document surveys both classical and more modern research on SMR
 
@@ -8024,7 +8024,7 @@ data
 - **创新点**：
   - 从多个维度综述绿色区块链；无新方法或评估。
 - **局限**：会议短文、综述；无实验。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey；no_evaluation
 - **原文依据**：> Blockchain and related Distributed Ledger Technologies (DLT) are anticipated
 
@@ -8039,7 +8039,7 @@ data
 - **创新点**：
   - 重新设计分片状态存储以降低 Merkle 树迁移/重建成本。
 - **局限**：摘要未给吞吐与迁移开销数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Merkle tree-based state storage fail to scale out
 
@@ -8054,7 +8054,7 @@ data
 - **创新点**：
   - 给出从 leader-driven 到 multi-leader 的通用转换，而非单一新协议。
 - **局限**：摘要未给吞吐与节点数曲线。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a generic construction to turn leader-driven protocols into scalable multi-leader ones
 
@@ -8069,7 +8069,7 @@ data
 - **创新点**：
   - 把综述单位从“系统”改为“设计决策”，直接服务新系统选型。
 - **局限**：定性综述，无统一基准；结论随硬件演进可能过时。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> presents a survey of important design decisions
 
@@ -8084,7 +8084,7 @@ data
 - **创新点**：
   - 用基于负载的可验证随机化选主，替代轮询固定主节点。
 - **局限**：摘要未给吞吐与攻击场景实验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> combines node consensus workload and verifiable
 
@@ -8099,7 +8099,7 @@ data
 - **创新点**：
   - 以工程可组合性为轴组织 BFT 技术，而非按协议族罗列。
 - **局限**：综述无新实验；实现复杂度结论依赖作者经验判断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> presenting an overview of state-of-the-art techniques
 
@@ -8114,7 +8114,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Scheduling plays a pivotal role in cloud computing systems. Designing an efficient scheduler is a challenging task. The challenge comes from several aspects, including the multi-dimensionality of resource demands, hetero
 
@@ -8129,7 +8129,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Serverless computing is an emerging proposition in the cloud offering landscape that promotes a higher level of abstraction, further decoupling software operations from the underlying hardware. Often recognized as an eco
 
@@ -8144,7 +8144,7 @@ data
 - **创新点**：
   - 把可再生能源波动纳入无服务器边缘调度目标。
 - **局限**：摘要未给节能与延迟数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> energy-aware scheduling for Serverless edge computing
 
@@ -8159,7 +8159,7 @@ data
 - **创新点**：
   - 把合约执行从通用跨片共识中专门编排，减少通信轮次。
 - **局限**：摘要未给吞吐与延迟数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Sharding is a promising way to achieve blockchain scalability
 
@@ -8174,7 +8174,7 @@ data
 - **创新点**：
   - 把“复制”与“排序”解耦，分别去中心化与集中化，以降低广域通信成本。
 - **局限**：摘要未给地理分布实验数值与故障场景覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> divides consensus into two parts
 
@@ -8189,7 +8189,7 @@ data
 - **创新点**：
   - 把分层拓扑与声誉机制结合，降低共识通信复杂度。
 - **局限**：摘要未给通信复杂度公式与攻击场景实验；声誉模型的可操纵性需评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> two-layer hierarchy structure is designed to improve the scalability
 
@@ -8204,7 +8204,7 @@ data
 - **创新点**：
   - 把“消息投递顺序”作为独立攻击面，揭示主流 PoS BFT 的活性假设缺口。
 - **局限**：理论/对抗分析，摘要未说明实际对手能否达成该控制；工程影响需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：theoretical_attack
 - **原文依据**：> none of the BFT protocols for Ethereum blockchain 2.0 and Polkadot blockchain could achieve liveness
 
@@ -8219,7 +8219,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> To implement a blockchain, the trend is now to integrate a non-trivial Byzantine fault-tolerant consensus algorithm instead of the seminal idea of waiting to receive blocks to decide upon the longest branch. After a doze
 
@@ -8234,7 +8234,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Applying blockchain technology to the Internet of Things (IoT) provides several advantages when compared to conventional systems, including improving the security by ensuring data integrity and accountability while enabl
 
@@ -8249,7 +8249,7 @@ data
 - **创新点**：
   - 仿真环境下的三协议横向比较；无新协议。
 - **局限**：会议短文；仿真假设影响结论。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> the time to reach consensus using the NS3 network simulator
 
@@ -8263,7 +8263,7 @@ data
 - **创新点**：
   - 在比较现有算法后提出新的区块链共识算法设计思路。
 - **局限**：摘要没有给出所提思路的协议细节、证明或实验结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；blockchain_consensus
 - **原文依据**：> Blockchain Technology (BT) is a futuristic data management technology that eliminates the intermediary/ third-party/central authority as it is operated over a peer-to-peer network running cryptographic protocols.
 
@@ -8278,7 +8278,7 @@ data
 - **创新点**：
   - 把分片与增量学习结合用于模板保护；数字具体但缺乏实验设置说明。
 - **局限**：书章、单来源指标；99.3% 检测率与 10%/14% 改善的基线未在摘要交代。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook_chapter；unverifiable_numbers
 - **原文依据**：> attack detection accuracy of 99.3%
 
@@ -8293,7 +8293,7 @@ data
 - **创新点**：
   - 摘要主张降低副本与密码学开销，但缺少协议细节与对照，无法判断创新实质。
 - **局限**：摘要文字含明显排版/表述错误，未给实验与形式化证明，可信度低。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：garbled_abstract；no_evaluation
 - **原文依据**：> provides a very simple methodology to design Byzantine fault tolerance
 
@@ -8308,7 +8308,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The current causal consistency model has trouble facing the high synchronization overheads and response delays found in cloud storage systems. This paper proposes a causal consistency model for distributed storage based
 
@@ -8322,7 +8322,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：It is one of the first systems to combine the flexibility and scalability of NoSQL architectures with the power of ACID transactions (a.k.a.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> FoundationDB is an open source transactional key value store created more than ten years ago. It is one of the first systems to combine the flexibility and scalability of NoSQL architectures with the power of ACID transactions (a.k.a. NewSQL). FoundationDB adopts an unbundled architecture that decouples an in-memory transaction management system, a distributed storage system, and a built-in distributed configuration system. Each sub-system can be independently provisioned and configured to achieve the desired scalability, high-availability and fault tolerance properties. FoundationDB uniquely integrates a deterministic simulation framework, used to test every new feature of the system under a myriad of possible faults. This rigorous testing makes FoundationDB extremely stable and allows developers to introduce and release new features in a rapid cadence. FoundationDB offers a minimal and carefully chosen feature set, which has enabled a range of disparate systems (from semi-relational databases, document and object stores, to graph databases and more) to be built as layers on top. FoundationDB is the underpinning of cloud infrastructure at Apple, Snowflake and other companies, due to its consistency, robustness and availability for storing user data, system metadata and configuration, and other critical information.
 
@@ -8337,7 +8337,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Cloud computing is a recently looming-evoked paradigm, the aim of which is to provide on-demand, pay-as-you-go, internet-based access to shared computing resources (hardware and software) in a metered, self-service, dyna
 
@@ -8351,7 +8351,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Conventionally, data are protected against failures of such commodity servers by replication.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Distributed storage systems provide cloud storage services by storing data on commodity storage servers. Conventionally, data are protected against failures of such commodity servers by replication. Erasure coding consumes less storage overhead than replication to tolerate the same number of failures and thus has been replacing replication in many distributed storage systems. However, with erasure coding, the overhead of reconstructing data from failures also increases significantly. Under the ever-changing workload where data accesses can be highly skewed, it is challenging to deploy erasure coding with appropriate values of parameters to achieve a well trade-off between storage overhead and reconstruction overhead. In this paper, we propose Zebra, a framework that encodes data by their demand into multiple tiers that deploy erasure codes with different values of parameters. Zebra automatically determines the number of such tiers and dynamically assigns erasure codes with optimal values of parameters into corresponding tiers. With Zebra, a flexible trade-off between storage overhead and reconstruction overhead is achieved with multiple tiers. When demand changes, Zebra adjusts itself with a marginal amount of network transfer. We demonstrate that Zebra can work with two representative families of erasure codes in distributed storage systems, Reed-Solomon codes and local reconstruction codes.
 
@@ -8366,7 +8366,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Blockchain, as a potentially revolutionary technology, has been used in cryptocurrency to record transactions chronologically among multiple parties. Due to the fast development of the blockchain and its de-centralizatio
 
@@ -8380,7 +8380,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：A reason for such high performance is the set of optimizations introduced in the protocol.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Practical Byzantine Fault Tolerance (PBFT) is a seminal state machine replication protocol that achieves a performance comparable to non-replicated systems in realistic environments. A reason for such high performance is the set of optimizations introduced in the protocol. One of these optimizations is read-only requests, a particular type of client request which avoids running the three-step agreement protocol and allows replicas to respond directly, thus reducing the latency of reads from five to two communication steps. Given PBFT's broad influence, its design and optimizations influenced many BFT protocols and systems that followed, e.g., BFT-SMaRt. We show, for the first time, that the read-only request optimization introduced in PBFT more than 20 years ago can violate its liveness. Notably, the problem affects not only the optimized read-only operations but also standard, totally-ordered operations. We show this weakness by presenting an attack in which a malicious leader blocks correct clients and present two solutions for patching the protocol, making read-only operations fast and correct. The two solutions were implemented on BFT-SMaRt and evaluated in different scenarios, showing their effectiveness in preventing the identified attack.
 
@@ -8394,7 +8394,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：In practice, unattended cyberdefense systems rely on threat level detectors that synchronously inform them of changing threat levels.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Critical infrastructures have to withstand advanced and persistent threats, which can be addressed using Byzantine fault tolerant state-machine replication (BFT-SMR). In practice, unattended cyberdefense systems rely on threat level detectors that synchronously inform them of changing threat levels. However, to have a BFT-SMR protocol operate unattended, the state-of-the-art is still to configure them to withstand the highest possible number of faulty replicas$f$they might encounter, which limits their performance, or to make the strong assumption that a trusted external reconfiguration service is available, which introduces a single point of failure. In this work, we present ThreatAdaptive the first BFT-SMR protocol that is automatically strengthened or optimized by its replicas in reaction to threat level changes. We first determine under which conditions replicas can safely reconfigure a BFT-SMR system, i.e., adapt the number of replicas$n$and the fault threshold$f$so as to outpace an adversary. Since replicas typically communicate with each other using an asynchronous network they cannot rely on consensus to decide how the system should be reconfigured. ThreatAdaptive avoids this pitfall by proactively preparing the reconfiguration that may be triggered by an increasing threat when it optimizes its performance. Our evaluation shows that ThreatAdaptive can meet the latency and throughput of BFT baselines configured statically for a particular level of threat, and adapt 30% faster than previous methods, which make stronger assumptions to provide safety.
 
@@ -8408,7 +8408,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Since cloud providers abstract most of the underlying infrastructure, these services work similarly to black-boxes.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Serverless computing offers a pay-per-use model with high elasticity and automatic scaling for a wide range of applications. Since cloud providers abstract most of the underlying infrastructure, these services work similarly to black-boxes. As a result, users can influence the resources allocated to their functions, but might not be aware that they have to parallelize them to profit from the additionally allocated virtual CPUs (vCPUs). In this paper, we analyze the impact of parallelization within a single function and container instance for AWS Lambda, Google Cloud Functions (GCF), and Google Cloud Run (GCR). We focus on compute-intensive workloads since they benefit greatly from parallelization. Furthermore, we investigate the correlation between the number of allocated CPU cores and vCPUs in serverless environments. Our results show that the number of available cores to a function/container instance does not always equal the number of allocated vCPUs. By parallelizing serverless workloads, we observed cost savings up to 81% for AWS Lambda, 49% for GCF, and 69.8% for GCR.
 
@@ -8422,7 +8422,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：CFT algorithms have better consensus performances while BFT algorithms are better in security due to they can resist Byzantine attacks [2].
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Permissioned blockchain consensus algorithms can be divided into CFT (Crash Fault Tolerance) algorithms and BFT (Byzantine Fault Tolerance) algorithms [1]. CFT algorithms have better consensus performances while BFT algorithms are better in security due to they can resist Byzantine attacks [2]. Besides, some improved algorithms propose to improve Byzantine fault tolerance and consensus efficiency through techniques such as digital signatures, but they still have some shortcomings in other performances. This paper proposes an improved BFT algorithm VG-Raft (Verification Group Raft). The algorithm introduces the concept of node trust values, and the node cluster selects some nodes with high trust values to form a verification group. Verification group is responsible for checking the consensus process to avoid the error logs being committed to the blockchain. Our simulation results show that VG-Raft has better performances than other BFT algorithms in consensus efficiency, throughput and so on.
 
@@ -8437,7 +8437,7 @@ data
 - **创新点**：
   - 以 epoch 为提交粒度摊薄 2PC 与复制开销，把一致性成本从单事务移到批次。
 - **局限**：摘要未给吞吐/延迟数值与冲突率影响；epoch 长度敏感性需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> separates transactions into epochs and treats a whole epoch of transactions as the commit unit
 
@@ -8451,7 +8451,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Multi-Paxos reduces this to one phase by electing a leader but this leader is also a performance bottleneck.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Paxos, the de facto standard approach to solving distributed consensus, operates in two phases, each of which requires an intersecting quorum of nodes. Multi-Paxos reduces this to one phase by electing a leader but this leader is also a performance bottleneck. Fast Paxos bypasses the leader but has stronger quorum intersection requirements. In this paper we observe that Fast Paxos’ intersection requirements can be safely relaxed, reducing to just one additional intersection requirement between phase-1 quorums and any pair of fast round phase-2 quorums. We thus find that the quorums used with Fast Paxos are larger than necessary, allowing alternative quorum systems to obtain new tradeoffs between performance and fault-tolerance.
 
@@ -8466,7 +8466,7 @@ data
 - **创新点**：
   - 把函数融合作为工作流级冷启动缓解手段，并区分串行/并行融合的取舍。
 - **局限**：摘要未给延迟下降数值与资源浪费度量。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Function fusion can be one of the solutions to mitigate the cold start latency
 
@@ -8480,7 +8480,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：It is well known that the timing model and fault tolerance threshold present inherent trade-offs.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Classic Byzantine fault tolerant (BFT) protocols are designed for a specific timing model, most often one of the following: synchronous, asynchronous or partially synchronous. It is well known that the timing model and fault tolerance threshold present inherent trade-offs. Synchronous protocols tolerate up to n/2 Byzantine faults, while asynchronous or partially synchronous protocols tolerate only up to n/3 Byzantine faults. In this work, we generalize the fault thresholds of BFT and introduce a new problem called multi-threshold BFT. Multi-threshold BFT has four separate fault thresholds for safety and liveness under synchrony and asynchrony (or partial-synchrony), respectively. Decomposing the fault thresholds in this way allows us to design protocols that provide meaningful fault tolerance under both synchrony and asynchrony (or partial synchrony). We establish tight fault thresholds bounds for multi-threshold BFT and present protocols achieving them. As an example, we show a BFT state machine replication (SMR) protocol that tolerates up to 2n/3 faults for safety under synchrony while tolerating up to n/3 faults for other scenarios (liveness under synchrony as well as safety and liveness under partial synchrony). This is strictly stronger than classic partially synchronous SMR protocols. We also present a general framework to transform known partially synchronous or asynchronous BFT SMR protocols to additionally enjoy the optimal 2n/3 fault tolerance for safety under synchrony.
 
@@ -8494,7 +8494,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Therefore, there are growing interests in applying blockchain to the wireless network.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Blockchain has achieved great success in cryptocurrency for its peculiarities for security and privacy, which are also important in the wireless network. Therefore, there are growing interests in applying blockchain to the wireless network. Wireless Practical Byzantine Fault Tolerance (PBFT) is considered the most applicable consensus mechanism. However, the existing researches and applications are mostly under wired scenarios. In this paper, we investigated the performance of the wireless PBFT network using IEEE 802.11 under unsaturated situations. The performance is evaluated through three metrics: success probability, delay and throughput. Results suggest that there exists a minimum transmission success probability to achieve the end-to-end performance required for the PBFT consensus protocol.
 
@@ -8508,7 +8508,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Also, implementation and experimentation on real serverless platforms is both costly and time-consuming.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Developing accurate and extendable performance models for serverless platforms, aka Function-as-a-Service (FaaS) platforms, is a very challenging task. Also, implementation and experimentation on real serverless platforms is both costly and time-consuming. However, at the moment, there is no comprehensive simulation tool or framework to be used instead of the real platform. As a result, in this paper, we fill this gap by proposing a simulation platform, called SimFaaS, which assists serverless application developers to develop optimized Function-as-a-Service applications in terms of cost and performance. On the other hand, SimFaaS can be leveraged by FaaS providers to tailor their platforms to be workload-aware so that they can increase profit and quality of service at the same time. Also, serverless platform providers can evaluate new designs, implementations, and deployments on SimFaaS in a timely and cost-efficient manner. SimFaaS is open-source, well-documented, and publicly available, making it easily usable and extendable to incorporate more use case scenarios in the future. Besides, it provides performance engineers with a set of tools that can calculate several characteristics of serverless platform internal states, which is otherwise hard (mostly impossible) to extract from real platforms. In previous studies, temporal and steady-state performance models for serverless computing platforms have been developed. However, those models are limited to Markovian processes. We designed SimFaaS as a tool that can help overcome such limitations for performance and cost prediction in serverless computing. We show how SimFaaS facilitates the prediction of essential performance metrics such as average response time, probability of cold start, and the average number of instances reflecting the infrastructure cost incurred by the serverless computing provider. We evaluate the accuracy and applicability of SimFaaS by comparing the prediction results with real-world traces from Amazon AWS Lambda.
 
@@ -8522,7 +8522,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：In contrast to Nakamoto Consensus where any block obtains higher assurance as buried deeper in the blockchain, in BFT SMR, any committed block is secure has a fixed resilience threshold.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Byzantine fault tolerant (BFT) state machine replication (SMR) is an important building block for constructing permissioned blockchain systems. In contrast to Nakamoto Consensus where any block obtains higher assurance as buried deeper in the blockchain, in BFT SMR, any committed block is secure has a fixed resilience threshold. In this paper, we investigate strengthened fault tolerance (SFT) in BFT SMR under partial synchrony, which provides stronger resilience guarantees during an optimistic period when the network is synchronous and the number of Byzantine faults is small. Moreover, the committed blocks can tolerate more than one-third (up to two-thirds) corruptions even after the optimistic period. Compared to the prior best solution FBFT which requires quadratic message complexity, our solution maintains the linear message complexity of state-of-the-art BFT SMR protocols and requires only marginal bookkeeping overhead. We implement our solution over the open-source Diem project, and give experimental results that demonstrate its efficiency under real-world scenarios.
 
@@ -8536,7 +8536,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：The first optimization involves the parallelization of the write-ahead logging protocol.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We herein propose three novel optimization methods to accelerate distributed transaction processing into a geographically distributed database. The first optimization involves the parallelization of the write-ahead logging protocol. It allows multiple worker threads to synchronize log entries to the storage device simultaneously without any dependencies. The second optimization involves the grouped transfer of log entries from the leader to followers. This reduces the number of transmissions and effectively uses the network bandwidth. The third optimization involves the separation of the worker thread logic. By breaking the logic into the prepare phase and the commit phase, the worker threads at the leader node run asynchronously in parallel without waiting for responses from the follower nodes. The experimental results demonstrated that the proposed method achieved more than 10 million tps and less than 100 ms with client interactions through the network. The CPU utilization was almost 100%, which implied a dramatic reduction in synchronization in worker threads.
 
@@ -8550,7 +8550,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：BigBFT achieves this by (1) enabling every node to be a leader that can propose and order the blocks in parallel, (2) piggybacking votes within rounds, (3) pipelining blocks across rounds, and (4) using only two communication steps to order
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper describes BigBFT, a multi-leader Byzantine fault tolerance protocol that achieves high throughput and scalable consensus in blockchain systems. BigBFT achieves this by (1) enabling every node to be a leader that can propose and order the blocks in parallel, (2) piggybacking votes within rounds, (3) pipelining blocks across rounds, and (4) using only two communication steps to order blocks in the common case. BigBFT has an amortized communication cost of O(n) over n requests. We evaluate BigBFT’s performance both analytically, using back-of-the-envelope load formulas to construct a cost analysis, and also empirically by implementing it in our Pax-iBFT framework. Our evaluation compares BigBFT with PBFT, Tendermint, Streamlet, and Hotstuff under various workloads using deployments of 4 to 20 nodes. Our results show that BigBFT outperforms PBFT, Tendermint, Streamlet, and Hotstuff protocols either in terms of latency (by up to 40%) or in terms of throughput (by up to 190%).
 
@@ -8565,7 +8565,7 @@ data
 - **创新点**：
   - 把 BFT 共识与 IoD 场景结合，强调低资源开销。
 - **局限**：摘要无实验规模与安全证明；概念框架占比高。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> advanced byzantine fault tolerance (ABFT) consensus for drone-based applications
 
@@ -8579,7 +8579,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：We consider a complete peer-to-peer network of n agents; each agent has a local cost function, however, up to f of the agents are Byzantine faulty.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> This paper considers the problem of exact Byzantine fault-tolerance in multi-agent decentralized optimization. We consider a complete peer-to-peer network of n agents; each agent has a local cost function, however, up to f of the agents are Byzantine faulty. Such faulty agents may not follow a prescribed algorithm correctly, and may share arbitrary incorrect information about their costs. The goal of the exact fault-tolerance problem is to design a decentralized algorithm that allows all the non-faulty agents to compute a common minimum point of only non-faulty agents' aggregate cost function. We propose the first-ever decentralized algorithm with provable exact fault-tolerance against a bounded fraction of faulty agents, provided the non-faulty agents have the necessary property named 2f-redundancy, defined later in the paper.
 
@@ -8594,7 +8594,7 @@ data
 - **创新点**：
   - 把无服务器模型搬到边缘，并用四阶段闭环管理大规模拓扑与延迟约束。
 - **局限**：摘要未给规模、延迟与成本实测；边缘异构性处理需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> PAPS (Partitioning, Allocation, Placement, and Scaling)
 
@@ -8608,7 +8608,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：However, serverless computing and Function-as-a-Service (FaaS) platforms are limited to homogeneous clusters and homogeneous functions.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only；publication_type:talk_or_poster
 - **原文依据**：> Several of today's cloud applications are spread over heterogeneous connected computing resources and are highly dynamic in their structure and resource requirements. However, serverless computing and Function-as-a-Service (FaaS) platforms are limited to homogeneous clusters and homogeneous functions. We introduce an extension of FaaS to heterogeneous computing and to support heterogeneous functions through a network of distributed heterogeneous target platforms called Function Delivery Network (FDN). A target platform is a combination of a cluster of a homogeneous computing system and a FaaS platform on top of it. FDN provides Function-Delivery-as-a-Service (FDaaS), delivering the function invocations to the right target platform. We showcase the opportunities such as collaborative execution between multiple target platforms and varied target platform's characteristics that the FDN offers in fulfilling two objectives: Service Level Objective (SLO) requirements and energy efficiency when scheduling functions invocations by evaluating over five distributed target platforms.
 
@@ -8622,7 +8622,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Database sharding is the process of segmenting the data into partitions that are spread on multiple database instances this is essentially to speed up query and scale the system.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this paper, presenting the database system responsible for storing all this information scales have to be used to handle heavy loads. Database sharding is the process of segmenting the data into partitions that are spread on multiple database instances this is essentially to speed up query and scale the system. The sharding process that have database servers which takes the load of the request which are being sent into it, serve must have some kind of user id and each of the database is serve by one database server, with the advent of cloud computing, scaling database systems has become an affordable solution, making speed scaling, or horizontal distribution, a viable scalability option. If applications prefer standard relative database technology and have to Scale with mass data. Because sharding relevant databases in the public cloud is especially useful Used pay-per-view models, which already include licenses, and virtually unlimited high-speed delivery servers. Our goal is to create a catalog in the form of a database scalability pattern that involves accelerating data between database clusters nodes can be used using hash partitioning techniques to better balance loads between database servers. We intend to make the mapping between the scenario and its solution publicly available, to help developers identify when to adopt this model instead of other high-speed techniques.
 
@@ -8636,7 +8636,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Centralized points of vulnerability are eliminated in blockchain, and so it is considered secure by design under some reasonable assumptions, such as honest majority.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Blockchain is a peer-to-peer ledger that records a growing list of transactions in a tamper-resistant manner using cryptographic hashes. Centralized points of vulnerability are eliminated in blockchain, and so it is considered secure by design under some reasonable assumptions, such as honest majority. But scalability remains a major limitation that can be improved by sharding. Full sharding is one of the approaches in achieving the high performance of blockchain systems. This paper proposes a locality-based full sharding protocol in permissioned blockchains. We introduce a simple and efficient cross-shard transaction handling protocol. A prototype is under development based on Hyperledger Fabric.
 
@@ -8650,7 +8650,7 @@ data
 - **创新点**：
   - 把 BFT 共识嵌入 UAV 群体探索任务，并面向可推广的多智能体协作。
 - **局限**：摘要只概述实证优势，未给出故障比例、任务规模或具体指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：bft；uav_swarm
 - **原文依据**：> Swarm robots need Byzantine fault tolerance to ensure their tasks can still be complete even if malfunctioning or malicious robots exist.
 
@@ -8665,7 +8665,7 @@ data
 - **创新点**：
   - 在擦除编码写入中保持与 Raft 相同的活性，同时避免 CRaft 的完整数据复制。
 - **局限**：摘要报告节省 63% 存储、吞吐提高 28.2%、延迟降低 19%，但未给出实验配置和故障场景细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：raft；erasure_coding；reported_metrics
 - **原文依据**：> Erasure-coded redundancy is a fault-tolerant method with low-cost storage overhead.
 
@@ -8680,7 +8680,7 @@ data
 - **创新点**：
   - 通过无 leader 提议与按冲突排序同时降低广域延迟和消息开销。
 - **局限**：摘要只说明键值存储实验优于既有协议，未给出故障模型配置与具体延迟数字。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：leaderless_bft；geo_replication
 - **原文依据**：> Minimizing end-to-end latency in geo-replicated systems usually makes it necessary to compromise on resilience, resource efficiency, or throughput performance, because existing approaches either tolerate only crashes, require additional replicas, or rely on a global leader for consensus.
 
@@ -8695,7 +8695,7 @@ data
 - **创新点**：
   - 把跨云函数组合建模为规划与约束满足问题。
 - **局限**：摘要未说明约束类型、规划复杂度、跨云开销或实验结果数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：serverless；multi_cloud
 - **原文依据**：> Function-as-a-service (FaaS) is an emerging model based on serverless cloud computing technology.
 
@@ -8710,7 +8710,7 @@ data
 - **创新点**：
   - 同时把日志成本和诊断信息收益纳入实验分析，而非只增加日志量。
 - **局限**：摘要未给出七个基准、故障类型和日志级别的具体结果。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：logs；spark；fault_analysis
 - **原文依据**：> Execution logs are a crucial medium as they record runtime information of software systems.
 
@@ -8724,7 +8724,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：To serve their global user base, organizations are replacing their legacy DBMSs with cloud-based systems capable of scaling OLTP workloads to millions of users.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We live in an increasingly interconnected world, with many organizations operating across countries or even continents. To serve their global user base, organizations are replacing their legacy DBMSs with cloud-based systems capable of scaling OLTP workloads to millions of users. CockroachDB is a scalable SQL DBMS that was built from the ground up to support these global OLTP workloads while maintaining high availability and strong consistency. Just like its namesake, CockroachDB is resilient to disasters through replication and automatic recovery mechanisms. This paper presents the design of CockroachDB and its novel transaction model that supports consistent geo-distributed transactions on commodity hardware. We describe how CockroachDB replicates and distributes data to achieve fault tolerance and high performance, as well as how its distributed SQL layer automatically scales with the size of the database cluster while providing the standard SQL interface that users expect. Finally, we present a comprehensive performance evaluation and share a couple of case studies of CockroachDB users. We conclude by describing lessons learned while building CockroachDB over the last five years.
 
@@ -8738,7 +8738,7 @@ data
 - **创新点**：
   - 不能从现有 evidence 文本可靠抽取方法创新；本条保留为证据不足记录。
 - **局限**：对应 evidence 是出版商页面元数据而非实质性摘要，无法据此可靠分析问题、方法或结果。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：analysis_basis:abstract_only；abstract_quality:publisher_metadata；insufficient_abstract_evidence
 - **原文依据**：> research-article Share on The part-time parliament Author: Leslie Lamport Digital Equipment Corporation Digital Equipment CorporationView Profile Authors Info &
 
@@ -8753,7 +8753,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The family of 2D transition metal carbides, carbonitrides and nitrides (collectively referred to as MXenes) has expanded rapidly since the discovery of Ti3C2 in 2011. The materials reported so far always have surface ter
 
@@ -8768,7 +8768,7 @@ data
 - **创新点**：
   - 把三类大数据负载统一到一个计算引擎，改变数据平台的部署形态。
 - **局限**：CACM 短文，无实验细节；后续 Structured Streaming 等演进未覆盖。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：classic_system
 - **原文依据**：> unifies streaming, batch, and interactive big data workloads
 
@@ -8782,7 +8782,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：It achieves high utilization by combining admission control, efficient task-packing, over-commitment, and machine sharing with process-level performance isolation.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Google's Borg system is a cluster manager that runs hundreds of thousands of jobs, from many thousands of different applications, across a number of clusters each with up to tens of thousands of machines. It achieves high utilization by combining admission control, efficient task-packing, over-commitment, and machine sharing with process-level performance isolation. It supports high-availability applications with runtime features that minimize fault-recovery time, and scheduling policies that reduce the probability of correlated failures. Borg simplifies life for its users by offering a declarative job specification language, name service integration, real-time job monitoring, and tools to analyze and simulate system behavior. We present a summary of the Borg system architecture and features, important design decisions, a quantitative analysis of some of its policy decisions, and a qualitative examination of lessons learned from a decade of operational experience with it.
 
@@ -8797,7 +8797,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Ever-growing energy needs and depleting fossil-fuel resources demand the pursuit of sustainable energy alternatives, including both renewable energy sources and sustainable storage technologies. It is therefore essential
 
@@ -8811,7 +8811,7 @@ data
 - **创新点**：
   - 摘要的可确认贡献是概述大数据计算与应用挑战，不能据此声称参数服务器方面的创新。
 - **局限**：题名与本地摘要主题存在不匹配；不能据此分析参数服务器的通信、收敛或扩展性。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：analysis_basis:abstract_only；evidence_mismatch:title_vs_abstract；insufficient_method_detail
 - **原文依据**：> Big data may contain big values, but also brings lots of challenges to the computing theory, architecture, framework, knowledge discovery algorithms, and domain specific tools and applications. Beyond the 4-V or 5-V characters of big datasets, the data processing shows the features like inexact, incremental, and inductive manner. This brings new research opportunities to research community across theory, systems, algorithms, and applications. Is there some new "theory" for the big data? How to handle the data computing algorithms in an operatable manner? This report shares some view on new challenges identified, and covers some of the application scenarios such as micro-blog data analysis and data processing in building next generation search engines.
 
@@ -8825,7 +8825,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：While caching today improves read workloads, writes are either network or disk bound, as replication is used for fault-tolerance.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Tachyon is a distributed file system enabling reliable data sharing at memory speed across cluster computing frameworks. While caching today improves read workloads, writes are either network or disk bound, as replication is used for fault-tolerance. Tachyon eliminates this bottleneck by pushing lineage, a well-known technique, into the storage layer. The key challenge in making a long-running lineage-based storage system is timely data recovery in case of failures. Tachyon addresses this issue by introducing a checkpointing algorithm that guarantees bounded recovery cost and resource allocation strategies for recomputation under commonly used resource schedulers. Our evaluation shows that Tachyon outperforms in-memory HDFS by 110x for writes. It also improves the end-to-end latency of a realistic workflow by 4x. Tachyon is open source and is deployed at multiple companies.
 
@@ -8839,7 +8839,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：For increasingly diverse companies, Hadoop has become the data and computational agorá---the de facto place where data and computational resources are shared and accessed.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The initial design of Apache Hadoop [1] was tightly focused on running massive, MapReduce jobs to process a web crawl. For increasingly diverse companies, Hadoop has become the data and computational agorá---the de facto place where data and computational resources are shared and accessed. This broad adoption and ubiquitous usage has stretched the initial design well beyond its intended target, exposing two key shortcomings: 1) tight coupling of a specific programming model with the resource management infrastructure, forcing developers to abuse the MapReduce programming model, and 2) centralized handling of jobs' control flow, which resulted in endless scalability concerns for the scheduler. In this paper, we summarize the design, development, and current state of deployment of the next generation of Hadoop's compute platform: YARN. The new architecture we introduced decouples the programming model from the resource management infrastructure, and delegates many scheduling functions (e.g., task fault-tolerance) to per-application components. We provide experimental evidence demonstrating the improvements we made, confirm improved efficiency by reporting the experience of running YARN on production environments (including 100% of Yahoo! grids), and confirm the flexibility claims by discussing the porting of several programming frameworks onto YARN viz. Dryad, Giraph, Hoya, Hadoop MapReduce, REEF, Spark, Storm, Tez.
 
@@ -8853,7 +8853,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：This restricts the rate at which new features can be deployed, decreases efficiency and utilization, and will eventually limit cluster growth.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Increasing scale and the need for rapid response to changing requirements are hard to meet with current monolithic cluster scheduler architectures. This restricts the rate at which new features can be deployed, decreases efficiency and utilization, and will eventually limit cluster growth. We present a novel approach to address these needs using parallelism, shared state, and lock-free optimistic concurrency control. We compare this approach to existing cluster scheduler designs, evaluate how much interference between schedulers occurs and how much it matters in practice, present some techniques to alleviate it, and finally discuss a use case highlighting the advantages of our approach -- all driven by real-life Google production workloads.
 
@@ -8867,7 +8867,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：It provides strong transactional semantics, consistent replication, and high performance reads and writes for a variety of Google's applications.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Spanner is Google's scalable, multi-version, globally-distributed, and synchronously-replicated database. It provides strong transactional semantics, consistent replication, and high performance reads and writes for a variety of Google's applications. I'll discuss the design and implementation of Spanner, as well as some of the lessons we have learned along the way. I'll also discuss some open challenges that we still see in building scalable distributed storage systems.
 
@@ -8882,7 +8882,7 @@ data
 - **创新点**：
   - 把空间数据仓库与 MapReduce 式并行结合，解决海量空间查询的可扩展性。
 - **局限**：2013 年系统；现代空间引擎对比需看后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> a scalable and high performance spatial data warehousing system
 
@@ -8897,7 +8897,7 @@ data
 - **创新点**：
   - 把共享内存图并行抽象扩展到分布式，同时保留强一致性保证。
 - **局限**：2012 年系统；与 Pregel/GraphX 的对比需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> extend the GraphLab framework to the substantially more challenging distributed setting
 
@@ -8911,7 +8911,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：In this talk, I describe how we model and serve this graph.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Over 800 million people around the world share their social interactions with friends on Facebook, providing a rich body of information referred to as the social graph. In this talk, I describe how we model and serve this graph. Our model uses typed nodes (fbobjects) and edges (associations) to express the relationships and actions that happen on Facebook. We access the graph via a simple API that provides queries over the set of same-typed associations leaving an object. We have found this API to be both sufficiently expressive and amenable to a scalable implementation. In the last segment of the talk I describe the design of TAO, our graph data store. TAO is a distributed implementation of the fbobject and association API that has been serving production traffic at Facebook for more than 2 years.
 
@@ -8926,7 +8926,7 @@ data
 - **创新点**：
   - 储能技术综述；与分布式计算无方法关联。
 - **局限**：严重方向错配：属能源材料综述，不能作为分布式系统证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 电网储能归入分布式存储与计算；off_topic
 - **原文依据**：> battery systems can offer a number of high-value opportunities
 
@@ -8941,7 +8941,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Li-ion batteries have transformed portable electronics and will play a key role in the electrification of transport. However, the highest energy storage possible for Li-ion batteries is insufficient for the long-term nee
 
@@ -8955,7 +8955,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Today's systems often sacrifice strong consistency to achieve these goals, exposing inconsistencies to their clients and necessitating complex application logic.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Geo-replicated, distributed data stores that support complex online applications, such as social networks, must provide an "always-on" experience where operations always complete with low latency. Today's systems often sacrifice strong consistency to achieve these goals, exposing inconsistencies to their clients and necessitating complex application logic. In this paper, we identify and define a consistency model---causal consistency with convergent conflict handling, or causal+---that is the strongest achieved under these constraints. We present the design and implementation of COPS, a key-value store that delivers this consistency model across the wide-area. A key contribution of COPS is its scalability, which can enforce causal dependencies between keys stored across an entire cluster, rather than a single server like previous systems. The central approach in COPS is tracking and explicitly checking whether causal dependencies between keys are satisfied in the local cluster before exposing writes. Further, in COPS-GT, we introduce get transactions in order to obtain a consistent view of multiple keys without locking or blocking. Our evaluation shows that COPS completes operations in less than a millisecond, provides throughput similar to previous systems when using one server per cluster, and scales well as we increase the number of servers in each cluster. It also shows that COPS-GT provides similar latency, throughput, and scaling to COPS for common workloads.
 
@@ -8970,7 +8970,7 @@ data
 - **创新点**：
   - 把云环境变成可重复的仿真对象，成为云资源调度研究的通用试验台。
 - **局限**：仿真与现实云存在差距；2011 年后容器/无服务器模型未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_tool
 - **原文依据**：> an extensible simulation toolkit that enables modeling and simulation
 
@@ -8985,7 +8985,7 @@ data
 - **创新点**：
   - 把 Dynamo 式去中心化可用性与 Bigtable 式数据模型结合，形成宽列存储的经典设计。
 - **局限**：2009/2010 年系统；与现代托管数据库的一致性权衡需另行比较。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> providing highly available service with no single point of failure
 
@@ -9000,7 +9000,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Apache Flink is an open-source system for processing streaming and batch data. Flink is built on the philosophy that many classes of data processing applications, including real-time analytics, continuous data pipelines,
 
@@ -9014,7 +9014,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Although the basic control flow of this framework has existed in parallel SQL database management systems (DBMS) for over 20 years, some have called MR a dramatically new computing model [8, 17].
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> There is currently considerable enthusiasm around the MapReduce (MR) paradigm for large-scale data analysis [17]. Although the basic control flow of this framework has existed in parallel SQL database management systems (DBMS) for over 20 years, some have called MR a dramatically new computing model [8, 17]. In this paper, we describe and compare both paradigms. Furthermore, we evaluate both kinds of systems in terms of performance and development complexity. To this end, we define a benchmark consisting of a collection of tasks that we have run on an open source version of MR as well as on two parallel DBMSs. For each task, we measure each system's performance for various degrees of parallelism on a cluster of 100 nodes. Our results reveal some interesting trade-offs. Although the process to load data into and tune the execution of parallel DBMSs took much longer than the MR system, the observed performance of these DBMSs was strikingly better. We speculate about the causes of the dramatic performance difference and consider implementation concepts that future systems should take from both kinds of architectures.
 
@@ -9029,7 +9029,7 @@ data
 - **创新点**：
   - 用稀疏、分布式多维有序映射统一多产品存储需求，成为宽列存储的设计源头。
 - **局限**：2008 年系统；现代云原生存储的弹性与多租户未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> designed to scale to a very large size: petabytes of data across thousands of commodity servers
 
@@ -9044,7 +9044,7 @@ data
 - **创新点**：
   - 用 per-record 一致性替代全局强一致，换取地理分布下的低延迟与可运维性。
 - **局限**：2008 年系统；现代云数据库的一致性模型已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> novel per-record consistency guarantees
 
@@ -9058,7 +9058,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：The Amazon.com platform, which provides services for many web sites worldwide, is implemented on top of an infrastructure of tens of thousands of servers and network components located in many datacenters around the world.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Reliability at massive scale is one of the biggest challenges we face at Amazon.com, one of the largest e-commerce operations in the world; even the slightest outage has significant financial consequences and impacts customer trust. The Amazon.com platform, which provides services for many web sites worldwide, is implemented on top of an infrastructure of tens of thousands of servers and network components located in many datacenters around the world. At this scale, small and large components fail continuously and the way persistent state is managed in the face of these failures drives the reliability and scalability of the software systems. This paper presents the design and implementation of Dynamo, a highly available key-value storage system that some of Amazon's core services use to provide an "always-on" experience. To achieve this level of availability, Dynamo sacrifices consistency under certain failure scenarios. It makes extensive use of object versioning and application-assisted conflict resolution in a manner that provides a novel interface for developers to use.
 
@@ -9072,7 +9072,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Despite the existing literature in the field, building such a database proved to be non-trivial.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We describe our experience in building a fault-tolerant data-base using the Paxos consensus algorithm. Despite the existing literature in the field, building such a database proved to be non-trivial. We describe selected algorithmic and engineering problems encountered, and the solutions we found for them. Our measurements indicate that we have built a competitive system.
 
@@ -9086,7 +9086,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：A Dryad application combines computational "vertices" with communication "channels" to form a dataflow graph.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Dryad is a general-purpose distributed execution engine for coarse-grain data-parallel applications. A Dryad application combines computational "vertices" with communication "channels" to form a dataflow graph. Dryad runs the application by executing the vertices of this graph on a set of available computers, communicating as appropriate through flies, TCP pipes, and shared-memory FIFOs. The vertices provided by the application developer are quite simple and are usually written as sequential programs with no thread creation or locking. Concurrency arises from Dryad scheduling vertices to run simultaneously on multiple computers, or on multiple CPU cores within a computer. The application can discover the size and placement of data at run time, and modify the graph as the computation progresses to make efficient use of the available resources. Dryad is designed to scale from powerful multi-core single computers, through small clusters of computers, to data centers with thousands of computers. The Dryad execution engine handles all the difficult problems of creating a large distributed, concurrent application: scheduling the use of computers and their CPUs, recovering from communication or computer failures, and transporting data between vertices.
 
@@ -9100,7 +9100,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Through a simple interface with two functions, map and reduce, this model facilitates parallel implementation of many real-world tasks such as data processing jobs for search engines and machine learning.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Map-Reduce is a programming model that enables easy development of scalable parallel applications to process a vast amount of data on large clusters of commodity machines. Through a simple interface with two functions, map and reduce, this model facilitates parallel implementation of many real-world tasks such as data processing jobs for search engines and machine learning. However,this model does not directly support processing multiple related heterogeneous datasets. While processing relational data is a common need, this limitation causes difficulties and/or inefficiency when Map-Reduce is applied on relational operations like joins. We improve Map-Reduce into a new model called Map-Reduce-Merge. It adds to Map-Reduce a Merge phase that can efficiently merge data already partitioned and sorted (or hashed) by map and reduce modules. We also demonstrate that this new model can express relational algebra operators as well as implement several join algorithms.
 
@@ -9115,7 +9115,7 @@ data
 - **创新点**：
   - 把 CAP 猜想在异步模型下形式化证明，成为分布式系统设计的基本约束。
 - **局限**：2002 年理论短文；现代系统在延迟与一致性间的连续权衡未展开。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_theory
 - **原文依据**：> It is impossible to achieve all three
 
@@ -9130,7 +9130,7 @@ data
 - **创新点**：
   - 材料化学的等网状设计方法；与分布式存储计算无方法关联。
 - **局限**：严重方向错配：属材料化学，不能作为分布式系统证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: MOF 材料化学归入分布式存储与计算；off_topic
 - **原文依据**：> design of porous structures in which pore size and functionality could be varied systematically
 
@@ -9144,7 +9144,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：How is information about the physical world sensed, or detected, by the biological system?
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> If we are eventually to understand the capability of higher organisms for perceptual recognition, generalization, recall, and thinking, we must first have answers to three fundamental questions: 1. How is information about the physical world sensed, or detected, by the biological system? 2. In what form is information stored, or remembered? 3. How does information contained in storage, or in memory, influence recognition and behavior? The first of these questions is in the province of sensory physiology, and is the only one for which appreciable understanding has been achieved. This article will be concerned primarily with the second and third questions, which are still subject to a vast amount of speculation, and where the few relevant facts currently supplied by neurophysiology have not yet been integrated into an acceptable theory. With regard to the second question, two alternative positions have been maintained. The first suggests that storage of sensory information is in the form of coded representations or images, with some sort of one-to-one mapping between the sensory stimulus 1 The development of this theory has been carried out at the Cornell Aeronautical Laboratory, Inc., under the sponsorship of the Office of Naval Research, Contract Nonr-2381(00). This article is primarily'an adaptation of material reported in Ref. IS, which constitutes the first full report on the program.
 
@@ -9161,7 +9161,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Securing copyright protection for retinal images is critical, as it safeguards intellectual property and ensures the integrity of sensitive digital medical content. This paper proposed a zero-watermarking system explicit
 
@@ -9176,7 +9176,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Apache Flink has become one of the highly regarded streaming computing frameworks with its excellent advantages of high throughput, low latency, and high reliability. However, the default task scheduling policy follows t
 
@@ -9191,7 +9191,7 @@ data
 - **创新点**：
   - 把放置空间从集群扩展到边缘-云连续体，并把时延作为显式目标。
 - **局限**：摘要未给与现有调度器的时延对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> do not consider the underlying network devices of the compute continuum
 
@@ -9206,7 +9206,7 @@ data
 - **创新点**：
   - 把检查点频率与实时系统指标联动，替代固定间隔。
 - **局限**：会议短文；摘要未给与静态 PBFT 的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> dynamically adjusts checkpoint intervals based on real-time system metrics
 
@@ -9221,7 +9221,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Digital watermarking algorithms and watermark attack algorithms evolve in a competitive dynamic, but the lack of progress in watermark attack algorithms is currently limiting the advancement of digital watermarking. This
 
@@ -9236,7 +9236,7 @@ data
 - **创新点**：
   - 把“文本→二维表示→过程监控”串成一条可实时运行的流水线，使文本流可复用数值监控方法。
 - **局限**：摘要未说明映射是否可逆、误报率、延迟与在真实行业流上的对照评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> mapping text streams onto a bivariate plot
 
@@ -9251,7 +9251,7 @@ data
 - **创新点**：
   - 把实时预测下沉到边缘/雾；属架构主张，摘要无实验数据。
 - **局限**：会议短文、摘要无指标；不宜作为强证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> incorporating the latest data science-related methodologies into cloudless computing approaches
 
@@ -9266,7 +9266,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Stream Processing Systems (SPSs) dynamically process input events. Since the input is usually not a constant flow, presenting rate fluctuations, many works in the literature propose to dynamically replicate SPS operators
 
@@ -9281,7 +9281,7 @@ data
 - **创新点**：
   - 用流处理架构承载隐私推理，按算子类型分配密码学预算。
 - **局限**：摘要未给吞吐/延迟与安全参数的权衡数据。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> distributed stream processing system for high-performance privacy-preserving neural network inference
 
@@ -9296,7 +9296,7 @@ data
 - **创新点**：
   - 综述型整理；期刊新、证据强度有限。
 - **局限**：期刊可信度低、纳入标准未说明；不宜作为强证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；survey
 - **原文依据**：> We reviewed a total of 50 articles
 
@@ -9311,7 +9311,7 @@ data
 - **创新点**：
   - 把故障遥测、保形风险率与检查点/迁移决策闭成一环，使快照频率随风险而非固定周期变化。
 - **局限**：方法描述具体，但期刊新、标题全大写、同行评审可信度需谨慎；摘要未给相对基线的完整数值表。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_risk: 新刊/非常规排版，需独立复核；method_detail_high: 组件与公式化较具体
 - **原文依据**：> risk-integral checkpoint trigger and a break-even migration rule
 
@@ -9326,7 +9326,7 @@ data
 - **创新点**：
   - 应用场景综述；无新方法或可验证结果。
 - **局限**：摘要无数据、无评估；期刊影响力有限，只能作为场景线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：application_review；no_evaluation
 - **原文依据**：> explores the transformative potential of real-time data streaming
 
@@ -9341,7 +9341,7 @@ data
 - **创新点**：
   - 不改采样即可水印，试图打破“可检测性-鲁棒性-质量”三角。
 - **局限**：方向错配：LLM 水印归入流处理；摘要未给攻击鲁棒性数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: LLM 水印归入流处理；off_topic
 - **原文依据**：> leaves the LLM untouched (no modification of the weights, logits, temperature, or sampling technique)
 
@@ -9356,7 +9356,7 @@ data
 - **创新点**：
   - 把非均匀加权重建、U-Net 特征与生成式水印结合，面向几何攻击与多场景个性化。
 - **局限**：主题属图像水印与流处理方向不符；摘要无攻击类型清单与对比数值，方向归类需复核。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：direction_mismatch: 图像水印归入流处理；no_numbers_in_abstract
 - **原文依据**：> non-uniform weighted reconstruction
 
@@ -9371,7 +9371,7 @@ data
 - **创新点**：
   - 把数据过期时间纳入流式匿名化决策，减少无效保护与过度泛化。
 - **局限**：摘要未给匿名度与信息损失指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> using a new clustering method and Apache Flink flow data processing engine
 
@@ -9386,7 +9386,7 @@ data
 - **创新点**：
   - 把“数据源选择”变成由质量策略驱动的运行时自适应。
 - **局限**：摘要未给质量达标率与切换开销。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> dynamic quality monitoring and adaptation of complex event processing
 
@@ -9401,7 +9401,7 @@ data
 - **创新点**：
   - 把“元数据也应流式化”从口号推进为对现有工具缺口的具体分析。
 - **局限**：立场/架构建议类论文，摘要无原型或基准；结论依赖所评工具版本。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：position_paper
 - **原文依据**：> Implementations of metadata tend to favor centralized, static metadata
 
@@ -9416,7 +9416,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Real-time processing of spatial keyword queries has been playing an indispensable role in location-based services. In this light, we propose and study a novel problem of processing continuous spatial keyword queries over
 
@@ -9431,7 +9431,7 @@ data
 - **创新点**：
   - 用 DSL 代码生成把流处理应用编译到 FPGA，兼顾能效与开发效率。
 - **局限**：摘要未给吞吐/能效对比与支持算子范围。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> code generation approach starting from a high-level DSL in Python
 
@@ -9446,7 +9446,7 @@ data
 - **创新点**：
   - 把威胁狩猎查询自动化并流式化，降低人工构造成本。
 - **局限**：摘要未给检测率与误报率。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> stream-based smart query system for real-time threat hunting within enterprise
 
@@ -9461,7 +9461,7 @@ data
 - **创新点**：
   - 把清洗管道构建变成人机交互的探索过程，而不是预先写死规则。
 - **局限**：工作坊短文；摘要无用户研究结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> identify and possibly remove anomalies in the data on the fly
 
@@ -9476,7 +9476,7 @@ data
 - **创新点**：
   - 实践型综述；无新方法或评估。
 - **局限**：期刊影响力低、无实验；只能作为概念线索。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_evaluation
 - **原文依据**：> Real-time ETL processing using streaming ETL is critical
 
@@ -9491,7 +9491,7 @@ data
 - **创新点**：
   - 应用型综述；无新方法或评估。
 - **局限**：期刊影响力低、无实验数据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_evaluation
 - **原文依据**：> use of data streaming in healthcare
 
@@ -9506,7 +9506,7 @@ data
 - **创新点**：
   - 把三张量 RSVD 扩展到 quaternion 代数，并直接落成盲视频水印方案。
 - **局限**：数学/多媒体主题，与流处理方向不符；摘要仅有数值示例，无攻击鲁棒性对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：direction_mismatch: 四元数张量/视频水印归入流处理
 - **原文依据**：> blind color video watermarking scheme based on the forth-order RSVD
 
@@ -9521,7 +9521,7 @@ data
 - **创新点**：
   - 把 SE 注意力嵌入 YOLOv5 做水印识别；属模块组合，且方向与流处理无关。
 - **局限**：单一任务、书章、无跨数据集验证；99.99% 的可复现性存疑。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 纸币水印归入流处理；textbook_chapter；single_dataset
 - **原文依据**：> the excellent precision reaches 99.99%
 
@@ -9536,7 +9536,7 @@ data
 - **创新点**：
   - 把隐私保护从算子实现提升到“模式”层，使保护与算子解耦。
 - **局限**：海报短文；摘要无实现与评估。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：poster
 - **原文依据**：> integrate pattern-level privacy protection in event-based systems
 
@@ -9551,7 +9551,7 @@ data
 - **创新点**：
   - 把 CEP 规则与 SPARQL 语义查询串起来，用于建筑运营事件监控。
 - **局限**：预印本；摘要无对照实验与规模数据，规则维护成本未讨论。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：preprint；no_evaluation
 - **原文依据**：> rule-based complex event processing and query-based approaches
 
@@ -9566,7 +9566,7 @@ data
 - **创新点**：
   - 把联邦学习用于医疗实时流异常检测；应用型组合。
 - **局限**：会议短文、期刊可信度低；摘要无指标。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；no_numbers_in_abstract
 - **原文依据**：> monitor a critically ill patient consistently in a hospital's intensive care unit
 
@@ -9581,7 +9581,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Stream processing has emerged as a useful technology for applications which require continuous and low latency computation on infinite streaming data. Since stream processing systems (SPSs) usually require distributed de
 
@@ -9596,7 +9596,7 @@ data
 - **创新点**：
   - 以研究组工作为主线的窗口算子综述，价值在把算法、硬件与系统集成放在一起。
 - **局限**：非独立系统评测，覆盖偏向作者团队工作。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey；group_overview
 - **原文依据**：> Window aggregations and windowed joins are central operators
 
@@ -9611,7 +9611,7 @@ data
 - **创新点**：
   - 把最优检查点间隔从理论公式推进到可实践的配置方法。
 - **局限**：摘要未给与生产系统默认配置的对比数据；模型假设需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> theoretical optimal checkpoint interval that maximizes the system utilization
 
@@ -9626,7 +9626,7 @@ data
 - **创新点**：
   - 把单查询最短路径改为批量共享计算，兼顾扩展性与动态性。
 - **局限**：摘要未给吞吐与更新延迟指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> answer a set of queries together using shareable computation
 
@@ -9641,7 +9641,7 @@ data
 - **创新点**：
   - 用数据结构层面的增量检查点统一两类日志语义。
 - **局限**：摘要未给吞吐与恢复时间对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> no checkpointing mechanism includes both the functions of ARIES logging method and command logging method
 
@@ -9656,7 +9656,7 @@ data
 - **创新点**：
   - 按失败概率动态调整检查点，而非固定周期。
 - **局限**：会议短文；摘要未给与固定策略的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> a new approach which utilizes the parallel processing capabilities of cloud orchestration technologies
 
@@ -9671,7 +9671,7 @@ data
 - **创新点**：
   - 应用型综述，无新方法或实验；价值仅在问题清单。
 - **局限**：期刊可信度低，摘要为泛化建议，无数据与评估。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；no_evaluation
 - **原文依据**：> compatibility problems appear as a fundamental issue
 
@@ -9686,7 +9686,7 @@ data
 - **创新点**：
   - 书章概述，无新方法或评估。
 - **局限**：书章、无实验；不宜作为证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter；no_evaluation
 - **原文依据**：> real-time processing of IoT data may lead to a series of real-world premium services
 
@@ -9701,7 +9701,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Distributed denial of service (DDoS) is an immense threat for Internet based-applications and their resources. It immediately floods the victim system by transmitting a large number of network packets, and due to this, t
 
@@ -9716,7 +9716,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> With the pervasive deployment of the Internet of Things (IoT) technology, the number of connected IoT end devices increases in an explosive trend, which continuously generates a massive amount of data. Real-time analytic
 
@@ -9731,7 +9731,7 @@ data
 - **创新点**：
   - 把流处理运行时适配到异构 SoC，而非集群。
 - **局限**：会议短文；摘要未给吞吐与能效数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> there has been the urgent need of new streaming frameworks and tools tailored for embedded platforms
 
@@ -9746,7 +9746,7 @@ data
 - **创新点**：
   - 综述 + 框架；摘要排版与表述较弱，创新强度待核。
 - **局限**：摘要质量差、无实验数字；期刊可信度低。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；no_numbers_in_abstract
 - **原文依据**：> Communication Induced Adaptive Checkpointing Fault Tolerance Mechanism (CIAC-FTM)
 
@@ -9761,7 +9761,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Business Process Management targets the design, execution, and optimization of business operations. This includes techniques for process querying, i.e., methods to filter and transform business process representations. S
 
@@ -9776,7 +9776,7 @@ data
 - **创新点**：
   - 用进程级延迟而非数据量做分区信号。
 - **局限**：会议短文；摘要未给吞吐影响。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> adaptive partitioning method based on the latency of each parallel process
 
@@ -9791,7 +9791,7 @@ data
 - **创新点**：
   - 四框架故障恢复的实证比较，揭示实现差异。
 - **局限**：结论依赖版本与配置；期刊影响力一般。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> dive deeper into the implementation, performance, and efficiency of this critical feature
 
@@ -9806,7 +9806,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Nowadays various distributed stream processing systems (DSPSs) are employed to process the ever-expanding real-time data. The DSPSs are highly susceptible to system failure, and the fault-tolerance issue is a major probl
 
@@ -9821,7 +9821,7 @@ data
 - **创新点**：
   - 把空间流的分区从静态改为持续监控驱动的自适应重分布，且协议保持轻量。
 - **局限**：摘要未给迁移开销与吞吐/延迟对比数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> lightweight adaptivity protocol that continuously monitors the data and query workloads
 
@@ -9836,7 +9836,7 @@ data
 - **创新点**：
   - 把 watermarks 从工程技巧提升为可分析的时间完整性工具，并明确适用边界。
 - **局限**：概念/分析性论文，摘要未给系统评测。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：conceptual
 - **原文依据**：> a comprehensive definition and analysis of watermarks
 
@@ -9851,7 +9851,7 @@ data
 - **创新点**：
   - CEP 与 ML 结合，减少对专家预定义模式的依赖。
 - **局限**：摘要未给检测率与资源开销。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> CEP is only capable of detecting attacks that have been previously modeled as event patterns
 
@@ -9866,7 +9866,7 @@ data
 - **创新点**：
   - 四框架扩展性影响因素的实证研究。
 - **局限**：期刊影响力一般；结论依赖版本与负载。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> study and benchmark the scalability of stream processing jobs in four popular frameworks
 
@@ -9881,7 +9881,7 @@ data
 - **创新点**：
   - 把 CEP 与 tiny ML 协同放在边缘，减少原始数据上传。
 - **局限**：摘要未给延迟与能耗数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> By leveraging tiny ML and μCEP, we now shift the computation from the cloud to the resource-constrained
 
@@ -9896,7 +9896,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper, we study gradient boosting with distributed data streams over multi-agent networks, and propose a distributed online gradient boosting algorithm. Considering limited communication resources and privacy, ea
 
@@ -9911,7 +9911,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The data stream processing framework processes the stream data based on event-time to ensure that the request can be responded to in real-time. In reality, streaming data usually arrives out-of-order due to factors such
 
@@ -9926,7 +9926,7 @@ data
 - **创新点**：
   - 综述型整理；无新方法或评估。
 - **局限**：期刊可信度低、无实验。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_evaluation
 - **原文依据**：> The advent of Edge AI has transformed the landscape of real -time health monitoring by enabling local da
 
@@ -9941,7 +9941,7 @@ data
 - **创新点**：
   - 用滑动窗口让 ST-GCN 在连续流上实时运行；属应用迁移。
 - **局限**：会议短文；摘要未给准确率与延迟。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Spatio-Temporal Graph Convolutional Network operating in real-time thanks to a sliding window approach
 
@@ -9956,7 +9956,7 @@ data
 - **创新点**：
   - 用相对时间预测作为辅助任务，把稀疏时间信号转成可学习的连续信号。
 - **局限**：方向错配：NLP 时序关系抽取归入流处理。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: NLP 事件时序关系抽取归入流处理
 - **原文依据**：> an auxiliary task, relative event time prediction, which predicts the event time as real numbers
 
@@ -9971,7 +9971,7 @@ data
 - **创新点**：
   - 把 CEP 用于云 DDoS 的流级检测；应用型组合。
 - **局限**：会议短文；摘要未给检测率与误报率。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> distinguish the attack and normal flows at the stream level
 
@@ -9986,7 +9986,7 @@ data
 - **创新点**：
   - 愿景/立场论文；无实现与评估。
 - **局限**：愿景论文，无实验。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：position_paper；no_evaluation
 - **原文依据**：> In this vision paper
 
@@ -10001,7 +10001,7 @@ data
 - **创新点**：
   - 把声明式流程模型编译/映射到 CEP 执行，统一两类形式化。
 - **局限**：会议短文，摘要无实现细节与性能评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Complex Event Processing (CEP) comprises a set of techniques
 
@@ -10016,7 +10016,7 @@ data
 - **创新点**：
   - 面向移动环境的通信诱导检查点；创新强度待核。
 - **局限**：期刊可信度一般；摘要表述不清晰，无对比数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_numbers_in_abstract
 - **原文依据**：> minimum process communication-induced checkpointing algorithm
 
@@ -10031,7 +10031,7 @@ data
 - **创新点**：
   - 用本地分区状态与 changelog 组合支撑数百 TB 级状态，并统一流/批处理代码路径。
 - **局限**：2017 年系统论文；与后续 Flink 等系统的对比需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> partitioned local state along with a low-overhead background changelog mechanism
 
@@ -10046,7 +10046,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Apache Flink is an open-source system for processing streaming and batch data. Flink is built on the philosophy that many classes of data processing applications, including real-time analytics, continuous data pipelines,
 
@@ -10061,7 +10061,7 @@ data
 - **创新点**：
   - 以共享集群上的资源隔离与可调试性为核心重做流处理系统。
 - **局限**：2015 年系统；已被后续引擎演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system；production_system
 - **原文依据**：> we needed to build a new real-time stream data processing system
 
@@ -10076,7 +10076,7 @@ data
 - **创新点**：
   - 用语义负载 shedding 在过载时保留关键事件；竞赛方案。
 - **局限**：竞赛方案；与后续系统对比有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> semantic load-shedding
 
@@ -10091,7 +10091,7 @@ data
 - **创新点**：
   - 把流离散为微批，用 lineage 做并行恢复；奠定 Spark Streaming。
 - **局限**：2013 年系统；与纯流引擎的延迟权衡需看后续。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> discretized streams (D-Streams)
 
@@ -10106,7 +10106,7 @@ data
 - **创新点**：
   - 把逻辑时间与持久状态、容错统一进编程模型，成为后续流处理系统的设计参照。
 - **局限**：2013 年系统论文；现代流引擎的对比需看后续工作。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> logical time, making it simple to write time-based aggregations
 
@@ -10121,7 +10121,7 @@ data
 - **创新点**：
   -  timely dataflow 模型在有环数据流中同时支持批、流与迭代。
 - **局限**：2013 年系统；工程复杂度高。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> distributed system for executing data parallel, cyclic dataflow programs
 
@@ -10136,7 +10136,7 @@ data
 - **创新点**：
   - Actor 风格的分布式流平台，影响后续流处理设计。
 - **局限**：2010 年系统；部分容错。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> Keyed data events are routed with affinity to Processing Elements (PEs)
 
@@ -10151,7 +10151,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Two different methods of presenting quantitative gene expression exist: absolute and relative quantification. Absolute quantification calculates the copy number of the gene usually by relating the PCR signal to a standar
 
@@ -10166,7 +10166,7 @@ data
 - **创新点**：
   - 面向 RFID 流的高性能 CEP 系统设计与评估。
 - **局限**：2006 年系统；与后续 CEP 引擎对比有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> executes complex event queries over real-time streams of RFID readings
 
@@ -10181,7 +10181,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> CQL, a continuous query language, is supported by the STREAM prototype data stream management system (DSMS) at Stanford. CQL is an expressive SQL-based declarative language for registering continuous queries against stre
 
@@ -10196,7 +10196,7 @@ data
 - **创新点**：
   - 把实时流处理的需求写成 8 条可检验准则，成为后续系统设计的对照表。
 - **局限**：2005 年立场/需求文，具体系统实现未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2005；requirements
 - **原文依据**：> stream-based applications include market feed processing and electronic trading
 
@@ -10211,7 +10211,7 @@ data
 - **创新点**：
   - 把数据流挖掘确立为独立研究问题，并给出知识结构提取的框架。
 - **局限**：2005 年综述，现代流式学习算法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2005；survey
 - **原文依据**：> Mining data streams is concerned with extracting knowledge structures
 
@@ -10226,7 +10226,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper describes the basic processing model and architecture of Aurora, a new system to manage data streams for monitoring applications. Monitoring applications differ substantially from conventional business data pr
 
@@ -10241,7 +10241,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The clustering problem is a difficult problem for the data stream domain. This is because the large volumes of data arriving in a stream renders most traditional algorithms too inefficient. In recent years, a few one-pas
 
@@ -10256,7 +10256,7 @@ data
 - **创新点**：
   - 系统提出流管理系统的四个核心议题，奠定后续研究议程。
 - **局限**：2003 年综述，现代流引擎未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2003；survey
 - **原文依据**：> review recent work in data stream management systems
 
@@ -10271,7 +10271,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We study sliding window multi-join processing in continuous queries over data streams. Several algorithms are reported for performing continuous, incremental joins, under the assumption that all the sliding windows fit i
 
@@ -10286,7 +10286,7 @@ data
 - **创新点**：
   - 摘要围绕“Relative expression software tool (REST(C)) for group-wise comparison and statistical analysis of relative expression results in real-time PCR”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Real-time reverse transcription followed by polymerase chain reaction (RT-PCR) is the most suitable method for the detection and quantification of mRNA. It offers high sensitivity,
 
@@ -10301,7 +10301,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We present algorithms for computing frequency counts exceeding a user-specified threshold over data streams. Our algorithms are simple and have provably small memory footprints. Although the output is approximate, the er
 
@@ -10316,7 +10316,7 @@ data
 - **创新点**：
   - 摘要围绕“Models and issues in data stream systems”提出或评估一套面向该问题的模型/方法，并以摘要所述实验或基准验证其效果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this overview paper we motivate the need for and research issues arising from a new model of data processing. In this model, data does not take the form of persistent relations,
 
@@ -10331,7 +10331,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper introduces monitoring applications, which we will show differ substantially from conventional business data processing. The fact that a software system must process and react to continual inputs from many sour
 
@@ -10346,7 +10346,7 @@ data
 - **创新点**：
   - 提出连续查询处理的通用架构，并据此澄清语义分歧。
 - **局限**：2001 年论文，现代事件时间/水位线机制未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2001
 - **原文依据**：> specify a general and flexible architecture for query processing
 
@@ -10363,7 +10363,7 @@ data
 - **创新点**：
   - 让确定性执行的调度参数随冲突强度自适应，而不是固定时间表。
 - **局限**：摘要只有相对定性结论，无基线名称与数值；与同刊 DB-093 的 TADCC 高度同题，需按疑似重复发表对待，创新归属存疑。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：near_duplicate: 与 DB-093 同题同刊，创新归属待核；venue_tier: 应用型期刊，需看实验规模
 - **原文依据**：> reduces conflict rates by more than half
 
@@ -10378,7 +10378,7 @@ data
 - **创新点**：
   - 与 DB-092 的 ATDFC 主张高度重叠；单独看是“自适应序列化窗口 + 增量重排”，但无法从摘要区分两者实质差异。
 - **局限**：疑似同作者同刊拆分发表；在核实两文关系前，不应把两篇计为两项独立创新。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：near_duplicate: 与 DB-092 高度同题同刊；innovation_attribution_unclear
 - **原文依据**：> dynamically scales the serialization windows, scheduling strategies, and recovery mechanisms
 
@@ -10393,7 +10393,7 @@ data
 - **创新点**：
   - 把上下文分区与 AI 编排组合到湖仓 ETL；摘要无实验数字，创新强度待核。
 - **局限**：会议短文且摘要无基线/指标；不宜作为强证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_numbers_in_abstract
 - **原文依据**：> combines contextual data partitioning with AI-driven orchestration
 
@@ -10408,7 +10408,7 @@ data
 - **创新点**：
   - 把“保证上界”作为基数估计的新目标函数，并指出度序列与信息论是可行工具。
 - **局限**：短文概览，不含新算法或统一实验；上界的紧致度与优化器收益需看原始论文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：overview: 创新在问题重述
 - **原文依据**：> compute a guaranteed upper bound on the query output
 
@@ -10423,7 +10423,7 @@ data
 - **创新点**：
   - 用“路径即序列”的表示把图模式基数估计转成序列学习问题，并显式注入基数信息。
 - **局限**：摘要未给查询负载、误差指标与相对图数据库优化器的计划质量收益。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> treats path patterns as sequences of node labels and edge types
 
@@ -10438,7 +10438,7 @@ data
 - **创新点**：
   - 用 FLSM 替代经典 LSM 作为分区存储的索引结构，同时处理写放大与空间自适应。
 - **局限**：摘要未给寿命、写放大与吞吐的具体数值和对比系统；空间自适应策略细节需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Fragmented Log-Structured Merge tree (FLSM-tree)
 
@@ -10453,7 +10453,7 @@ data
 - **创新点**：
   - 把 LSM 的容量比例从固定指数改为读优化动态调整，兼顾点读与范围读。
 - **局限**：摘要未给读延迟/写放大的具体对照。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> traditional merge policies are not optimized for reads
 
@@ -10468,7 +10468,7 @@ data
 - **创新点**：
   - 把提示工程拆成可比较的组件并给出集成方案，同时把开源模型纳入同一评测框架。
 - **局限**：以 Spider 为主，跨库/跨方言泛化与成本未在摘要量化。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> refreshes the Spider leaderboard with 86.6% execution accuracy
 
@@ -10483,7 +10483,7 @@ data
 - **创新点**：
   - 用列行混合 + 冷热分离的单一存储引擎替代 ETL 搬运，把“实时分析最新数据”落到存储层。
 - **局限**：摘要未给事务吞吐/隔离级别细节；10x 的基线配置需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> up to 10x performance improvements for processing hybrid workloads
 
@@ -10498,7 +10498,7 @@ data
 - **创新点**：
   - 用 B+ 树组索引补齐 LSM 在 NVM 上的读路径短板，而非只降写放大。
 - **局限**：摘要未给读写延迟与写放大的量化对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> the comprehensive potential of NVM in simultaneously augmenting both read and write performances
 
@@ -10513,7 +10513,7 @@ data
 - **创新点**：
   - 把学习型基数估计部署到艾字节级生产数仓，验证工程可行性。
 - **局限**：摘要未给误差下降与查询加速数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> existing query optimizer of ByteHouse uses the traditional Selinger-like cardinality estimator
 
@@ -10528,7 +10528,7 @@ data
 - **创新点**：
   - 把压缩做成独立的无状态服务，使存储分离架构可按负载弹性调度压缩。
 - **局限**：摘要未给吞吐/成本数值与故障恢复细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Compaction-as-a-Service
 
@@ -10543,7 +10543,7 @@ data
 - **创新点**：
   - 把 LLM 当作系统调参器，直接处理百级参数空间。
 - **局限**：工作坊短文；摘要未给调优收益与稳定性评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> configuring over 100 parameters
 
@@ -10558,7 +10558,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This research work introduces a novel approach to enhance the performance of distributed data warehouses. Distribution of data has been done across multiple data center for the underlying data warehouse to ensure paralle
 
@@ -10573,7 +10573,7 @@ data
 - **创新点**：
   - 用“计划级模型可信度”做门控，把学习型优化器的回退问题转成选择性信任问题。
 - **局限**：摘要未给回退消除比例与额外推理开销。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> two-stage strategy to estimate the model accuracy for each candidate plan
 
@@ -10588,7 +10588,7 @@ data
 - **创新点**：
   - 把 LSM 压缩卸载到 GPU，针对 CPU 成为瓶颈的硬件趋势重新分工。
 - **局限**：摘要未给端到端吞吐/尾延迟与数据搬运开销。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> leverage GPGPU to remarkably accelerate the compaction operations
 
@@ -10603,7 +10603,7 @@ data
 - **创新点**：
   - 把 LQO 的可复现性问题定位到 ML 流水线而非模型结构，并给出统一流程。
 - **局限**：摘要未给标准化后的性能对比；规范采纳依赖社区。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：methodology
 - **原文依据**：> attempt to standardize the ML pipeline
 
@@ -10618,7 +10618,7 @@ data
 - **创新点**：
   - 教程型整合，把组件级与端到端 LQO 放进同一地图。
 - **局限**：教程性质，无新实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tutorial
 - **原文依据**：> ranging from theory to practice
 
@@ -10633,7 +10633,7 @@ data
 - **创新点**：
   - 按优化器组件组织 LQO 综述，便于把 ML 方法对号入座。
 - **局限**：教程/综述，无统一实验；面向已熟悉查询优化的读者。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> rebuilding or aiding important components in query optimizers
 
@@ -10648,7 +10648,7 @@ data
 - **创新点**：
   - 把 ETL 转换优化表述为混合元启发式搜索问题。
 - **局限**：摘要未给数据集、基线或加速比；元启发式在 ETL 上的可复现性需看正文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> proposes hybrid optimization of Swarm Intelligence with a tabu search algorithm
 
@@ -10663,7 +10663,7 @@ data
 - **创新点**：
   - 把图存储映射到树状 KV 的设计空间系统化，便于按负载选布局。
 - **局限**：摘要未给与原生图库的性能对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> design and implementation of graph storage layout
 
@@ -10678,7 +10678,7 @@ data
 - **创新点**：
   - 在 HLL 结构内同时获得基数估计与可验证/抗篡改性质。
 - **局限**：摘要未给攻击模型与误差上界的具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> HyperLogLog has been proven the most efficient
 
@@ -10693,7 +10693,7 @@ data
 - **创新点**：
   - 把压缩从单机后台任务变成跨边缘节点协调的资源调度问题。
 - **局限**：摘要未给停顿时间与网络开销的权衡数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> compaction delays cause write stalls
 
@@ -10708,7 +10708,7 @@ data
 - **创新点**：
   - 把 GC 时机从静态参数改为按 key 预测生命周期，且把特征采集藏进压缩流程。
 - **局限**：摘要未给写放大下降幅度与预测误差影响。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> learning-based lifetime-aware garbage collection mechanism
 
@@ -10723,7 +10723,7 @@ data
 - **创新点**：
   - 把 SSD 磨损均衡纳入 LSM 数据放置决策，延长器件寿命。
 - **局限**：摘要未给寿命延长与性能损失数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Wear-Leveling-Aware Data Placement (WADP)
 
@@ -10738,7 +10738,7 @@ data
 - **创新点**：
   - 按 key 把 delta 与主值分离，避免读路径拼接长 delta 链。
 - **局限**：摘要未给读延迟与空间放大对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> store deltas in separate storage areas
 
@@ -10753,7 +10753,7 @@ data
 - **创新点**：
   - 把优化表述为从现有计划出发的迭代改进，而非从零构造或仅调 hint。
 - **局限**：摘要未给端到端加速与训练成本。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> FOSS, a novel framework for query optimization based on deep reinforcement learning
 
@@ -10768,7 +10768,7 @@ data
 - **创新点**：
   - 应用型 ETL/OLAP 落地案例，无新方法。
 - **局限**：低影响力期刊、单案例；摘要无性能或业务指标。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；application_case
 - **原文依据**：> implemented to support the decision-making process in managing pharmacy availability
 
@@ -10783,7 +10783,7 @@ data
 - **创新点**：
   - 把确定性并发控制适配到 GPU 大批次场景，绕开依赖图瓶颈。
 - **局限**：摘要未给吞吐/延迟对比与正确性证明细节。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> LTPG, a novel GPU-enabled database system
 
@@ -10798,7 +10798,7 @@ data
 - **创新点**：
   - 把可搜索加密扩展到多维 OLAP/MDX 语义，而非单表等值查询。
 - **局限**：摘要未给查询延迟与泄露剖面分析。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> applying it to OLAP queries involving multidimensional data, measures, and Multidimensional Expressions (MDX)
 
@@ -10813,7 +10813,7 @@ data
 - **创新点**：
   - 按层把热数据放 NVM、冷数据放 SSD，整体缓解写停顿。
 - **局限**：摘要未给写停顿与寿命数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> separates levels of LSM-tree into two: hot and cold
 
@@ -10828,7 +10828,7 @@ data
 - **创新点**：
   - 把工作负载预测与查询优化合为一个闭环；摘要无基线、数据集或数值，创新无法核实。
 - **局限**：期刊可信度低，摘要为架构描述且无实验；不宜作为强证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_risk；no_numbers_in_abstract
 - **原文依据**：> Machine Learning-Fueled Workload Forecasting is integrated with AI-Aided Query Optimization
 
@@ -10843,7 +10843,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Cardinality estimation for spatial queries plays an important role in query scheduling and optimization. Spatial datasets are fully dynamic, and this setting necessitates an update-friendly, low-latency, and accurate car
 
@@ -10858,7 +10858,7 @@ data
 - **创新点**：
   - 把学习型优化做成“任意可调引擎”的通用外挂，降低跨系统集成成本。
 - **局限**：摘要未给回退风险与调参开销；生产负载细节需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：system
 - **原文依据**：> up to 40% improvement
 
@@ -10873,7 +10873,7 @@ data
 - **创新点**：
   - 把压缩卸载到 DPU，针对 CPU 成为瓶颈的现状重新分配计算。
 - **局限**：摘要未给吞吐/尾延迟改善数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> fine-grained dynamical compaction offloading by leveraging the modern Data Processing Unit
 
@@ -10888,7 +10888,7 @@ data
 - **创新点**：
   - 把经典连接直方图的结构先验与学习型相关性建模结合，兼顾效率与精度。
 - **局限**：摘要未给估计误差与规划时间对比数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> combines the idea behind the classical join-histogram method
 
@@ -10903,7 +10903,7 @@ data
 - **创新点**：
   - 用特征遮蔽做数据增强，使查询驱动估计器对未见表/列更稳健。
 - **局限**：摘要未给漂移场景下的误差数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> randomly masking out some table or column features during training
 
@@ -10918,7 +10918,7 @@ data
 - **创新点**：
   - 把长查询对事务吞吐的干扰从“不可避免”改为可用提交协议与辅助索引隔离。
 - **局限**：摘要未给吞吐恢复幅度与内存开销。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a single long-running query can easily cause transactional throughput to collapse
 
@@ -10933,7 +10933,7 @@ data
 - **创新点**：
   - 用简单自适应基线检验 RL 优化器的真实收益，属负结果/对照式贡献。
 - **局限**：结论依赖所选基线与 PostgreSQL 实现；其他引擎需验证。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：negative_result
 - **原文依据**：> How do SOTA RL-based QOs compare to a simple, modern, adaptive query processing approach
 
@@ -10948,7 +10948,7 @@ data
 - **创新点**：
   - 把“选哪个 CE 模型”本身做成可学习/可判定的问题。
 - **局限**：摘要未给顾问开销与选择准确率。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> no single CE model is invincible
 
@@ -10963,7 +10963,7 @@ data
 - **创新点**：
   - 用自动生成负载 + 直方图先验 + 域适应，减少对昂贵基数标签的依赖。
 - **局限**：摘要未给漂移场景误差与标签成本节省量。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> automatically generating workloads as training data according to the data distribution
 
@@ -10978,7 +10978,7 @@ data
 - **创新点**：
   - 把“hint 选择”当作可学习问题，并在多基准上量化 hint 的潜力与难度。
 - **局限**：摘要未给端到端提升数值与调优成本。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> query optimizer hinting is a non-trivial challenge
 
@@ -10993,7 +10993,7 @@ data
 - **创新点**：
   - 按 PM 的双重角色重设 memtable 与层级结构，从根因上减少写停顿。
 - **局限**：摘要未给写放大/停顿时间的具体对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> New byte-addressable, persistent memory (PM) devices bring an opportunity
 
@@ -11008,7 +11008,7 @@ data
 - **创新点**：
   - 用 patched-Merge 结构把压缩粒度细化到需更新部分。
 - **局限**：摘要未给写放大与尾延迟的量化改善。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> averts rewriting irrelevant data into disks amid compaction
 
@@ -11023,7 +11023,7 @@ data
 - **创新点**：
   - 把探测数从全局固定改为按查询学习，平衡延迟与召回。
 - **局限**：摘要未给召回-延迟曲线。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> the same fixed probing cardinality (i.e., the number of cells to probe) setting for all queries
 
@@ -11038,7 +11038,7 @@ data
 - **创新点**：
   - 用最小悲观预留把优先级引入 OCC，同时保留同级事务的乐观吞吐。
 - **局限**：摘要未给优先级反转/饥饿的量化分析。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> introduces a minimal amount of pessimism through a lightweight reservation mechanism
 
@@ -11053,7 +11053,7 @@ data
 - **创新点**：
   - 把 LSM 层级当作行→列转换的生命周期载体，统一 HTAP 布局。
 - **局限**：摘要未给转换延迟与查询性能。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a Log-Structured Merge (LSM) Tree is a natural fit for a lifecycle-aware storage engine
 
@@ -11068,7 +11068,7 @@ data
 - **创新点**：
   - 针对“持久边界上移”重新设计 LSM，而非沿用 cacheline flush 假设。
 - **局限**：摘要未给优化后的吞吐/延迟数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> By providing non-volatility with DRAM-comparable performance, the emerging persistent mem
 
@@ -11083,7 +11083,7 @@ data
 - **创新点**：
   - 把基数估计从“一次性预测”改为“执行中渐进修正”，绕开模型复杂度与精度的张力。
 - **局限**：摘要未给端到端时延与估计误差的权衡曲线。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> adopts a query re-optimization methodology
 
@@ -11098,7 +11098,7 @@ data
 - **创新点**：
   - 把范围查询作为 KVSSD 设计的第一类需求，扩展迭代器接口。
 - **局限**：摘要未给吞吐/延迟数据。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> we present IterKVSSD, an Iterator interface extended LSM-tree-based KVSSD for range queries
 
@@ -11113,7 +11113,7 @@ data
 - **创新点**：
   - 把物化视图选择表述为多目标优化并套用群智能搜索。
 - **局限**：摘要未给与贪心/遗传基线的对比数值；元启发式结果随机。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：incremental
 - **原文依据**：> multi objective cost model based flamingo search algorithm
 
@@ -11128,7 +11128,7 @@ data
 - **创新点**：
   - 用 PM 扩大 L0 以同时改善读性能与写放大，并在美团落地。
 - **局限**：摘要未给具体数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> drastically increase the capacity of the level-0 layer of LSM-tree
 
@@ -11143,7 +11143,7 @@ data
 - **创新点**：
   - 摘要仅为问题概述，无方法或结果。
 - **局限**：摘要过短，无法判断内容；不宜作为证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_evaluation
 - **原文依据**：> devising and implementing big OLAP data cube compression algorithms
 
@@ -11158,7 +11158,7 @@ data
 - **创新点**：
   - 按冷热梯度做 LSM 组件与迁移，而非只调缓存结构。
 - **局限**：摘要未给性能数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> we make use of the gradient and hierarchy mechanism to optimize the components catering for cache data
 
@@ -11173,7 +11173,7 @@ data
 - **创新点**：
   - 用 DPU 承担压缩并按负载先验选策略，而非固定压缩配置。
 - **局限**：摘要未给吞吐/延迟改善数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> This paper proposes iKnowFirst, an efficient DPU-assisted key-value store
 
@@ -11188,7 +11188,7 @@ data
 - **创新点**：
   - 在 TEE 内重建 LSM KV 的持久化路径，缩小 TCB 并降低开销。
 - **局限**：摘要未给性能开销数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> secure persistent KV sto
 
@@ -11203,7 +11203,7 @@ data
 - **创新点**：
   - 从零构建兼容主流 RDBMS 的分布式关系库，并在超大规模生产环境验证。
 - **局限**：摘要未给 707 万 tpmC 的测试配置与一致性级别细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> OceanBase, a distributed relational database system
 
@@ -11218,7 +11218,7 @@ data
 - **创新点**：
   - 以 SQLite 的普及为参照，指出进程内 OLAP 的设计空间与 DuckDB 的定位。
 - **局限**：综述/展望性质，无统一基准实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> SQLite has become the most widely deployed database engine in existence
 
@@ -11233,7 +11233,7 @@ data
 - **创新点**：
   - 把耐药本体、序列与检测模型整合为可计算的数据库，支撑 ML 与resistome 预测。
 - **局限**：生物信息学数据库资源，归入数据库方向属主题映射偏差；应作为领域数据设施引用。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 生物数据库归入数据库与湖仓；domain_database
 - **原文依据**：> CARD encompasses 6627 ontology terms
 
@@ -11248,7 +11248,7 @@ data
 - **创新点**：
   - 用基数估计图统一解释乐观估计的选择机制，并指出其未定义/不一致之处。
 - **局限**：分析性研究，摘要未给实验提升；图模型适用范围需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analytical_study
 - **原文依据**：> cardinality estimation graph
 
@@ -11263,7 +11263,7 @@ data
 - **创新点**：
   - 按数据寿命做压缩，减少 ZNS 区碎片与 GC 开销。
 - **局限**：摘要未给写放大改善数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> lifetime-leveling compaction (LL-compaction) tailored for ZNS SSD
 
@@ -11278,7 +11278,7 @@ data
 - **创新点**：
   - 把压缩粒度从 SSTable 降到块，避免重写无关块。
 - **局限**：摘要未给写放大与缓存命中率改善数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> block-grained merging policy
 
@@ -11293,7 +11293,7 @@ data
 - **创新点**：
   - 把压缩行为纳入区分配决策，而不只看数据寿命。
 - **局限**：摘要未给 GC 开销改善数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> application-aware data placement decisions give the opportunity for applications on the host to perform efficient GC
 
@@ -11308,7 +11308,7 @@ data
 - **创新点**：
   - 综述型比较；无新方法或评估。
 - **局限**：会议短文、综述；无实验。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey；no_evaluation
 - **原文依据**：> data lakes to create a data Lakehouse (LH)
 
@@ -11323,7 +11323,7 @@ data
 - **创新点**：
   - 揭示常见基准过简，给出更接近真实的比较，并解释模型行为。
 - **局限**：结论受所选模型版本影响。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：evaluation_study
 - **原文依据**：> these estimators were developed independently and have not been fairly or comprehensively compared in common settings
 
@@ -11338,7 +11338,7 @@ data
 - **创新点**：
   - 把分析计算下推到存储侧，在 HTAP 中同时获得数据新鲜度与低搬运成本。
 - **局限**：摘要未给与主流 HTAP 系统的吞吐/延迟对比数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Near-Data Processing (NDP) naturally fits in the HTAP design space
 
@@ -11353,7 +11353,7 @@ data
 - **创新点**：
   - 按对象存储访问特性重新设计列存布局与读取路径。
 - **局限**：摘要未给延迟与成本对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> we present Pixels, a column store optimized for the cloud
 
@@ -11368,7 +11368,7 @@ data
 - **创新点**：
   - RL 用于查询优化；属方法应用，创新强度待核。
 - **局限**：期刊影响力一般；摘要未给对比与数值。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；no_numbers_in_abstract
 - **原文依据**：> (RL_QOptimizer), a new approach to find the best policy for join order
 
@@ -11383,7 +11383,7 @@ data
 - **创新点**：
   - 用查询生成 + 精选更新，把 CE 模型对漂移的适应成本降下来。
 - **局限**：摘要未给适应速度与精度数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> accelerates model adaptation to drifts
 
@@ -11398,7 +11398,7 @@ data
 - **创新点**：
   - 把空间索引内嵌到 LSM 而非外挂，消除双索引读放大。
 - **局限**：摘要未给空间查询延迟与更新成本的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> an ER-tree(embedded R-tree)
 
@@ -11413,7 +11413,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Improving OLAP (Online Analytical Processing) query performance in a distributed system on top of Hadoop is a challenging task. An OLAP Cube query comprises several relational operations, such as selection, join, and gro
 
@@ -11428,7 +11428,7 @@ data
 - **创新点**：
   - 用历史演进视角组织移动实时事务并发控制，指出技术变迁如何改变取舍。
 - **局限**：综述无统一实验；覆盖范围偏移动/GIS 场景。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> Concurrency control protocol is one of the primary aspects
 
@@ -11443,7 +11443,7 @@ data
 - **创新点**：
   - 把学习组件与 DB 系统的交互作为设计核心，而非事后附加。
 - **局限**：摘要未给端到端性能数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> most former learning-based works perform less practical because they are evasive about the interaction
 
@@ -11458,7 +11458,7 @@ data
 - **创新点**：
   - 面向混合分布式数据库设计查询级容错。
 - **局限**：摘要未给可用性指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Modern commercial database systems are increasingly evolving into a hybrid dist
 
@@ -11473,7 +11473,7 @@ data
 - **创新点**：
   - 把不确定性量化引入学习型基数估计并做实验评估。
 - **局限**：摘要未给区间覆盖率结果。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：evaluation_study
 - **原文依据**：> do not quantify the uncertainty of their estimates
 
@@ -11488,7 +11488,7 @@ data
 - **创新点**：
   - 提出“优化器即服务”的架构主张，把优化器从系统内部件变为可复用服务。
 - **局限**：立场/展望文，摘要无原型与实验。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：position_paper
 - **原文依据**：> it is time to think of query optimizer as a service
 
@@ -11502,7 +11502,7 @@ data
 - **创新点**：
   - 工具书，无新方法。
 - **局限**：摘要仅为书简介；不宜作为研究证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：textbook
 - **原文依据**：> design and implement a modern data lakehouse on Azure Data Platform
 
@@ -11517,7 +11517,7 @@ data
 - **创新点**：
   - 把 MV 管理从 DBA 手工转为自主系统。
 - **局限**：摘要未给收益与开销数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> autonomous materialized view management system
 
@@ -11532,7 +11532,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Key-value (KV) stores based on persistent memories such as Intel Optane Pmem can deliver higher throughput and lower latency, compared to traditional SSD/HDD. Many KV stores adopt LSM-tree as the bone index structure. Ho
 
@@ -11547,7 +11547,7 @@ data
 - **创新点**：
   - 面向单层 NVM 的多时钟快照隔离，避免多副本。
 - **局限**：摘要未给与 PostgreSQL 风格方案的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Multi-Clock Snapshot Isolation (MCSI)
 
@@ -11562,7 +11562,7 @@ data
 - **创新点**：
   - 生物医学数据库资源，创新在数据整理与可访问性，不属数据库系统方法。
 - **局限**：方向错配：代谢组学数据库归入数据库与湖仓。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 代谢组学数据库归入数据库与湖仓；domain_database
 - **原文依据**：> has been providing comprehensive reference information about human metabolites
 
@@ -11577,7 +11577,7 @@ data
 - **创新点**：
   - 把图式 ANNS 从算法清单变成统一实验对照，给出选型依据。
 - **局限**：基准与硬件相关；新索引不断出现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；benchmark_contribution
 - **原文依据**：> there is a real need for a comprehensive survey about the approaches
 
@@ -11592,7 +11592,7 @@ data
 - **创新点**：
   - 按优化器三组件组织改进路线，指出误差如何叠加。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> cardinality, the number of tuples through an operator, plays a crucial role
 
@@ -11607,7 +11607,7 @@ data
 - **创新点**：
   - Bandit 优化器：用 hint 引导传统优化器，保留其鲁棒性；成为该方向实用化标志。
 - **局限**：摘要未给尾延迟改善数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> providing per-query optimization hints
 
@@ -11622,7 +11622,7 @@ data
 - **创新点**：
   - 把 LSM 解耦为可组合组件，处理组件跨存储组件散布 SSTable 块。
 - **局限**：摘要未给吞吐与成本数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> disaggregation of an LSM-tree key-value store into components that communicate using RDMA
 
@@ -11637,7 +11637,7 @@ data
 - **创新点**：
   - 围绕 PM 的字节寻址与持久性重设 LSM OLTP 的分配、memtable 与提交路径。
 - **局限**：摘要未给吞吐/延迟对比数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> Semi-persistent Memtable utilizing the persistent in-memory writes of PM
 
@@ -11652,7 +11652,7 @@ data
 - **创新点**：
   - 用可移植代价模型为空间连接选算法，兼顾倾斜与分布。
 - **局限**：摘要未给加速数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> the first machine-learning-based query optimizer for spatial join
 
@@ -11666,7 +11666,7 @@ data
 - **创新点**：
   - 与 DB-139 内容重叠，属同一系统的另一版本；不应重复计数。
 - **局限**：与 DB-139 重复。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：duplicate_of: DB-139
 - **原文依据**：> Materialized views (MVs) can significantly optimize the query processing in dat
 
@@ -11681,7 +11681,7 @@ data
 - **创新点**：
   - 用统一实验回答“能否上生产”，把学习型基数估计的收益与部署障碍分开。
 - **局限**：结论受数据集与负载选择影响；后续方法未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> Are we ready to deploy these learned cardinality models in production
 
@@ -11696,7 +11696,7 @@ data
 - **创新点**：
   - 以 SLA 为目标而非平均吞吐重设计 LSM。
 - **局限**：摘要未给尾延迟数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> SLA-oriented LSM-tree KV store
 
@@ -11711,7 +11711,7 @@ data
 - **创新点**：
   - 把 LSM 结构压进 SSD 控制器资源预算，换取尾延迟与吞吐改善。
 - **局限**：数字基于特定硬件与负载；通用性需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> reduces 99th percentile tail latency by 73%
 
@@ -11726,7 +11726,7 @@ data
 - **创新点**：
   - 把 OLAP 的切片/上卷语义迁移到知识图谱，形成 KG OLAP。
 - **局限**：摘要未给实现性能与可用性评估。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> adaptation of the OLAP cube model for KGs
 
@@ -11741,7 +11741,7 @@ data
 - **创新点**：
   - 把学习型基数估计的动机落在“联合分布不可压缩”上，明确传统方法的结构性缺口。
 - **局限**：综述无统一实验。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> histograms and samplings can only be used to summarize one or few columns
 
@@ -11756,7 +11756,7 @@ data
 - **创新点**：
   - 面向相似度查询的学习型基数估计，并用合成查询缓解数据饥饿。
 - **局限**：摘要未给精度数值。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> estimating the cardinality of similarity queries
 
@@ -11771,7 +11771,7 @@ data
 - **创新点**：
   - 用日志承接频繁更新键，避免其污染整树。
 - **局限**：摘要未给 I/O 放大降低倍数。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> A small number of frequently updated key-value items could quickly pollute the entire tree
 
@@ -11786,7 +11786,7 @@ data
 - **创新点**：
   - 用累积压缩替代频繁分层重写，针对 NVM 寿命约束优化。
 - **局限**：摘要未给写放大与寿命的具体对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> significant write amplification introduced by the leveled compaction of LSM-Tree
 
@@ -11801,7 +11801,7 @@ data
 - **创新点**：
   - 书章型综述/方法整合，创新强度有限。
 - **局限**：选集书章，摘要无实验与基线。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter；no_evaluation
 - **原文依据**：> Materializing all possible views is infeasible
 
@@ -11816,7 +11816,7 @@ data
 - **创新点**：
   - 本地+云分层构建 LSM，兼顾成本与性能。
 - **局限**：摘要未给成本/性能数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> integrating local storage with cloud storage services
 
@@ -11831,7 +11831,7 @@ data
 - **创新点**：
   - 应用型 ETL/雪花模型落地案例，无新方法。
 - **局限**：期刊影响力低、摘要无指标；不宜作为方法证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：venue_tier；application_case
 - **原文依据**：> By using snowflake scheme for the design of the data warehouse
 
@@ -11846,7 +11846,7 @@ data
 - **创新点**：
   - 把 DQ 维度显式纳入 ETL 概念建模。
 - **局限**：会议短文；摘要无评估。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：no_evaluation
 - **原文依据**：> ETL conceptual model not only represents an overview of overall process
 
@@ -11861,7 +11861,7 @@ data
 - **创新点**：
   - 把压缩下推到存储设备处理。
 - **局限**：摘要未给加速数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> If In-storage processing is applied to compaction, data traffic between Host-Storag
 
@@ -11876,7 +11876,7 @@ data
 - **创新点**：
   - 书章式概念说明，无新方法。
 - **局限**：书章、无实验；不宜作为研究证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter
 - **原文依据**：> data warehouses are different in many respects
 
@@ -11890,7 +11890,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：The optimizer tries to find an optimal join order, which reduces the query execution cost.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Query optimization is considered as the most significant part in a model of distributed database. The optimizer tries to find an optimal join order, which reduces the query execution cost. Several factors may affect the cost of query execution, including number of relations, communication costs, resources, and access to large distributed data sets. The success of a processed query depends heavily on the search methodology that is implemented by the query optimizer. Query processing is considered as NP-hard problem and many researchers are focusing on this problem. Researches are trying to find an appropriate algorithm to seek an ideal solution especially when the size of the database increases. In case of large queries, classical heuristic methods such as ant colony and genetic algorithm can't cover all search space and may lead to falling in a local minimum. In this paper, quantum inspired ant colony algorithm (QIACO), as one of the hybrid strategy of probabilistic algorithms, is utilized to improve the query join cost in the distributed database model. The ability of quantum computing to diversify leads to cover query large search space, which helps in selecting the best trail and thus improves the slow convergence speed and avoid falling into a local optimum. Using this strategy, the algorithm aims to find an optimal join order which minimizes the total execution time. Experimental results show that the proposed model convergence faster with better goodness than the classic ant colony model for same number of ants used.
 
@@ -11905,7 +11905,7 @@ data
 - **创新点**：
   - 把优化重点从过滤转到精炼阶段，用 bucket 降低区域查询后续开销。
 - **局限**：期刊影响力一般；摘要未给与主流空间索引的对比数值。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：venue_tier
 - **原文依据**：> builds upon the QR-tree index
 
@@ -11920,7 +11920,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Many key-value stores use RDMA to optimize the messaging and data transmission between application layer and the storage layer, most of which only provide point-wise operations. Skiplist-based store can support both poin
 
@@ -11934,7 +11934,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：SQL, Spark, Map-reduce).
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Query optimization is considered as an important part of Data Base Management Systems (DBMS) and plays a major role in database research community (e.g. SQL, Spark, Map-reduce). Generally, this optimization is done using Cost Base Optimization (CBO), which is difficult to understand due to the complexity of platform, database, query and DBMS. Moreover, database query optimizer is usually a very complex process, with difficult concepts depending on the behaviour of the query engine of DBMS. Therefore, users (e.g. novice user, developer, DB administrator) have difficulties to understand and build a mental image of database query optimizer in order to produce more efficient queries. In this paper, we propose a Framework based on the model-driven engineering (MDE) paradigm to facilitate understanding and improving query performance. Indeed, MDE approach has been proven useful for developing new software applications, and its adoption for a teaching perspective presents a major challenge. We illustrate our proposal with use case and proofofconcept prototype for the whole provided process.
 
@@ -11948,7 +11948,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：The concurrency control algorithm is key to performance of a database system.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Concurrency control is a mechanism that database systems provide to allow multiple transactions to be executed at the same time while enforcing isolation. The concurrency control algorithm is key to performance of a database system. However, different concurrency control algorithms have different strengths and weaknesses, making each of them fits only for some types of workloads, while performs unsatisfactorily for others. As a result, the user will have to make assumptions about the workloads before choosing the concurrency control algorithm to achieve the best performance. To overcome this limitation, we propose a scheme, called transaction clustering, to decide the best isolation mechanism for any given pair of transactions automatically. Based on transaction clustering, we further develop the Clustering-based Concurrency Control algorithm, or C3 for short, which combines the pessimistic and the optimistic concurrency control algorithms to get the best of both worlds while mitigating their performance bottlenecks at the same time. Both theoretical and experimental studies show that, for high-conflict workloads, the performance of the C3 algorithm can be significantly better than the performance of both the pessimistic and the optimistic algorithms that C3 is based on.
 
@@ -11963,7 +11963,7 @@ data
 - **创新点**：
   - 用事务日志在廉价对象存储上重建 ACID 表语义，成为湖仓格式的代表。
 - **局限**：摘要未给并发写冲突处理细节与性能对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> Delta Lake uses a transaction log that is compacted into Apache Parquet format
 
@@ -11978,7 +11978,7 @@ data
 - **创新点**：
   - 把 Raft 复制扩展到 HTAP 的多副本角色，兼顾隔离与一致新鲜读。
 - **局限**：摘要未给隔离级别与跨地域延迟细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> extending replicated state machine-based consensus algorithms
 
@@ -11992,7 +11992,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Presto is designed to be adaptive, flexible, and extensible.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Presto is an open source distributed query engine that supports much of the SQL analytics workload at Facebook. Presto is designed to be adaptive, flexible, and extensible. It supports a wide variety of use cases with diverse characteristics. These range from user-facing reporting applications with sub-second latency requirements to multi-hour ETL jobs that aggregate or join terabytes of data. Presto's Connector API allows plugins to provide a high performance I/O interface to dozens of data sources, including Hadoop data warehouses, RDBMSs, NoSQL systems, and stream processing systems. In this paper, we outline a selection of use cases that Presto supports at Facebook. We then describe its architecture and implementation, and call out features and performance optimizations that enable it to support these use cases. Finally, we present performance results that demonstrate the impact of our main design decisions.
 
@@ -12006,7 +12006,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：In this paper, we describe the architecture of Aurora and the design considerations leading to that architecture.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Amazon Aurora is a relational database service for OLTP workloads offered as part of Amazon Web Services (AWS). In this paper, we describe the architecture of Aurora and the design considerations leading to that architecture. We believe the central constraint in high throughput data processing has moved from compute and storage to the network. Aurora brings a novel architecture to the relational database to address this constraint, most notably by pushing redo processing to a multi-tenant scale-out storage service, purpose-built for Aurora. We describe how doing so not only reduces network traffic, but also allows for fast crash recovery, failovers to replicas without loss of data, and fault-tolerant, self-healing storage. We then describe how Aurora achieves consensus on durable state across numerous storage nodes using an efficient asynchronous scheme, avoiding expensive and chatty recovery protocols. Finally, having operated Aurora as a production service for over 18 months, we share the lessons we have learnt from our customers on what modern cloud applications expect from databases.
 
@@ -12021,7 +12021,7 @@ data
 - **创新点**：
   - 化学晶体学数据基础设施，创新在长期策展与质量控制，不属数据库系统方法。
 - **局限**：方向错配：晶体学数据库归入数据库与湖仓。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 晶体学数据库归入数据库与湖仓；domain_database
 - **原文依据**：> complete record of all published organic and metal-organic small-molecule crystal structures
 
@@ -12035,7 +12035,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Achieving higher performance on emerging many-core systems is difficult.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Concurrency control for on-line transaction processing (OLTP) database management systems (DBMSs) is a nasty game. Achieving higher performance on emerging many-core systems is difficult. Previous research has shown that timestamp management is the key scalability bottleneck in concurrency control algorithms. This prevents the system from scaling to large numbers of cores. In this paper we present TicToc, a new optimistic concurrency control algorithm that avoids the scalability and concurrency bottlenecks of prior T/O schemes. TicToc relies on a novel and provably correct data-driven timestamp management protocol. Instead of assigning timestamps to transactions, this protocol assigns read and write timestamps to data items and uses them to lazily compute a valid commit timestamp for each transaction. TicToc removes the need for centralized timestamp allocation, and commits transactions that would be aborted by conventional T/O schemes. We implemented TicToc along with four other concurrency control algorithms in an in-memory, shared-everything OLTP DBMS and compared their performance on different workloads. Our results show that TicToc achieves up to 92% better throughput while reducing the abort rate by 3.3x over these previous algorithms.
 
@@ -12049,7 +12049,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Built on our experience with Shark, Spark SQL lets Spark programmers leverage the benefits of relational processing (e.g.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Spark SQL is a new module in Apache Spark that integrates relational processing with Spark's functional programming API. Built on our experience with Shark, Spark SQL lets Spark programmers leverage the benefits of relational processing (e.g. declarative queries and optimized storage), and lets SQL users call complex analytics libraries in Spark (e.g. machine learning). Compared to previous systems, Spark SQL makes two main additions. First, it offers much tighter integration between relational and procedural processing, through a declarative DataFrame API that integrates with procedural Spark code. Second, it includes a highly extensible optimizer, Catalyst, built using features of the Scala programming language, that makes it easy to add composable rules, control code generation, and define extension points. Using Catalyst, we have built a variety of features (e.g. schema inference for JSON, machine learning types, and query federation to external databases) tailored for the complex needs of modern data analysis. We see Spark SQL as an evolution of both SQL-on-Spark and of Spark itself, offering richer APIs and optimizations while keeping the benefits of the Spark programming model.
 
@@ -12064,7 +12064,7 @@ data
 - **创新点**：
   - 用真实多表连接基准系统证伪“估计够准”的假设，成为查询优化研究的公共基准。
 - **局限**：基准数据集与查询集有限；结论针对当时系统。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> all estimators routinely produce large errors
 
@@ -12078,7 +12078,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：BlinkDB allows users to trade-off query accuracy for response time, enabling interactive queries over massive data by running queries on data samples and presenting results annotated with meaningful error bars.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> In this paper, we present BlinkDB, a massively parallel, approximate query engine for running interactive SQL queries on large volumes of data. BlinkDB allows users to trade-off query accuracy for response time, enabling interactive queries over massive data by running queries on data samples and presenting results annotated with meaningful error bars. To achieve this, BlinkDB uses two key ideas: (1) an adaptive optimization framework that builds and maintains a set of multi-dimensional stratified samples from original data over time, and (2) a dynamic sample selection strategy that selects an appropriately sized sample based on a query's accuracy or response time requirements. We evaluate BlinkDB against the well-known TPC-H benchmarks and a real-world analytic workload derived from Conviva Inc., a company that manages video distribution over the Internet. Our experiments on a 100 node cluster show that BlinkDB can answer queries on up to 17 TBs of data in less than 2 seconds (over 200 x faster than Hive), within an error of 2-10%.
 
@@ -12092,7 +12092,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Silo was designed from the ground up to use system memory and caches efficiently.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Silo is a new in-memory database that achieves excellent performance and scalability on modern multicore machines. Silo was designed from the ground up to use system memory and caches efficiently. For instance, it avoids all centralized contention points, including that of centralized transaction ID assignment. Silo's key contribution is a commit protocol based on optimistic concurrency control that provides serializability while avoiding all shared-memory writes for records that were only read. Though this might seem to complicate the enforcement of a serial order, correct logging and recovery is provided by linking periodically-updated epochs with the commit protocol. Silo provides the same guarantees as any serializable database without unnecessary scalability bottlenecks or much additional latency. Silo achieves almost 700,000 transactions per second on a standard TPC-C workload mix on a 32-core machine, as well as near-linear scalability. Considered per core, this is several times higher than previously reported results.
 
@@ -12106,7 +12106,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：To run applications at massive scale requires one to operate datastores that can scale to operate seamlessly across thousands of servers and can deal with various failure modes such as server failures, datacenter failures and network partit
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> Reliability and scalability of an application is dependent on how its application state is managed. To run applications at massive scale requires one to operate datastores that can scale to operate seamlessly across thousands of servers and can deal with various failure modes such as server failures, datacenter failures and network partitions. The goal of Amazon DynamoDB is to eliminate this complexity and operational overhead for our customers by offering a seamlessly scalable database service. In this talk, I will talk about how developers can build applications on DynamoDB without having to deal with the complexity of operating a large scale database.
 
@@ -12121,7 +12121,7 @@ data
 - **创新点**：
   - 以列式布局+复合分区+数据结构工程，把“每次点击处理万亿单元”变成可交互。
 - **局限**：2012 年系统；现代向量化引擎已普及。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> combines the advantages of columnar data layout with other known techniques
 
@@ -12136,7 +12136,7 @@ data
 - **创新点**：
   - 用多维对照表把 SQL/NoSQL 的取舍显性化，成为分布式存储选型的经典参考。
 - **局限**：2011 年综述；NewSQL/云原生已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> These systems typically sacrifice some of these dimensions
 
@@ -12150,7 +12150,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：These newer systems address "cloud OLTP" applications, though they typically do not support ACID transactions.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> While the use of MapReduce systems (such as Hadoop) for large scale data analysis has been widely recognized and studied, we have recently seen an explosion in the number of systems developed for cloud data serving. These newer systems address "cloud OLTP" applications, though they typically do not support ACID transactions. Examples of systems proposed for cloud serving use include BigTable, PNUTS, Cassandra, HBase, Azure, CouchDB, SimpleDB, Voldemort, and many others. Further, they are being applied to a diverse range of applications that differ considerably from traditional (e.g., TPC-C like) serving workloads. The number of emerging cloud serving systems and the wide range of proposed applications, coupled with a lack of apples-to-apples performance comparisons, makes it difficult to understand the tradeoffs between systems and the workloads for which they are suited. We present the "Yahoo! Cloud Serving Benchmark" (YCSB) framework, with the goal of facilitating performance comparisons of the new generation of cloud data serving systems. We define a core set of benchmarks and report results for four widely used systems: Cassandra, HBase, Yahoo!'s PNUTS, and a simple sharded MySQL implementation. We also hope to foster the development of additional cloud benchmark suites that represent other classes of applications by making our benchmark tool available via open source. In this regard, a key feature of the YCSB framework/tool is that it is extensible--it supports easy definition of new workloads, in addition to making it easy to benchmark new systems.
 
@@ -12164,7 +12164,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Hadoop is a popular open-source map-reduce implementation which is being used in companies like Yahoo, Facebook etc.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The size of data sets being collected and analyzed in the industry for business intelligence is growing rapidly, making traditional warehousing solutions prohibitively expensive. Hadoop is a popular open-source map-reduce implementation which is being used in companies like Yahoo, Facebook etc. to store and process extremely large data sets on commodity hardware. However, the map-reduce programming model is very low level and requires developers to write custom programs which are hard to maintain and reuse. In this paper, we present Hive, an open-source data warehousing solution built on top of Hadoop. Hive supports queries expressed in a SQL-like declarative language - HiveQL, which are compiled into map-reduce jobs that are executed using Hadoop. In addition, HiveQL enables users to plug in custom map-reduce scripts into queries. The language includes a type system with support for tables containing primitive types, collections like arrays and maps, and nested compositions of the same. The underlying IO libraries can be extended to query data in custom formats. Hive also includes a system catalog - Metastore - that contains schemas and statistics, which are useful in data exploration, query optimization and query compilation. In Facebook, the Hive warehouse contains tens of thousands of tables and stores over 700TB of data and is being used extensively for both reporting and ad-hoc analyses by more than 200 users per month.
 
@@ -12179,7 +12179,7 @@ data
 - **创新点**：
   - 用类 SQL 抽象封装 MapReduce，使数仓分析可在商品集群上运行。
 - **局限**：2009 年系统；已被 Spark/Trino 等取代。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_system
 - **原文依据**：> the map-reduce programming model is very low level
 
@@ -12193,7 +12193,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：These database systems have been shown to perform more than an order of magnitude better than traditional row-oriented database systems ("row-stores") on analytical workloads such as those found in data warehouses, decision support, and bus
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> There has been a significant amount of excitement and recent work on column-oriented database systems ("column-stores"). These database systems have been shown to perform more than an order of magnitude better than traditional row-oriented database systems ("row-stores") on analytical workloads such as those found in data warehouses, decision support, and business intelligence applications. The elevator pitch behind this performance difference is straightforward: column-stores are more I/O efficient for read-only queries since they only have to read from disk (or from memory) those attributes accessed by a query. This simplistic view leads to the assumption that one can obtain the performance benefits of a column-store using a row-store: either by vertically partitioning the schema, or by indexing every column so that columns can be accessed independently. In this paper, we demonstrate that this assumption is false. We compare the performance of a commercial row-store under a variety of different configurations with a column-store and show that the row-store performance is significantly slower on a recently proposed data warehouse benchmark. We then analyze the performance difference and show that there are some important differences between the two systems at the query executor level (in addition to the obvious differences at the storage layer level). Using the column-store, we then tease apart these differences, demonstrating the impact on performance of a variety of column-oriented query execution techniques, including vectorized query processing, compression, and a new join algorithm we introduce in this paper. We conclude that while it is not impossible for a row-store to achieve some of the performance advantages of a column-store, changes must be made to both the storage layer and the query executor to fully obtain the benefits of a column-oriented approach.
 
@@ -12208,7 +12208,7 @@ data
 - **创新点**：
   - 把 DBMS 的系统设计经验整理成架构教材，填补“算法之外”的空白。
 - **局限**：2007 年综述；云原生架构未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey；classic_text
 - **原文依据**：> presents an architectural discussion of DBMS design principles
 
@@ -12222,7 +12222,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Regulatory elements are represented by positional matrices, consensus sequences and individual sites on particular promoter sequences.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> PlantCARE is a database of plant cis-acting regulatory elements, enhancers and repressors. Regulatory elements are represented by positional matrices, consensus sequences and individual sites on particular promoter sequences. Links to the EMBL, TRANSFAC and MEDLINE databases are provided when available. Data about the transcription sites are extracted mainly from the literature, supplemented with an increasing number of in silico predicted data. Apart from a general description for specific transcription factor sites, levels of confidence for the experimental evidence, functional information and the position on the promoter are given as well. New features have been implemented to search for plant cis-acting regulatory elements in a query sequence. Furthermore, links are now provided to a new clustering and motif search method to investigate clusters of co-expressed genes. New regulatory elements can be sent automatically and will be added to the database after curation. The PlantCARE relational database is available via the World Wide Web at http://sphinx.rug.ac.be:8080/PlantCARE/.
 
@@ -12237,7 +12237,7 @@ data
 - **创新点**：
   - 把查询计划从静态决定改为运行时自适应重排，开启自适应查询处理方向。
 - **局限**：2000 年方法；现代自适应查询处理已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2000
 - **原文依据**：> continuously reorders operators in a query plan as it runs
 
@@ -12252,7 +12252,7 @@ data
 - **创新点**：
   - 系统化数据仓库与 OLAP 的技术版图，成为该领域入门基准。
 - **局限**：1997 年综述；现代湖仓架构未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1997；survey
 - **原文依据**：> provides an overview of data warehousing and OLAP technologies
 
@@ -12267,7 +12267,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> High-performance transaction system applications typically insert rows in a History table to provide an activity trace; at the same time the transaction system generates log records for purposes of system recovery. Both
 
@@ -12281,7 +12281,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：Each transaction consists of items purchased by a customer in a visit.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> We are given a large database of customer transactions. Each transaction consists of items purchased by a customer in a visit. We present an efficient algorithm that generates all significant association rules between items in the database. The algorithm incorporates buffer management and novel estimation and pruning techniques. We also present results of applying this algorithm to sales data obtained from a large retailing company, which shows the effectiveness of the algorithm.
 
@@ -12295,7 +12295,7 @@ data
 - **创新点**：
   - 摘要中的方法/贡献线索：In particular, one of its tools, the optimizer generator, is discussed.
 - **局限**：仅依据本地摘要证据；摘要未提供的实现细节、完整实验设置、复现条件和全文论证均不作推断。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：analysis_basis:abstract_only
 - **原文依据**：> The Volcano project, which provides efficient, extensible tools for query and request processing, particularly for object-oriented and scientific database syste
 
@@ -12310,7 +12310,7 @@ data
 - **创新点**：
   - 用 repeating history 的恢复范式统一崩溃恢复，成为数据库恢复的事实标准。
 - **局限**：1992 年经典；现代分布式事务恢复另有机制。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1992
 - **原文依据**：> ARIES is applicable not only to database management systems
 
@@ -12324,7 +12324,7 @@ data
 - **创新点**：
   - 不能从现有 evidence 文本可靠抽取方法创新；本条保留为证据不足记录。
 - **局限**：对应 evidence 是出版商页面元数据而非实质性摘要，无法据此可靠分析问题、方法或结果。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：analysis_basis:abstract_only；abstract_quality:publisher_metadata；insufficient_abstract_evidence
 - **原文依据**：> article Free Access Share on The POSTGRES next generation database management system Authors: Michael Stonebraker Univ. of California, Berkeley Univ. of Califor
 
@@ -12339,7 +12339,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In a high level query and data manipulation language such as SQL, requests are stated non-procedurally, without reference to access paths. This paper describes how System R chooses access paths for both simple (single re
 
@@ -12354,7 +12354,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> System R is a database management system which provides a high level relational data interface. The system provides a high level of data independence by isolating the end user as much as possible from underlying storage
 
@@ -12369,7 +12369,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Organization and maintenance of an index for a dynamic random access file is considered. It is assumed that the index must be kept on some pseudo random access backup store like a disc or a drum. The index organization d
 
@@ -12384,7 +12384,7 @@ data
 - **创新点**：
   - 用关系与数据独立性取代层次/网状模型，奠定现代关系数据库的理论基础。
 - **局限**：1970 年经典；性能与分布式扩展由后续工作解决。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1970；foundational
 - **原文依据**：> Future users of large data banks must be protected from having to know how the data is organized
 
@@ -12401,7 +12401,7 @@ data
 - **创新点**：
   - 把可视化素养评估从解读扩展到编码构建，并给出可组合题型。
 - **局限**：摘要未给信效度与样本规模。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：assessment
 - **原文依据**：> design space of visualization tasks and chart types
 
@@ -12416,7 +12416,7 @@ data
 - **创新点**：
   - 把 VA 与 ML 预测放进同一临床决策界面；属应用集成。
 - **局限**：摘要未给临床评估结果与样本量。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> combines visual analytics (VA) and machine learning (ML)
 
@@ -12431,7 +12431,7 @@ data
 - **创新点**：
   - 以“演示即创作”替代手工编排仪表盘引导，把交互轨迹直接转成可交付的 tour。
 - **局限**：摘要未报告终端用户学习效果或大规模可用性实验；9 人形成性研究不足以证明普适性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> captures a sequence of author-performed interactions to generate guidance materials
 
@@ -12446,7 +12446,7 @@ data
 - **创新点**：
   - 以降低使用摩擦为目标重做嵌入可视化工具链，并支持与外部视图协调。
 - **局限**：摘要未给性能基准与用户研究结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tool_paper
 - **原文依据**：> scalable, interactive visualization tool designed to make interacting with large embeddings as easy as possible
 
@@ -12461,7 +12461,7 @@ data
 - **创新点**：
   - 用自适应多分辨率把函数逼近的查询成本压到可交互范围。
 - **局限**：摘要未给帧率与误差对比。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> functional approximation multi-resolution representation
 
@@ -12476,7 +12476,7 @@ data
 - **创新点**：
   - 用语义层次把长文本与可视化绑定，支持从编码到洞见的逐级探索。
 - **局限**：摘要未给用户研究结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tool_paper
 - **原文依据**：> bimodal data exploration tool
 
@@ -12491,7 +12491,7 @@ data
 - **创新点**：
   - 把共同调节机制嵌入 LAD，弥补学生元认知短板。
 - **局限**：单课程情境；摘要未给效应量。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> students may struggle to effectively employ LAD due to a lack of sufficient metacognitive skills
 
@@ -12506,7 +12506,7 @@ data
 - **创新点**：
   - 教材式介绍与示例，无新方法。
 - **局限**：书章、无实验对比；不宜作为方法证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：book_chapter；tutorial
 - **原文依据**：> the need for effective visualization and analysis becomes increasingly crucial
 
@@ -12521,7 +12521,7 @@ data
 - **创新点**：
   - 把地学 VR 的需求与系统瓶颈对照整理，属于路线图式综述。
 - **局限**：摘要无原型系统指标或用户实验，不能据此判断方案有效性。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：review_position；no_evaluation
 - **原文依据**：> maintaining high refresh rates, handling large heterogeneous datasets
 
@@ -12536,7 +12536,7 @@ data
 - **创新点**：
   - 用数据立方体索引 + 交互前端把 TB 级地球数据变成可浏览对象。
 - **局限**：摘要未给加载延迟与并发指标。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> explore terabyte-scale datasets with minimal latency
 
@@ -12551,7 +12551,7 @@ data
 - **创新点**：
   - 以零编程门槛整合大量绘图功能并保证出版级导出，创新在可用性与集成而非算法。
 - **局限**：摘要无用户研究或与其他工具的量化对比；复杂定制能力未说明。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper: 创新在工程与可用性
 - **原文依据**：> integrated more than a hundred of commonly used data visualization and graphing functions
 
@@ -12566,7 +12566,7 @@ data
 - **创新点**：
   - 把不确定性表示纳入图形语法的组合体系，而非零散函数。
 - **局限**：工具论文；摘要无用户研究。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> ggdist, an extension to the popular ggplot2 grammar of graphics toolkit
 
@@ -12581,7 +12581,7 @@ data
 - **创新点**：
   - 把“可解释预测 + 规范性建议”纳入同一学习仪表盘，并以理论约束避免建议泛化。
 - **局限**：摘要无对照设计细节与效应量；参与度提升可能受新奇效应影响。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> integrates a full spectrum of current analytics technologies
 
@@ -12596,7 +12596,7 @@ data
 - **创新点**：
   - 用 copula + 贝叶斯估计在块级摘要间保留相关性，支持并行可视化。
 - **局限**：摘要未给估计误差与渲染性能。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> correlation modeling of distribution representations of adjacent data blocks using copula functions
 
@@ -12611,7 +12611,7 @@ data
 - **创新点**：
   - 把可视化工具的“野外使用”日志转成可持续监控的 KPI 面板。
 - **局限**：案例研究，摘要无评估指标。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：case_study
 - **原文依据**：> dashboard and analysis pipeline to monitor users of visualization tools
 
@@ -12626,7 +12626,7 @@ data
 - **创新点**：
   - 把云优化点云格式、并行流与持久缓存组合进 WebGPU 渲染管线。
 - **局限**：摘要未给帧率与数据规模基准。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> cloud optimized data formats which are well suited for parallel and efficient data streaming
 
@@ -12641,7 +12641,7 @@ data
 - **创新点**：
   - 把热图从单图函数提升为可组合的布局系统，使多组学注释可在同一图中对齐。
 - **局限**：工具论文，创新在抽象与工程；摘要无性能或用户研究。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> provides the richest toolset for constructing highly customizable heatmaps
 
@@ -12656,7 +12656,7 @@ data
 - **创新点**：
   - 把可视化 DSL 当作语言设计对象做横向分析，而非工具清单。
 - **局限**：综述无统一实验；新 DSL 持续出现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：survey
 - **原文依据**：> little detailed analysis of the characteristics of these languages
 
@@ -12671,7 +12671,7 @@ data
 - **创新点**：
   - 把多维社会脆弱性指标做成可交互的县级风险视图。
 - **局限**：工作坊短文；摘要无用户评估。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：workshop
 - **原文依据**：> Social vulnerability is the susceptibility of a community
 
@@ -12686,7 +12686,7 @@ data
 - **创新点**：
   - 在不改 Vega 规范的前提下，把重计算自动下推到本地服务端进程。
 - **局限**：摘要未给数据规模上限与延迟对比。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> partitions the required computation between the client and an out-of-browser
 
@@ -12701,7 +12701,7 @@ data
 - **创新点**：
   - 用执行轨迹而非断点来可视化调试探索式数据脚本。
 - **局限**：摘要未给用户研究规模。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> a trace-based visual debugging
 
@@ -12716,7 +12716,7 @@ data
 - **创新点**：
   - 把动画过渡抽象成可组合的声明式语法，降低作者负担。
 - **局限**：摘要未给用户研究规模。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> a declarative grammar and recommendation system for animated transitions
 
@@ -12731,7 +12731,7 @@ data
 - **创新点**：
   - 把复杂过渡自动拆成多阶段关键帧，降低动画设计门槛。
 - **局限**：摘要未给用户研究。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> automatically recommend intermediate keyframes for designers to consider
 
@@ -12746,7 +12746,7 @@ data
 - **创新点**：
   - 摘要仅为演示摘要（summary form only），无完整内容。
 - **局限**：非完整论文，摘要明确说完整演示未提供；不宜作为证据。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：summary_only
 - **原文依据**：> Summary form only given
 
@@ -12761,7 +12761,7 @@ data
 - **创新点**：
   - 把架构可视化变成可自动生成的视觉语法。
 - **局限**：工具论文；覆盖的层类型有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> an approach to automate this process by translating
 
@@ -12776,7 +12776,7 @@ data
 - **创新点**：
   - 教学型可视化编程语言；创新在可用性。
 - **局限**：摘要无用户评估；与既有节点式工具的差异未量化。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tool_paper
 - **原文依据**：> This paper describes a visual programming language for data visualization. This language is designed for students
 
@@ -12791,7 +12791,7 @@ data
 - **创新点**：
   - 把 RadViz 扩到三维以减少重叠，并与降维方法对照。
 - **局限**：会议短文；摘要未给量化评估结果。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> three dimensional radial visualization technique
 
@@ -12806,7 +12806,7 @@ data
 - **创新点**：
   - 以声明式配置降低 Web 可视化门槛，成为广泛使用的图表库。
 - **局限**：工具论文；摘要无性能基准。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> ECharts, an open-sourced, web-based, cross-platform framework
 
@@ -12821,7 +12821,7 @@ data
 - **创新点**：
   - 提出“交互语法”，把选择/筛选等交互抽象为可组合的 selection；成为 Vega-Lite 生态核心。
 - **局限**：摘要未给性能与用户研究细节。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：tool_paper
 - **原文依据**：> Vega-Lite, a high-level grammar that enables rapid specification of interactive data visualizations
 
@@ -12836,7 +12836,7 @@ data
 - **创新点**：
   - 用分层语法统一统计图形的构成；奠定 ggplot2 与整个语法驱动可视化体系。
 - **局限**：2010 年经典；交互与大数据扩展由后续工作完成。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2010；foundational
 - **原文依据**：> A grammar of graphics is a tool that enables us to concisely describe the components of a gr
 
@@ -12851,7 +12851,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> The Pascal Visual Object Classes (VOC) challenge is a benchmark in visual object category recognition and detection, providing the vision and machine learning communities with a standard dataset of images and annotation,
 
@@ -12866,7 +12866,7 @@ data
 - **创新点**：
   - 面向原子模拟数据的开源可视化工具；跨领域工具论文。
 - **局限**：摘要极短；无用户研究。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tool_paper
 - **原文依据**：> a new 3D visualization software designed for post-processing atomistic data
 
@@ -12881,7 +12881,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> We are living in a world which faces a rapidly increasing amount of data to be dealt with on a daily basis. In the last decade, the steady improvement of data storage devices and means to create and collect data along th
 
@@ -12895,7 +12895,7 @@ data
 - **创新点**：
   - Python 科学生态的基础绘图库；创新在工程与可用性。
 - **局限**：摘要极短；工具论文。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：tool_paper
 - **原文依据**：> Matplotlib is a 2D graphics package used for Python
 
@@ -12910,7 +12910,7 @@ data
 - **创新点**：
   - 把动画过渡纳入图形理论并给出设计原则，经受控实验证明有效。
 - **局限**：2007 年工作；现代交互式工具已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2007
 - **原文依据**：> we investigate the effectiveness of animated transitions between common statistical data graphics
 
@@ -12925,7 +12925,7 @@ data
 - **创新点**：
   - 把自动展示做成产品级默认行为，并强调不打断分析流。
 - **局限**：摘要未给用户研究结果。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：production_system
 - **原文依据**：> incorporate automatic presentation into a commercial visual analysis system called Tableau
 
@@ -12940,7 +12940,7 @@ data
 - **创新点**：
   - 把突现检测与共被引网络结合成可解释的领域可视化方法（CiteSpace 系列基础）。
 - **局限**：2005 年方法，后续文献计量工具已大量演进；摘要未给验证基准。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2005
 - **原文依据**：> burst-detection algorithm is adapted to identify emergent research-front concepts
 
@@ -12955,7 +12955,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Dynamic queries are a novel approach to information seeking that may enable users to cope with information overload. They allow users to see an overview of the database, rapidly (100 msec updates) explore and convenientl
 
@@ -12970,7 +12970,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> A useful starting point for designing advanced graphical user interfaces is the Visual Information-Seeking Mantra: Overview first, zoom and filter, then details-on-demand. But this is only a starting point in trying to u
 
@@ -12985,7 +12985,7 @@ data
 - **创新点**：
   - 把多维数据库的查询与可视化集成，成为 Tableau 的前身。
 - **局限**：2002 年系统；现代 BI 工具已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2002；production_system
 - **原文依据**：> we present Polaris, an interface for exploring large multidimensional databases
 
@@ -13000,7 +13000,7 @@ data
 - **创新点**：
   - Cleveland & McGill 图形感知理论，奠定可视化有效性实验研究的基础。
 - **局限**：1984 年经典；后续研究扩展了任务集。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_1984；foundational
 - **原文依据**：> graphical perception-the visual decoding of information encoded on graphs
 
@@ -13017,7 +13017,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Quantitative evaluation of tissue images is crucial for computational pathology (CPath) tasks, requiring the objective characterization of histopathological entities from whole-slide images (WSIs). The high resolution of
 
@@ -13032,7 +13032,7 @@ data
 - **创新点**：
   - 把心理测量质量报告从惯例批评推进为可操作的最佳实践清单，并强调抽样误差。
 - **局限**：方法学建议类论文，无新算法；采纳效果取决于期刊与审稿执行。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：methodology: 非算法创新
 - **原文依据**：> these results are usually inadequate and sometimes inappropriate
 
@@ -13047,7 +13047,7 @@ data
 - **创新点**：
   - 较早给出通用 LLM 在标准化医学考试上的通过线附近表现，为 AI 辅助医学教育提供经验基线。
 - **局限**：摘要未给题量、提示词、版本与评分细节；“解释一致性”为作者判断，非独立盲评。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_snapshot: 模型版本与提示设置会改变结论
 - **原文依据**：> performed at or near the passing threshold for all three exams
 
@@ -13062,7 +13062,7 @@ data
 - **创新点**：
   - 把地球特定三维先验与分层时间聚合结合，使 AI 预报在中期精度上首次超过业务 NWP，同时快多个数量级。
 - **局限**：摘要未给极端天气、集合预报与业务化成本细节；训练数据与算力门槛高。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> three-dimensional deep networks equipped with Earth-specific priors
 
@@ -13077,7 +13077,7 @@ data
 - **创新点**：
   - 从“预测谁不及格”转为“预测后立即干预”，把模型输出接进教学流程。
 - **局限**：准实验非随机；摘要未给效应量与干预依从性，难以排除教师投入差异。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：quasi_experiment
 - **原文依据**：> integrated an AI performance prediction model with learning analytics approaches
 
@@ -13092,7 +13092,7 @@ data
 - **创新点**：
   - 把基础模型范式引入视网膜影像，以自监督预训练换标注效率与跨任务迁移。
 - **局限**：摘要未给外部验证队列、族群偏倚与临床部署成本；全身病预测的因果解释有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> trained on 1.6 million unlabelled retinal images
 
@@ -13107,7 +13107,7 @@ data
 - **创新点**：
   - 以图神经网络直接从历史再分析数据学习全球中期预报，在多数验证目标上超过业务 NWP 且快数个量级。
 - **局限**：摘要未给极端事件误报率、集合化与业务化成本；与 Pangu-Weather 的对比需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> significantly outperforms the most accurate operational deterministic systems on 90% of 1380 verification targets
 
@@ -13122,7 +13122,7 @@ data
 - **创新点**：
   - 把多模态医学影像压到统一小尺寸并配齐任务类型，使 CPU 级实验也能做大范围对照。
 - **局限**：小尺寸牺牲诊断细节，结论不能外推到高分辨率临床任务。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> 12 datasets for 2D and 6 datasets for 3D
 
@@ -13137,7 +13137,7 @@ data
 - **创新点**：
   - 把真实 EHR 结构化并公开，使临床研究可复现；创新在数据基础设施而非模型。
 - **局限**：单中心数据，族群与机构偏倚；去标识化后仍有残余隐私风险需遵守使用协议。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：dataset_paper
 - **原文依据**：> publicly available database sourced from the electronic health record
 
@@ -13152,7 +13152,7 @@ data
 - **创新点**：
   - 以规模化图网络把材料筛选效率提升一个数量级，并把候选空间扩展到百万级。
 - **局限**：计算预测需实验验证；凸包稳定性不等于可合成性。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> discovery of 2.2 million structures below the current convex hull
 
@@ -13167,7 +13167,7 @@ data
 - **创新点**：
   - 用跨机构数据与大规模参赛评测建立肝肿瘤分割的公共基准。
 - **局限**：基准结论随新模型演进；数据标注差异需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> Seventy-five submitted liver and liver tumor segmentation algorithms
 
@@ -13182,7 +13182,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 应用大数据分析技术收集、归纳和分析医疗大数据，能够精准挖掘和探寻其中隐含的信息，为医学研究、临床实践等提供巨大推动作用。当前，医疗大数据分析技术主要包括人工智能、数据库、编程语言等，已被应用于医学影像、疾病风险预测、疾病控制、健康管理、跟踪随访、药物和疗法研发等多个领域。本文主要对医疗大数据分析技术及其应用进行综述，以期推动相关领域研究发展。
 
@@ -13197,7 +13197,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 医疗信息化的浪潮进一步丰富了生物医学数据的维度和规模,然而出于数据流动合规性、隐私安全和维护自身权益的考虑,这些数据往往局限在单一机构里。数据之间无法形成互联互通,就无法释放真正的价值。正是受到这些因素的驱动,被认为是技术层面最优解的隐私保护计算快速从幕后走向台前,进入了快速发展的阶段。分别从技术和实际应用两个角度对隐私保护计算在医疗场景中的应用进行分析和研究。
 
@@ -13212,7 +13212,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> 隐私计算技术在不获知其他参与方原始数据的情况下处理数据,保障数据在流通与融合过程中的“可用不可见”,成为数据安全合规流通的一种“技术解”,已被应用于数据密集型行业。通过隐私计算在金融、医疗、政务及新型场景中的典型应用,梳理相应应用范式,并提出问题与展望。
 
@@ -13227,7 +13227,7 @@ data
 - **创新点**：
   - 把局部解释方法用于地理空间效应提取，并与传统空间计量模型对照。
 - **局限**：结论依赖模拟设定；真实地理过程的非线性可能超出 SHAP 假设。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> use SHAP to interpret XGBoost
 
@@ -13242,7 +13242,7 @@ data
 - **创新点**：
   - 把长时序 Landsat 与 GEE 上的 RF 流程组合，并量化预处理选择对 LULC 制图的影响。
 - **局限**：方法为成熟组合；摘要未给总体精度与空间尺度误差。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：application_pipeline
 - **原文依据**：> applied the Random Forest (RF) classifier
 
@@ -13257,7 +13257,7 @@ data
 - **创新点**：
   - 把全球 LULC 从年度批处理改为与卫星过境并行的近实时产品。
 - **局限**：摘要未给总体精度与类别不平衡处理；云覆盖与季节影响需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：dataset_paper
 - **原文依据**：> globally consistent, high resolution, near real-time (NRT) land use land cover (LULC) classification
 
@@ -13272,7 +13272,7 @@ data
 - **创新点**：
   - 把全球陆面再分析做到长期一致且持续更新，成为陆面监测的基础数据设施。
 - **局限**：再分析存在模型误差；摘要未给各变量验证误差。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：dataset_paper
 - **原文依据**：> describes the evolution of the water and energy cycles over land
 
@@ -13287,7 +13287,7 @@ data
 - **创新点**：
   - 把符号知识与神经表示放进统一框架的立场/综述，非新算法。
 - **局限**：中文综述，摘要无实验；框架落地程度未量化。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：position_paper
 - **原文依据**：> 多重知识表达是一种更为先进的人工智能表征框架
 
@@ -13302,7 +13302,7 @@ data
 - **创新点**：
   - 把夜间灯光遥感的城市应用按三条主线组织，并指出验证不足。
 - **局限**：中文综述，无新实验；数据源覆盖有限。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：survey
 - **原文依据**：> 夜间灯光遥感是能够探测夜间微光的光学遥感技术
 
@@ -13317,7 +13317,7 @@ data
 - **创新点**：
   - 用水文气象数据补偿水质观测稀疏，实现大陆尺度 DO 预测。
 - **局限**：摘要未给误差指标与极端事件表现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> a Long Short-Term Memory (LSTM) model learn about river DO dynamics
 
@@ -13332,7 +13332,7 @@ data
 - **创新点**：
   - 用开放基准把电价预测的评测从“各自数据集”拉到可比较轨道。
 - **局限**：基准覆盖市场有限；新模型需持续纳入。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：benchmark_contribution
 - **原文依据**：> The proposed new methods are rarely benchmarked against well established and well performing simpler models
 
@@ -13347,7 +13347,7 @@ data
 - **创新点**：
   - 按细胞自适应加权不同模态，而不是全局固定权重。
 - **局限**：方法偏向所测模态组合；计算成本需看正文。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> weighted-nearest neighbor
 
@@ -13362,7 +13362,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> In this paper, a novel population-based, nature-inspired optimization paradigm is proposed, which is called Harris Hawks Optimizer (HHO). The main inspiration of HHO is the cooperative behavior and chasing style of Harri
 
@@ -13377,7 +13377,7 @@ data
 - **创新点**：
   - 用共享输入的联合架构同时学习因子分解式低阶交互与深层高阶交互，减少人工交叉特征。
 - **局限**：摘要未给出数据集规模、具体 CTR 增益或线上部署约束；商业数据结果的可复现性有限。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> The proposed model, DeepFM, combines the power of factorization machines
 
@@ -13392,7 +13392,7 @@ data
 - **创新点**：
   - 机械工程综述；与数据科学方法无直接关联。
 - **局限**：方向错配：磁流变阻尼器归入行业应用（数据科学库）。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：direction_mismatch: 机械工程器件归入行业应用；off_topic
 - **原文依据**：> MR damper is an advanced application of a semi-active device
 
@@ -13407,7 +13407,7 @@ data
 - **创新点**：
   - 把记忆与泛化作为两个互补路径联合训练，并在真实商业推荐系统中评估。
 - **局限**：摘要未给出实验设计、对照数值和分群稳定性；商业线上结果不等于在其他推荐场景可直接复现。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：无
 - **原文依据**：> to combine the benefits of memorization and generalization for recommender systems
 
@@ -13422,7 +13422,7 @@ data
 - **创新点**：
   - 把预报与常年值并入网格插值，延长可用预报时效。
 - **局限**：区域性数据产品；方法为统计融合，非新学习算法。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：dataset_paper
 - **原文依据**：> RMSE values for these elements in the past were 0.66
 
@@ -13437,7 +13437,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> It is already true that Big Data has drawn huge attention from researchers in information sciences, policy and decision makers in governments and enterprises. As the speed of information growth exceeds Moore’s Law at the
 
@@ -13452,7 +13452,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Recommender systems have developed in parallel with the web. They were initially based on demographic, content-based and collaborative filtering. Currently, these systems are incorporating social information. In the futu
 
@@ -13467,7 +13467,7 @@ data
 - **创新点**：
   - 把方法偏差的证据与补救措施系统化，成为后续问卷/量表研究的引用基准。
 - **局限**：2012 年综述，未覆盖后续测量实践；结论依赖纳入研究。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2012；survey
 - **原文依据**：> evaluate the procedural and statistical remedies that have been used to control method biases
 
@@ -13482,7 +13482,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> Seasonal influenza epidemics are a major public health concern, causing tens of millions of respiratory illnesses and 250,000 to 500,000 deaths worldwide each year. In addition to seasonal influenza, a new strain of infl
 
@@ -13497,7 +13497,7 @@ data
 - **创新点**：
   - 把矩阵分解确立为推荐系统的主流建模范式，并展示扩展信息的接入方式。
 - **局限**：2009 年经典；深度学习推荐已演进。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2009
 - **原文依据**：> matrix factorization models are superior to classic nearest neighbor techniques
 
@@ -13512,7 +13512,7 @@ data
 - **创新点**：
   - 把群体推荐形式化为可比较的语义问题，奠定后续聚合策略研究基础。
 - **局限**：2009 年经典，后续深度模型未覆盖；摘要无大规模在线评估。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2009
 - **原文依据**：> propose a formal semantics that accounts for
 
@@ -13527,7 +13527,7 @@ data
 - **创新点**：
   - 摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：中（摘要有方法，缺评估细节）
+- **摘要信息充分度**：中（摘要有方法，缺评估细节）
 - **质量标记**：无
 - **原文依据**：> It is clear that the learning speed of feedforward neural networks is in general far slower than required and it has been a major bottleneck in their applications for past decades. Two key reasons behind may be: (1) the
 
@@ -13542,7 +13542,7 @@ data
 - **创新点**：
   - 把推荐系统三分类与扩展路线系统化，成为早期标准综述。
 - **局限**：2005 年综述；深度学习推荐未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2005；survey
 - **原文依据**：> content-based, collaborative, and hybrid recommendation approaches
 
@@ -13557,7 +13557,7 @@ data
 - **创新点**：
   - 用等价类分析揭示推荐评测指标的冗余与不可比，成为评测设计的基准文献。
 - **局限**：2004 年经典，深度学习推荐与排序指标未覆盖。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2004
 - **原文依据**：> we review the key decisions in evaluating collaborative filtering recommender systems
 
@@ -13572,7 +13572,7 @@ data
 - **创新点**：
   - 用 item-to-item 相似度把推荐计算离线化，兼顾规模与实时性。
 - **局限**：2003 年工业实践；冷启动与多样性未在摘要讨论。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：classic_2003
 - **原文依据**：> item-to-item collaborative filtering
 
@@ -13587,7 +13587,7 @@ data
 - **创新点**：
   - 摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。
 - **局限**：摘要未完整报告数据构成、实现细节、对照选择与跨场景外部有效性；这些边界需要结合正文和复现实验进一步判断。
-- **证据强度**：低（介绍性/综述性，无具体设计）
+- **摘要信息充分度**：低（介绍性/综述性，无具体设计）
 - **质量标记**：survey: 创新在证据归纳
 - **原文依据**：> Recommender systems represent user preferences for the purpose of suggesting items to purchase or examine. They have become fundamental applications in electronic commerce and information access, providing suggestions th
 
@@ -13602,7 +13602,7 @@ data
 - **创新点**：
   - 把动态面板 GMM 的设定检验系统化（Arellano-Bond 体系基础）。
 - **局限**：方向错配：计量经济学方法归入行业应用；结论依赖矩条件假设。
-- **证据强度**：高（摘要含方法/数据/指标）
+- **摘要信息充分度**：高（摘要含方法/数据/指标）
 - **质量标记**：direction_mismatch: 计量经济学归入行业应用；methodology
 - **原文依据**：> specification tests that are applicable after estimating a dynamic model from panel data
 

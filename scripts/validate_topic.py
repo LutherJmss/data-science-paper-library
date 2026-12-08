@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate main library, standalone topics, and cross-corpus identities."""
-import json, re, sys
+import csv, json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -9,7 +9,9 @@ if str(SCRIPT_DIR) not in sys.path:
 from build_offline_bundle import SOURCES as OFFLINE_SOURCES
 from build_pages import PAGES as SITE_PAGES, render_all as render_site
 from build_analysis_doc import render as render_analysis
-from paper_analysis import validate as validate_analyses
+from build_innovation_insights import validate_brief_template_references
+from csv_export import CSV_COLUMNS, csv_row, load_direction_corrections
+from paper_analysis import is_template_record, validate as validate_analyses
 
 def norm_doi(v): return (v or "").strip().lower().replace("https://doi.org/", "") or None
 
@@ -59,6 +61,18 @@ def main():
         if d:
             if d in doi_main and doi_main[d] != p["id"]: raise AssertionError(f"duplicate main DOI: {d}")
             doi_main[d] = p["id"]
+    corrections = load_direction_corrections(ROOT)
+    csv_path = ROOT / "data" / "papers.csv"
+    assert csv_path.is_file(), "missing data/papers.csv"
+    with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == list(CSV_COLUMNS), "papers.csv schema differs from shared export schema"
+        csv_by_id = {row["id"]: row for row in reader}
+    assert len(csv_by_id) == len(papers), "papers.csv contains duplicate paper IDs"
+    assert set(csv_by_id) == main_ids, "papers.csv records differ from main corpus"
+    for paper in papers:
+        expected_row = dict(zip(CSV_COLUMNS, csv_row(paper, corrections)))
+        assert csv_by_id[paper["id"]] == expected_row, f"papers.csv export differs for {paper['id']}"
     for topic_name, data, prefix, overlap_key, only_key in [
         ("math", math, "MM-", "mainLibraryOverlap", "mathOnlyCount"),
         ("cybersecurity", cyber, "NS-", "mainLibraryOverlap", "securityOnlyCount"),
@@ -126,7 +140,7 @@ def main():
         assert 'src="data/offline-data.js?v=' in html and 'src="js/app.js?v=' in html, f"{name} missing scripts"
         assert html.index('src="data/offline-data.js?v=') < html.index('src="js/app.js?v='), f"{name} script order"
         for href in re.findall(r'<a[^>]*href="([^"]+)"', html):
-            if href.startswith(("http", "mailto:", "data:")):
+            if href.startswith(("http", "mailto:", "data:", "#main-content")):
                 continue
             assert not href.startswith("#"), f"{name} still uses a same-page anchor: {href}"
             target = href.split("#")[0].split("?")[0]
@@ -137,6 +151,9 @@ def main():
     # Per-paper analyses must point at real papers and quote the stored abstract
     # verbatim; otherwise the rendered document could describe something unread.
     analysis_doc = json.loads((ROOT / "data/paper-analyses.json").read_text(encoding="utf-8"))
+    brief_issues = validate_brief_template_references(
+        (ROOT / "INNOVATION_BRIEF.md").read_text(encoding="utf-8"), analysis_doc["analyses"])
+    assert not brief_issues, "innovation brief cites template analysis: " + "; ".join(brief_issues)
     assert len(bundle["paper_analyses"]["analyses"]) == len(analysis_doc["analyses"]), "offline bundle analysis count differs"
     # Direction labels are intentionally not rewritten (that would move per-direction
     # totals and the coverage gate). Instead every flagged mismatch must carry a note

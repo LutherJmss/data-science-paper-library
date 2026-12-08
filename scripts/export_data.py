@@ -1,17 +1,23 @@
 """Export CSV and BibTeX from authoritative data/papers.json."""
-import csv, json, re
+import csv, json, sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from csv_export import CSV_COLUMNS, csv_row, load_direction_corrections
+
+root = ROOT
 data = json.loads((root / "data" / "papers.json").read_text(encoding="utf-8"))
 papers = data["papers"]
+corrections = load_direction_corrections(root)
 
-cols = ["id", "title", "authors", "year", "venue", "language", "direction", "type", "genre", "doi", "url", "preprint_url", "pdf", "abstract_basis", "note_zh", "featured", "cites", "verified_via"]
 with (root / "data" / "papers.csv").open("w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
-    w.writerow(cols)
+    w.writerow(CSV_COLUMNS)
     for p in papers:
-        w.writerow([p["id"], p["title"], "; ".join(p["authors"]), p["year"], p["venue"], p["language"], p["direction"], p["type"], p["genre"], p.get("doi") or "", p.get("url") or "", p.get("preprint_url") or "", p.get("pdf") or "", p["abstract_basis"], p["note_zh"], "1" if p["featured"] else "0", p.get("cites") or "", p["verified_via"]])
+        w.writerow(csv_row(p, corrections))
 
 def esc(s):
     return str(s).replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_")

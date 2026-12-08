@@ -19,18 +19,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from paper_analysis import is_template_record
+
 ROOT = SCRIPT_DIR.parent
 ANALYSES = ROOT / "data" / "paper-analyses.json"
 PAPERS = ROOT / "data" / "papers.json"
 CORRECTIONS = ROOT / "data" / "direction-corrections.json"
 TARGET = ROOT / ".research" / "coverage_target.json"
+BRIEF = ROOT / "INNOVATION_BRIEF.md"
 OUT_MD = ROOT / "INNOVATION_INSIGHTS.md"
 OUT_JSON = ROOT / "data" / "innovation-insights.json"
 
-TEMPLATES = {
-    "摘要提出或评估面向该问题的模型、算法或系统，并报告其摘要中所述的实验/应用结果。",
-    "摘要以综述、分类或框架方式组织该主题，主要贡献是证据归纳与研究议程。",
-}
+PAPER_ID_RE = re.compile(r"\b(?:ML|DM|DE|DC|SP|DB|VA|AP|MM|NS)-\d{3}\b")
 
 PATTERNS = [
     ("成本与效率重构", ["成本", "效率", "加速", "开销", "延迟", "吞吐", "内存", "计算量", "轻量", "实时"]),
@@ -62,8 +64,14 @@ def load():
     return doc, {p["id"]: p for p in papers}, order, corrections
 
 
-def is_template(record):
-    return (record.get("innovation") or [""])[0] in TEMPLATES
+def validate_brief_template_references(brief_text, analyses):
+    by_id = {record.get("paper_id"): record for record in analyses}
+    issues = []
+    for paper_id in sorted(set(PAPER_ID_RE.findall(brief_text))):
+        record = by_id.get(paper_id)
+        if record and is_template_record(record):
+            issues.append(f"{paper_id}: template analysis cannot support an innovation brief claim")
+    return issues
 
 
 def effective_direction(record, corrections):
@@ -87,8 +95,12 @@ def year_of(record):
 def main():
     doc, papers, order, corrections = load()
     all_records = doc["analyses"]
-    records = [r for r in all_records if not is_template(r)]
-    excluded = [r for r in all_records if is_template(r)]
+    brief_issues = validate_brief_template_references(BRIEF.read_text(encoding="utf-8"), all_records)
+    if brief_issues:
+        print("FAIL innovation brief evidence gate: " + "; ".join(brief_issues))
+        return 1
+    records = [r for r in all_records if not is_template_record(r)]
+    excluded = [r for r in all_records if is_template_record(r)]
 
     by_strength = Counter(r.get("evidence_strength") for r in records)
     by_direction = Counter(effective_direction(r, corrections) for r in records)
@@ -154,8 +166,9 @@ def main():
         "caveats": [
             "模板分析（162 条）已从所有创新统计中剔除，仅在 quality_gate 中报告。",
             "31 条错配论文按有效领域归组；库内 direction 计数与 8/8 门禁未改动。",
+            "摘要局限中的关键词命中仅用于定位待读样本，不是研究缺口计数。",
             "所有结论仅来自摘要级证据与已记录局限，不代表全文或独立复现。",
-            "证据强度 high/medium/low 是摘要素材可支持程度的标记，不是论文质量评分。",
+            "摘要信息充分度 high/medium/low 是摘要素材可支持程度的标记，不是论文质量评分。",
         ],
     }
     OUT_JSON.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -197,26 +210,28 @@ def main():
         modes = "、".join(f"{n}（{c}）" for n, c in direction_patterns[d].most_common(3))
         add(f"| {d} | {count} | {modes} |")
     add("")
-    add("## 三、高证据强度创新样本（最近 40 条，已剔除模板）")
+    add("## 三、摘要信息充分度高的非模板分析样本（最近 40 条）")
     add("")
     for item in summary["high_strength_examples"]:
         add(f"- `{item['paper_id']}`（{item['direction']}，{item['year']}）：{item['innovation']}")
     add("")
-    add("## 四、未解问题 → 可创新机会")
+    add("## 四、摘要局限关键词命中（不是研究缺口计数）")
     add("")
-    add("| 机会类型 | 出现次数 | 典型缺口 |")
+    add("以下计数来自局限字段的关键词匹配，只用于定位待核查样本；同一条记录可能同时命中多个类别，不能解释为已确认的领域缺口。")
+    add("")
+    add("| 摘要局限类别 | 命中条数 | 摘要层观察 |")
     add("| --- | ---: | --- |")
     opportunity = {
-        "评测覆盖不足": "单数据集/单基准结论，跨数据集与跨任务复现不足。",
-        "缺量化结果": "摘要未给出关键指标或对照数值，难以判断真实增益。",
-        "泛化与外部有效性": "跨场景、跨分布迁移与鲁棒性证据不足。",
-        "成本与部署约束": "训练/推理/部署成本与延迟约束讨论不足。",
-        "数据与标注依赖": "高质量标注与数据规模依赖强，低资源场景未验证。",
+        "评测覆盖不足": "摘要局限提到数据集/基准/评测等词；须核查全文是否为明确限制。",
+        "缺量化结果": "摘要未提及关键指标或对照数值；不代表全文未报告。",
+        "泛化与外部有效性": "摘要局限提到泛化、迁移或鲁棒性；待全文与相关工作核查。",
+        "成本与部署约束": "摘要局限提到成本、开销或部署；待核实其是否仍未解决。",
+        "数据与标注依赖": "摘要局限提到标注、数据质量或规模；待核实其适用范围。",
     }
     for name, count in limitation_counts.most_common():
         add(f"| {name} | {count} | {opportunity.get(name, '')} |")
     add("")
-    add("### 机会点展开")
+    add("### 摘要局限文本样本（需核查，非确认缺口）")
     add("")
     for name, count in limitation_counts.most_common():
         add(f"**{name}（{count}）**")

@@ -1,8 +1,7 @@
-"""Integrity checks for the per-paper deep analysis.
+"""Integrity checks for the per-paper analysis.
 
-The point of these tests is not formatting: they make a fabricated summary fail.
-Every record must quote its stored abstract verbatim, and the rendered document
-must match the records.
+The tests verify corpus consistency and quote provenance. They do not claim that
+an exact quote semantically validates every analysis field.
 """
 import copy
 import json

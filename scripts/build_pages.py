@@ -13,12 +13,14 @@ Usage:
 import hashlib
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from coverage_metrics import analyze_coverage
+from paper_analysis import is_template_record
 
 ROOT = SCRIPT_DIR.parent
 SITE = ROOT / "site"
@@ -63,7 +65,7 @@ PAGES = [
 ]
 
 # Bump when page content changes; kept constant so rebuilds are deterministic.
-SITE_UPDATED = "2026-12-07"
+SITE_UPDATED = "2026-12-08"
 
 NAV_CLASSES = {"math-modeling.html": "nav-math-modeling", "cybersecurity.html": "nav-cybersecurity"}
 
@@ -84,6 +86,12 @@ def load_tokens():
             f"          <tr><td>{direction}</td><td>{d['total']}</td><td>{d['recent']}</td>"
             f"<td>≥ {d['threshold']}</td><td>{status}</td></tr>"
         )
+    analysis_records = json.loads((ROOT / "data/paper-analyses.json").read_text(encoding="utf-8"))["analyses"]
+    usable_analyses = [record for record in analysis_records if not is_template_record(record)]
+    all_strength = Counter(record["evidence_strength"] for record in analysis_records)
+    usable_strength = Counter(record["evidence_strength"] for record in usable_analyses)
+    strength_labels = (("high", "高"), ("medium", "中"), ("low", "低"))
+    format_strength = lambda counts: " / ".join(f"{label} {counts.get(key, 0)}" for key, label in strength_labels)
     return {
         "MAIN_COUNT": len(papers),
         "MATH_COUNT": len(math),
@@ -101,7 +109,11 @@ def load_tokens():
         "MACRO_RECENT": f"{metrics['macro_recent_rate']:.1%}",
         "MIN_RECENT": f"{metrics['minimum_direction_recent_rate']:.1%}",
         "DIRECTION_ROWS": "\n".join(rows),
-        "ANALYSIS_COUNT": len(json.loads((ROOT / "data/paper-analyses.json").read_text(encoding="utf-8"))["analyses"]),
+        "ANALYSIS_COUNT": len(analysis_records),
+        "ANALYSIS_USABLE_COUNT": len(usable_analyses),
+        "ANALYSIS_TEMPLATE_COUNT": len(analysis_records) - len(usable_analyses),
+        "ANALYSIS_ALL_STRENGTH_COUNTS": format_strength(all_strength),
+        "ANALYSIS_USABLE_STRENGTH_COUNTS": format_strength(usable_strength),
     }
 
 
