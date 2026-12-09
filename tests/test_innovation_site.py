@@ -11,7 +11,7 @@ INNOVATION = ROOT / "innovation"
 sys.path.insert(0, str(ROOT / "scripts"))
 from paper_analysis import evidence_for, normalize_abstract, normalize_quote
 sys.path.insert(0, str(INNOVATION))
-from build_data import build as build_innovation_data
+from build_data import build as build_innovation_data, build_opportunities
 
 
 class IsolatedInnovationSiteTests(unittest.TestCase):
@@ -100,6 +100,20 @@ class IsolatedInnovationSiteTests(unittest.TestCase):
             self.assertTrue(item["references"])
         self.assertTrue(any("待全文及库外相关工作核查" in item["status"] for item in self.data["opportunities"]))
 
+    def test_candidate_boundaries_and_prerequisites_are_transcribed_without_loss(self):
+        brief = (ROOT / "INNOVATION_BRIEF.md").read_text(encoding="utf-8")
+        priorities = []
+        for item in self.data["opportunities"]:
+            section = re.search(rf"^## 机会 {item['number']}｜.+?\n(.*?)(?=^## |\Z)",
+                                brief, flags=re.M | re.S).group(1)
+            for field in ("判定边界", "投入前提"):
+                with self.subTest(number=item["number"], field=field):
+                    expected = re.search(rf"^- \*\*{field}\*\*：(.+)$", section, flags=re.M).group(1)
+                    self.assertEqual(item["fields"][field], expected)
+            priorities.append(item["review_priority"])
+        self.assertEqual(sorted(priorities), list(range(1, 13)))
+        self.assertEqual(priorities, [6, 4, 7, 8, 1, 2, 5, 9, 10, 12, 11, 3])
+
     def test_lqo_trial_is_separate_and_carries_its_validity_limits(self):
         pilot = self.data["pilot"]
         self.assertIn("小规模试点", pilot["status"])
@@ -154,6 +168,89 @@ class IsolatedInnovationSiteTests(unittest.TestCase):
         self.assertIn("摘要级", js)
         self.assertIn("摘要级候选", html)
         self.assertNotRegex(html + js, r"https?://(?:unpkg|cdn\.|cdnjs)")
+
+
+class OpportunityParsingTests(unittest.TestCase):
+    def setUp(self):
+        self.papers = {"ML-001": {"title": "Fixture paper", "doi": "10.1000/fixture"}}
+        self.brief = """## 机会 1｜测试候选一
+
+- **命题**：限定任务上的比较。
+- **证据与缺口**：核对 ML-001。
+- **最小实验**：提出对照，尚未执行。
+- **证伪条件**：未达到预先确定的实际收益。
+- **判定边界**：限于所测任务。
+- **投入前提**：确认预算。
+- **当前摘要依据**：待核查。
+
+## 机会 2｜测试候选二
+
+- **命题**：另一项限定比较。
+- **证据与缺口**：核对 ML-001。
+- **最小实验**：另一组拟议对照。
+- **证伪条件**：不能满足既定约束。
+- **判定边界**：限于所测范围。
+- **投入前提**：确认数据权限。
+- **当前摘要依据**：待核查。
+
+## 优先级排序（仅核查次序）
+
+| 核查次序 | 机会 | 理由 |
+| ---: | --- | --- |
+| 1 | 机会 2 测试候选二 | 先核对权限 |
+| 2 | 机会 1 测试候选一 | 再核对预算 |
+"""
+
+    def test_review_order_does_not_reorder_candidate_identity(self):
+        candidates = build_opportunities(self.brief, self.papers)
+        self.assertEqual([item["number"] for item in candidates], [1, 2])
+        self.assertEqual([item["review_priority"] for item in candidates], [2, 1])
+        self.assertEqual(candidates[0]["fields"]["投入前提"], "确认预算。")
+        self.assertEqual(candidates[0]["references"][0]["url"], "https://doi.org/10.1000/fixture")
+
+    def test_missing_decision_fields_stop_publication(self):
+        for field in ("判定边界", "投入前提"):
+            with self.subTest(field=field):
+                malformed = re.sub(rf"^- \*\*{field}\*\*：.*\n", "", self.brief, count=1, flags=re.M)
+                with self.assertRaisesRegex(ValueError, "missing fields"):
+                    build_opportunities(malformed, self.papers)
+
+    def test_blank_decision_field_stops_publication(self):
+        malformed = self.brief.replace("- **判定边界**：限于所测任务。", "- **判定边界**：  ")
+        with self.assertRaisesRegex(ValueError, "empty field: 判定边界"):
+            build_opportunities(malformed, self.papers)
+
+    def test_duplicate_fields_cannot_silently_overwrite_content(self):
+        for field in ("命题", "判定边界", "投入前提"):
+            with self.subTest(field=field):
+                malformed = self.brief.replace("## 机会 2｜", f"- **{field}**：重复且冲突的内容。\n\n## 机会 2｜")
+                with self.assertRaisesRegex(ValueError, f"duplicate field: {field}"):
+                    build_opportunities(malformed, self.papers)
+
+    def test_duplicate_candidate_number_stops_publication(self):
+        malformed = self.brief.replace("## 机会 2｜", "## 机会 1｜")
+        with self.assertRaisesRegex(ValueError, "duplicate opportunity number"):
+            build_opportunities(malformed, self.papers)
+
+    def test_invalid_review_orders_stop_publication(self):
+        first = "| 1 | 机会 2 测试候选二 | 先核对权限 |"
+        second = "| 2 | 机会 1 测试候选一 | 再核对预算 |"
+        cases = (
+            (self.brief.replace(first, ""), "missing review order"),
+            (self.brief.replace(second, second.replace("| 2 |", "| 1 |", 1)), "duplicate review rank"),
+            (self.brief.replace(first, first.replace("机会 2", "机会 1")), "duplicate review order"),
+            (self.brief.replace(first, first.replace("机会 2", "机会 99")), "unknown opportunity 99"),
+            (self.brief.replace(first, first.replace("| 1 |", "| 0 |", 1)), "review ranks must be consecutive"),
+        )
+        for malformed, error in cases:
+            with self.subTest(error=error):
+                with self.assertRaisesRegex(ValueError, error):
+                    build_opportunities(malformed, self.papers)
+
+    def test_new_fields_cannot_bypass_reference_validation(self):
+        malformed = self.brief.replace("确认预算。", "先核对 ML-999。")
+        with self.assertRaisesRegex(ValueError, "unknown paper ML-999"):
+            build_opportunities(malformed, self.papers)
 
 
 if __name__ == "__main__":

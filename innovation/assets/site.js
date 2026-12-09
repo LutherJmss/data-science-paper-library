@@ -168,12 +168,13 @@
     data.opportunities.forEach(function (item) {
       var card = document.createElement("article"); card.className = "opportunity-card";
       card.appendChild(node("span", "opportunity-status", item.status));
-      if (item.review_priority) card.appendChild(node("span", "priority-label", "全文核查顺序 " + item.review_priority));
+      if (item.review_priority) card.appendChild(node("span", "priority-label", "核查次序 " + item.review_priority + " · 非投入排序"));
       card.appendChild(node("h3", "", item.number + "｜" + item.title));
       var fields = document.createElement("dl");
       [["候选命题", item.fields["命题"]], ["摘要线索与待核查前提", item.fields["证据与缺口"]],
-        ["拟议的最小实验", item.fields["最小实验"]], ["原简报中的证伪条件", item.fields["证伪条件"]],
-        ["简报中的摘要依据评级", item.fields["当前摘要依据"]]].forEach(function (pair) {
+        ["拟议的起步实验", item.fields["最小实验"]], ["不支持假设的结果", item.fields["证伪条件"]],
+        ["判定边界", item.fields["判定边界"]], ["投入前提", item.fields["投入前提"]],
+        ["摘要线索充分度（非新颖性）", item.fields["当前摘要依据"]]].forEach(function (pair) {
         fields.appendChild(node("dt", "", pair[0])); fields.appendChild(node("dd", "", pair[1]));
       });
       card.appendChild(fields);

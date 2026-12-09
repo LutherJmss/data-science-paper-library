@@ -17,8 +17,9 @@ from paper_analysis import is_template_record
 
 PAPER_ID_RE = re.compile(r"\b(?:ML|DM|DE|DC|SP|DB|VA|AP|MM|NS)-\d{3}\b")
 OPPORTUNITY_RE = re.compile(r"^## 机会 (\d+)｜(.+)$")
-FIELD_RE = re.compile(r"^- \*\*(命题|证据与缺口|最小实验|证伪条件|当前摘要依据)\*\*：(.+)$")
-PRIORITY_RE = re.compile(r"^\|\s*\d+\s*\|\s*机会\s*(\d+)\s")
+OPPORTUNITY_FIELDS = ("命题", "证据与缺口", "最小实验", "证伪条件", "判定边界", "投入前提", "当前摘要依据")
+FIELD_RE = re.compile(r"^- \*\*(" + "|".join(OPPORTUNITY_FIELDS) + r")\*\*：(.*)$")
+PRIORITY_RE = re.compile(r"^\|\s*(\d+)\s*\|\s*机会\s*(\d+)\s")
 
 
 def read_json(path):
@@ -76,21 +77,45 @@ def build_opportunities(brief_text, papers_by_id):
                 continue
             field_match = FIELD_RE.match(line.strip())
             if field_match:
-                current["fields"][field_match.group(1)] = field_match.group(2).strip()
+                field, value = field_match.groups()
+                if field in current["fields"]:
+                    raise ValueError(f"opportunity {current['number']} has duplicate field: {field}")
+                if not value.strip():
+                    raise ValueError(f"opportunity {current['number']} has empty field: {field}")
+                current["fields"][field] = value.strip()
     if current:
         candidates.append(current)
 
+    numbers = [candidate["number"] for candidate in candidates]
+    if len(set(numbers)) != len(numbers):
+        raise ValueError("duplicate opportunity number")
+    if sorted(numbers) != list(range(1, len(candidates) + 1)):
+        raise ValueError("opportunity numbers must be consecutive from 1")
     priorities = {}
+    ranks = set()
     for line in split_section(brief_text, "## 优先级排序"):
         match = PRIORITY_RE.match(line)
         if match:
-            priorities[int(match.group(1))] = int(re.match(r"\|\s*(\d+)", line).group(1))
+            rank, number = map(int, match.groups())
+            if number not in numbers:
+                raise ValueError(f"review order references unknown opportunity {number}")
+            if number in priorities:
+                raise ValueError(f"duplicate review order for opportunity {number}")
+            if rank in ranks:
+                raise ValueError(f"duplicate review rank {rank}")
+            priorities[number] = rank
+            ranks.add(rank)
+    missing_priorities = set(numbers) - set(priorities)
+    if missing_priorities:
+        raise ValueError(f"missing review order for opportunities: {sorted(missing_priorities)}")
+    if ranks != set(range(1, len(candidates) + 1)):
+        raise ValueError("review ranks must be consecutive from 1 to the candidate count")
 
     for candidate in candidates:
-        missing = {"命题", "证据与缺口", "最小实验", "证伪条件", "当前摘要依据"} - set(candidate["fields"])
+        missing = set(OPPORTUNITY_FIELDS) - set(candidate["fields"])
         if missing:
             raise ValueError(f"opportunity {candidate['number']} is missing fields: {sorted(missing)}")
-        candidate["review_priority"] = priorities.get(candidate["number"])
+        candidate["review_priority"] = priorities[candidate["number"]]
         references = []
         for paper_id in sorted(set(PAPER_ID_RE.findall(" ".join(candidate["fields"].values())))):
             paper = papers_by_id.get(paper_id)
